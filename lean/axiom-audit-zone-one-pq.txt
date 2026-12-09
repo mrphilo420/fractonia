@@ -1,0 +1,27 @@
+# Axiom audit — Core/ZoneOnePQ
+# Harness: Lean 4.34.0 / Mathlib bbcd1968ee6950abe88b85dba6995da346c4b2a8;
+# also checked in the 4.36 harness
+# Date: 2026-12-06
+# Command: lake build Core.ZoneOnePQ
+# Result: build succeeded; every audited declaration uses only
+# [propext, Classical.choice, Quot.sound]; no sorryAx.
+#
+# ZoneOnePQ is imported by Fractonia.lean (directly and via
+# Dimension.VoronoiCrescentPQ). Recheck under the pinned 4.34 package when the
+# environment is restored.
+
+ZoneOnePQ.gLogPq_spec: [propext, Classical.choice, Quot.sound]
+ZoneOnePQ.GPq_subset_Kpq: [propext, Classical.choice, Quot.sound]
+ZoneOnePQ.GLogPq_subset_Kpq: [propext, Classical.choice, Quot.sound]
+ZoneOnePQ.mem_Mpq_iff_self_mem_Kpq: [propext, Classical.choice, Quot.sound]
+ZoneOnePQ.critRadius_eq_rStar: [propext, Classical.choice, Quot.sound]
+ZoneOnePQ.critParam_eq_cSn: [propext, Classical.choice, Quot.sound]
+ZoneOnePQ.zone1_disk_subset_all: [propext, Classical.choice, Quot.sound]
+ZoneOnePQ.dimH_Kpq_eq_two: [propext, Classical.choice, Quot.sound]
+ZoneOnePQ.MpqPrin_pos_real_iff: [propext, Classical.choice, Quot.sound]
+ZoneOnePQ.MpqLog_pos_real_iff: [propext, Classical.choice, Quot.sound]
+ZoneOnePQ.strictMonoOn_escape_fn: [propext, Classical.choice, Quot.sound]
+ZoneOnePQ.not_mem_Kpq_of_super_escape: [propext, Classical.choice, Quot.sound]
+ZoneOnePQ.exists_escape_radius_pq: [propext, Classical.choice, Quot.sound]
+ZoneOnePQ.norm_le_of_mem_Kpq: [propext, Classical.choice, Quot.sound]
+ZoneOnePQ.isCompact_Kpq: [propext, Classical.choice, Quot.sound]

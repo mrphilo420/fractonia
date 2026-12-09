@@ -1,0 +1,28 @@
+source family: route2/selected_1.01.json
+family size 8
+words (application order): ['0', '1', '12', '122', '1222', '12022', '12222', '120022']
+outer-prefix-free: True
+certified 8 failed 0
+certified subfamily size 8
+outer-prefix-free after dropping failures: True
+        word len                 b_lo                 a_up               margin
+           0   1    0.357474901010335    0.842001011400453    0.001257375288298
+           1   1    0.357474901010335    0.842001011400453    0.000588614641934
+          12   2    0.138302683543669    0.383541703339794    0.211965999694355
+         122   3    0.068894712668973    0.224312135693567    0.668030918035723
+        1222   4    0.039575028153562    0.125199151831341    1.152778489980693
+       12022   5    0.023039930596251    0.073180821809539    1.595524746996900
+       12222   5    0.020488151182538    0.068995103437779    0.798448179331947
+      120022   6    0.012445357356366    0.040144622556827    1.962206180530023
+certified sums (stored doubles with 1-1e-12 safety factor):
+  t=1.0   sum = 1.017695665521012  > 1 : True
+  t=1.01  sum = 1.002425343343132  > 1 : True
+  t=1.02  sum = 0.987455209027489  > 1 : False
+  t=1.05  sum = 0.944270774760397  > 1 : False
+  t=1.1   sum = 0.877631815674584  > 1 : False
+wrote route2/small_family_8w_t101.json
+sha256(route2/small_family_8w_t101.json) = 359b88ee683562450433afde2a13c513043a85fc4337be05614e9c4e2de4e45d
+max a_up = 0.8420010114004535
+min margin = 0.0005886146419341544
+max length = 6
+sum_lo(t=1.01) = 1.002425343343132

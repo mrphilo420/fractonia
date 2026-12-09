@@ -1,0 +1,17 @@
+ring 0: [0.0000000,0.0006250] pid 63666 log /Users/macbookprom4/Documents/fractonia/_untracked/docs/research/misiurewicz-pq/ann_1117_r0.out
+ring 1: [0.0006250,0.0012500] pid 63667 log /Users/macbookprom4/Documents/fractonia/_untracked/docs/research/misiurewicz-pq/ann_1117_r1.out
+ring 2: [0.0012500,0.0018750] pid 63668 log /Users/macbookprom4/Documents/fractonia/_untracked/docs/research/misiurewicz-pq/ann_1117_r2.out
+ring 3: [0.0018750,0.0025000] pid 63669 log /Users/macbookprom4/Documents/fractonia/_untracked/docs/research/misiurewicz-pq/ann_1117_r3.out
+ring 4: [0.0025000,0.0031250] pid 63670 log /Users/macbookprom4/Documents/fractonia/_untracked/docs/research/misiurewicz-pq/ann_1117_r4.out
+ring 5: [0.0031250,0.0037500] pid 63671 log /Users/macbookprom4/Documents/fractonia/_untracked/docs/research/misiurewicz-pq/ann_1117_r5.out
+ring 6: [0.0037500,0.0043750] pid 63672 log /Users/macbookprom4/Documents/fractonia/_untracked/docs/research/misiurewicz-pq/ann_1117_r6.out
+ring 7: [0.0043750,0.0050000] pid 63673 log /Users/macbookprom4/Documents/fractonia/_untracked/docs/research/misiurewicz-pq/ann_1117_r7.out
+ring 0: rc=0
+ring 1: rc=0
+ring 2: rc=0
+ring 3: rc=0
+ring 4: rc=0
+ring 5: rc=0
+ring 6: rc=0
+ring 7: rc=0
+all rings finished

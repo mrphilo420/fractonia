@@ -1,0 +1,1398 @@
+%% AMS amsart manuscript
+%% "Explicit minimal Misiurewicz parameters for unicritical correspondences".
+%% Compiles with amsart + amsplain.bst + sn-bibliography.bib.
+
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{hyperref}
+
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,citecolor=blue!55!black,
+  pdftitle={Explicit minimal Misiurewicz parameters for unicritical correspondences: the (3,2) point and an infinite irreducible family},
+  pdfauthor={Marco C. Mandap}}
+
+\raggedbottom\sloppy\emergencystretch=3em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\cs}{c_{\star}}
+\newcommand{\cbar}{\overline{c_{\star}}}
+\newcommand{\fc}{\mathbf{f}_{c}}
+\newcommand{\Mmin}{\mathcal{M}_{p,q}^{\min}}
+\newcommand{\Tloc}{\mathcal{T}_{p,q}}
+\newcommand{\Eloc}{\mathcal{E}_{p,q}}
+
+\title[Explicit minimal Misiurewicz parameters]{Explicit minimal Misiurewicz parameters for unicritical correspondences: the (3,2) point and an infinite irreducible family}
+
+\author{Marco C. Mandap}
+\address{Mathematics Department, College of Science, Bulacan State University, Guinhawa, City of Malolos, Bulacan 3000, Philippines}
+\email{marco.mandap@bulsu.edu.ph}
+\subjclass[2020]{Primary 37F10; Secondary 37F05, 30F10, 37F35}
+\date{9 December 2026}
+
+
+
+
+\keywords{unicritical correspondences, Misiurewicz points, orbifolds, fractional-power Julia sets, branch selection}
+
+\begin{document}
+
+\begin{abstract}
+For integers \(p>q\ge2\), the correspondence
+\(\fc(z)=\{w\in\C:(w-c)^{q}=z^{p}\}\) is the multivalued form of
+\(z^{p/q}+c\). Siqueira's theory supplies a Julia set, a filled Julia set, and,
+at Misiurewicz parameters, a canonical orbifold metric that the correspondence
+uniformly expands near the Julia set. The explicit parameters recorded in that
+literature include the exact \(c=-2\) for \((4,2)\) and a numerical value for
+\((5,2)\), but no \((3,2)\) parameter. We construct one in closed form and
+classify minimal-postcritical Misiurewicz parameters. For \((3,2)\), the unique
+minimal pair is \(\cs=\tfrac32-\tfrac{3\sqrt3}{2}i\) and its conjugate, with
+critical orbit \(0\to\cs\to\cbar\to\cbar\), escaping sibling
+\(\tfrac32-\tfrac{9\sqrt3}{2}i\), multiplier
+\(\tfrac{3\sqrt3}{2}e^{i\pi/6}\), and reduced orbifold \((2,3,3,\infty)\).
+The construction extends to every irreducible \((q+1,q)\) correspondence: an
+explicit closed-form minimal parameter exists for all \(q\ge2\), with a real
+parameter when \(q\ge3\) is odd and a nonreal conjugate pair when \(q\) is even.
+For \(q=2\), an immediate-escape criterion certifies all \((p-1)(p-2)\)
+algebraic two-step parameters as minimal Misiurewicz points for
+\(3\le p\le10\), and a two-step Arb certificate covers \(p=11\), upgrading the
+numerical \((5,2)\) example to twelve exact algebraic points. For every minimal
+two-step Misiurewicz parameter of every coprime \((p,q)\), the derivative is
+explicitly \(r(r-1)(\omega-1)^{2}/\omega\ne0\); this covers \((3,2)\), the
+\((q+1,q)\) family, and the certified \((p,2)\) points. More generally,
+Siqueira's transversality condition holds at every Misiurewicz parameter of
+every coprime \((p,q)\), for every preperiod and cycle length; the proof is a
+first-order \(p\)-adic valuation argument on the critical orbit.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The family \(z\mapsto z^{p/q}+c\), with integers \(p>q\ge2\), differs from the
+unicritical family \(z\mapsto z^{d}+c\) in one respect: \(z^{p/q}\) has \(q\)
+values, so its iterates form a correspondence rather than a map. Reading
+\(w=z^{p/q}+c\) as the algebraic correspondence
+\(\fc(z)=\{w\in\C:(w-c)^{q}=z^{p}\}\) restores holomorphicity at the cost of
+\(q\) branches, and Siqueira has developed a hyperbolic theory for this object
+\cite{Siqueira2022,Siqueira2023,Siqueira2025a,Siqueira2025b}.
+
+\subsection*{Related work}
+
+Readers from the fractal-software literature will recognize the case
+\(p/q=3/2\) as the ``Glynn set''. It appears in software documentation and
+forums, where it denotes Julia sets of \(z^{p}+c\) for \(1<p<2\) with \(c\) near
+the western boundary of the corresponding Multibrot set
+\cite{usefuljs,FractalExplorerGuide}. The name has a printed origin, though not a
+mathematical one: Pickover's \emph{Computers and the Imagination} (1991) calls
+the frontispiece image a ``Glynn function'' (the frontispiece uses
+\(z^{1.45678910}-0.2\)) \cite{Pickover1991}, and the picture is ``Spiraling Tree/Biomorphic Cells'' in
+\emph{The Pattern Book}, where the iteration is printed as \(z\to z^{1.5}-0.2\)
+\cite{Glynn1995}. The name ``Glynn set'' itself has no printed source we could
+find. Sasmor cites the Glynn paper in \emph{Computers \& Graphics}
+\cite{Glynn1991} for two phenomena of rational-exponent pictures, ``shock
+lines'' and ``floating bodies'' \cite{Sasmor2004}, which places the
+construction in this literature.
+
+We therefore use the name only as a label: the object of this paper is the
+correspondence \(\fc\), not a branch selection of it.
+
+That theory is one of two traditions that meet at this family, and neither
+supplies the parameter we need. The computational tradition renders escape-time
+images of \(z^{\alpha}+c\) for non-integer \(\alpha\), computing one
+single-valued representative at each step \cite{Gujar1992,Sasmor2004}; the
+computed map is discontinuous across the branch cut, and no invariant orbifold is
+attached to it in that tradition. The correspondence tradition keeps all \(q\) branches and
+recovers holomorphicity \cite{Siqueira2022}, at the price of making every
+dynamical statement conditional on a parameter.
+
+The condition is the Misiurewicz condition: the critical point \(0\) has
+exactly one bounded forward orbit, and that orbit is strictly preperiodic
+\cite[Definition~2.1]{Siqueira2025b}. At such a parameter the correspondence
+carries a canonical orbifold, with cone index \(q\) at \(0\) and index \(p\) at
+each nonzero postcritical point \cite[Definition~2.6]{Siqueira2025b}. The
+orbifold metric is uniformly expanded on a neighborhood of the Julia set
+\cite[Theorem~7.1 and Theorem~D]{Siqueira2025b}. The uniformization of the
+orbifold is Thurston's theorem, as stated in \cite[Theorem~2.1]{Siqueira2025b};
+see \cite{DouadyHubbard1993}. The expansion turns inverse branches into
+contractions, and Theorem~2.1 uniformizes the orbifold by the disk once two
+ramified points of different indices force \(\chi\le-1/6\).
+
+The \((4,2)\) parameter recorded in \cite{Siqueira2025b} is \(c=-2\), with
+critical orbit \(0\to-2\to2\to2\) \cite[Example~2.1]{Siqueira2025b}, and
+\cite{Siqueira2025a} records the numerical \((5,2)\) value \(-1.027124+1.141048i\)
+\cite[Section~1.1 and Figure~1]{Siqueira2025a}; a \((3,2)\) value appears in neither. The
+\((3,2)\) correspondence is irreducible, unlike the reducible \((4,2)\) case,
+and \(p-q=1\) makes the two-step ansatz single-valued: \(c=(\omega-1)^{2}\). It
+is the smallest case with \(q^{2}>p\), and the zero-area theorem of
+\cite{Siqueira2023} is a local result near \(c=0\); at \(\cs\) neither
+hypothesis holds. Theorem~\ref{thm:transversal} proves the transversality condition for the
+minimal two-step class in every coprime \((p,q)\), and
+Theorem~\ref{thm:general-transversal} proves it at every Misiurewicz parameter
+of every coprime \((p,q)\); this extends the \((4,2)\) theorem of
+\cite{Siqueira2025a}. The non-coprime cases outside \((4,2)\) are not covered by
+the argument and remain open. Siqueira's self-similarity theorem
+\cite[Theorem~A]{Siqueira2025a} therefore applies at \(\cs\), and the
+Multibrot-set similarity follows from \cite[Theorem~B]{Siqueira2025a}.
+
+The holomorphic-correspondence literature also includes Bullett--Penrose's
+matings \cite{BullettPenrose1994,BullettPenrose2001} and Gumenuk's theory of
+multivalued analytic functions \cite{Gumenuk2002}; Siqueira's unicritical
+family is a different strand.
+
+\subsection*{Main results}
+
+We therefore ask: (i) does a Misiurewicz point exist for \((3,2)\)? (ii) can it
+be given in closed form, and is it unique among minimal-postcritical parameters?
+(iii) what orbifold does it induce, and how far does the algebraic construction
+extend across the \((p,q)\) family? We answer (i)--(iii) by analyzing the
+two-step system \((a-c)^{q}=c^{p}=a^{p}\).
+\begin{itemize}
+  \item \emph{Existence and uniqueness at \((3,2)\).}
+  Theorem~\ref{thm:main} proves that \(\cs=\tfrac32-\tfrac{3\sqrt3}{2}i\) is a
+  Misiurewicz point for \((3,2)\), with critical orbit
+  \(0\to\cs\to\cbar\to\cbar\). Corollary~\ref{cor:unique32} shows that
+  \(\{\cs,\cbar\}\) exhausts the minimal-postcritical Misiurewicz parameters of
+  \((3,2)\).
+  \item \emph{Orbifold and multiplier.} Section~\ref{sec:orbifold} computes the
+  reduced orbifold \((2,3,3,\infty)\), the multiplier
+  \(\tfrac{3\sqrt3}{2}e^{i\pi/6}\), and the minimality of the pair.
+  \item \emph{The irreducible family.} Theorem~\ref{thm:family} gives an
+  explicit closed-form minimal Misiurewicz parameter for every \((q+1,q)\),
+  \(q\ge2\), with the parity split stated in the abstract.
+  Proposition~\ref{prop:q2} certifies all \((p-1)(p-2)\) two-step points for
+  \(3\le p\le11\), the \(p=11\) case by the two-step certificate of
+  Proposition~\ref{prop:p11}.
+  \item \emph{Transversality.} Theorem~\ref{thm:transversal} proves Siqueira's
+  transversality condition for every minimal two-step Misiurewicz parameter of
+  every coprime \((p,q)\), with the explicit derivative
+  \(r(r-1)(\omega-1)^{2}/\omega\ne0\). Section~\ref{sec:general-transversal}
+  extends this to every Misiurewicz parameter of every coprime \((p,q)\), for
+  every preperiod and cycle length
+  (Theorem~\ref{thm:general-transversal}). Corollaries~\ref{cor:transversal}
+  and~\ref{cor:general-transversal} record the resulting self-similarity
+  statements.
+\end{itemize}
+
+\subsection*{Organization}
+
+Section~\ref{sec:prelim} fixes notation.
+Section~\ref{sec:point} derives the general two-step characterization, proves
+that \(\cs=\tfrac32-\tfrac{3\sqrt3}{2}i\) is a Misiurewicz point for \((3,2)\)
+with critical orbit \(0\to\cs\to\cbar\to\cbar\), and computes its multiplier.
+Section~\ref{sec:orbifold} computes the orbifold, proves minimality, and shows
+that \(\{\cs,\cbar\}\) are the unique minimal-postcritical Misiurewicz
+parameters of \((3,2)\). Section~\ref{sec:family} generalizes the construction
+to an explicit closed-form minimal Misiurewicz family for every irreducible
+correspondence \((q+1,q)\) (\(q\ge2\)) and proves an immediate-escape criterion
+for \((p,2)\) that certifies all twelve exact algebraic minimal points for
+\((5,2)\). Section~\ref{sec:general-transversal} proves Siqueira's
+transversality condition at every Misiurewicz parameter of every coprime
+\((p,q)\). Section~\ref{sec:discussion} states what these results do and do not
+settle.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\begin{definition}[Correspondence and orbit]
+For integers \(p>q\ge2\) and \(c\in\C\), let
+\[
+  \fc(z)=\bigl\{w\in\C:(w-c)^{q}=z^{p}\bigr\}.
+\]
+For \(z\ne0\) this set has \(q\) elements, the branches
+\(w=c+\zeta^{j}z^{p/q}\), \(j=0,\dots,q-1\), where \(\zeta=e^{2\pi i/q}\) and
+\(z^{p/q}\) is any fixed determination. A forward orbit is a sequence
+\((z_{n})\) with \(z_{n+1}\in\fc(z_{n})\).
+\end{definition}
+
+\begin{definition}[Misiurewicz point {\cite[Definition~2.1]{Siqueira2025b}}]
+A parameter \(c\) is a Misiurewicz point if \(0\) has exactly one bounded
+forward orbit, and that orbit is strictly preperiodic.
+\end{definition}
+
+\begin{definition}[Full and reduced orbifolds]
+Let \(c\) be a Misiurewicz point. The \emph{full ramified set} is
+\[
+  R_{c}=\bigcup_{k\ge0}\fc^{k}(0),
+\]
+the forward images of the critical point, with \(\fc^{0}\) the identity; it is
+locally finite but infinite in general \cite[Lemma~4.1]{Siqueira2025b}. Let \(P_{c}^{\mathrm{b}}\) be the set of
+nonzero points on the unique bounded critical orbit, the \emph{bounded
+postcritical set}. Siqueira's \emph{canonical orbifold} is \((\C,\nu_{c})\),
+with \(\nu_{c}(0)=q\), \(\nu_{c}(z)=p\) for every \(z\in R_{c}\setminus\{0\}\),
+and \(\nu_{c}(z)=1\) elsewhere \cite[Definitions~2.5 and
+2.6]{Siqueira2025b}. Its Euler characteristic is the sum over all ramified
+points,
+\[
+  \chi_{\mathrm{can}}(\C,\nu_{c})
+  =1+\Bigl(\frac1q-1\Bigr)
+    +\sum_{z\in R_{c}\setminus\{0\}}\Bigl(\frac1p-1\Bigr),
+\]
+which is a sum of negative terms and therefore diverges to \(-\infty\) whenever
+\(R_{c}\) is infinite. The \emph{reduced orbifold} is \((\C,\nu_{c}^{\mathrm{red}})\), with
+the same index \(q\) at \(0\), index \(p\) on \(P_{c}^{\mathrm{b}}\subset R_{c}\),
+and \(1\) elsewhere. Its Euler characteristic is
+\[
+  \chi_{\mathrm{red}}(\C,\nu_{c}^{\mathrm{red}})
+  =1+\Bigl(\frac1q-1\Bigr)
+    +\sum_{z\in P_{c}^{\mathrm{b}}}\Bigl(\frac1p-1\Bigr),
+\]
+which is finite, and is the one computed in Section~\ref{sec:orbifold}. The two
+ramification functions agree on a neighborhood \(V\) of \(K_{c}\), because
+\(R_{c}\cap V=\{0\}\cup P_{c}^{\mathrm{b}}\) there
+\cite[Theorem~7.1]{Siqueira2025b}, and differ only in the global sum, which for
+\((\C,\nu_{c})\) runs over all of \(R_{c}\).
+\end{definition}
+
+Throughout, \(z^{3/2}=\exp(\tfrac32\operatorname{Log}z)\) with
+\(\operatorname{Log}\) the principal logarithm, so that the two branches of
+\(\fc\) at \(z\) are \(c\pm z^{3/2}\). The set of branches does not depend on the
+determination, since two determinations differ by a sign.
+
+For an integer \(m\ge2\), write \(\mu_{m}:=\{\omega\in\C:\omega^{m}=1\}\) and
+\(\mu_{m}^{*}:=\mu_{m}\setminus\{1\}\). For integers \(p>q\ge2\), define three
+parameter sets:
+\begin{align*}
+  \Mmin &:=\bigl\{c\in\C : c\text{ is a Misiurewicz parameter of }\fc
+    \text{ with }|P_{c}^{\mathrm{b}}|=2\bigr\}, \\
+  \Tloc &:=\bigcup_{\omega\in\mu_{p}^{*}}
+    \bigl\{c\in\C^{\times} : c^{p-q}=(\omega-1)^{q}\bigr\}, \\
+  \Eloc &:=\bigl\{c\in\Tloc : \exists\,\omega\in\mu_{p}^{*}
+    \text{ with }c^{p-q}=(\omega-1)^{q} \\
+    &\qquad\qquad\text{and }
+    |\omega-1|\,\sigma_{q}(\omega)^{p/q}>\sigma_{q}(\omega)+1\bigr\},
+\end{align*}
+where \(\sigma_{q}(\omega):=\min_{\zeta\in\mu_{q}^{*}}|1+\zeta(\omega-1)|\) is
+the minimum sibling-to-parameter ratio.
+
+\begin{lemma}[Irreducibility criterion]\label{lem:irred}
+For integers \(p>q\ge2\) and any \(c\in\C\), the defining polynomial
+\((w-c)^{q}-z^{p}\in\C[z,w]\) is irreducible if and only if \(\gcd(p,q)=1\).
+\end{lemma}
+
+\begin{proof}
+Put \(u=w-c\). If \(d:=\gcd(p,q)>1\), write \(p=dp'\), \(q=dq'\); then
+\(u^{q}-z^{p}=\prod_{j=0}^{d-1}\bigl(u^{q'}-e^{2\pi ij/d}z^{p'}\bigr)\) is a
+nontrivial factorization in \(\C[z,u]\). Conversely, suppose \(\gcd(p,q)=1\) and
+\(u^{q}-z^{p}=F(z,u)G(z,u)\) in \(\C[z,u]\) with
+\(r:=\deg_{u}F\in\{1,\dots,q-1\}\). Over an algebraic closure of \(\C(z)\), the
+roots of \(u^{q}-z^{p}=0\) are \(\zeta^{j}z^{p/q}\) (\(0\le j\le q-1\),
+\(\zeta=e^{2\pi i/q}\)), so the \(u^{0}\)-coefficient of \(F(z,u)\) is (up to a
+nonzero scalar) a product of \(r\) of these roots. Because \(u^{q}-z^{p}\) is
+monic in \(u\), the leading \(u\)-coefficient of \(F\) lies in
+\((\C[z])^{\times}=\C^{\times}\), so this coefficient equals
+\(\alpha z^{rp/q}\) for some \(\alpha\in\C^{\times}\). Because \(F\in\C[z,u]\),
+this coefficient is a polynomial in \(z\), forcing \(rp/q\in\mathbb{Z}\). Since
+\(\gcd(p,q)=1\), this yields \(q\mid r\), contradicting \(1\le r\le q-1\).
+\end{proof}
+
+\section{The point}\label{sec:point}
+
+\begin{proposition}[Two-step characterization]\label{prop:ansatz}
+Fix integers \(p>q\ge2\). A pair \((c,a)\in\C^{2}\) with \(a\ne c\) satisfies
+the two-step correspondence relations \(a\in\fc(c)\) and \(a\in\fc(a)\) if and
+only if \(c\ne0\), \(a=\omega c\) for some \(p\)-th root of unity
+\(\omega\ne1\), and
+\[
+  c^{p-q}=(\omega-1)^{q}.
+\]
+Equivalently, \(c^{p-q}=(\zeta(\omega-1))^{q}\) for any \(q\)-th root of
+unity \(\zeta\); the relation is determination-free and says that \(c\) is one
+of the \(p-q\) roots of \((\omega-1)^{q}\). Moreover, for every such pair:
+\begin{enumerate}
+  \item[\textup{(a)}] The image sets at \(c\) and \(a\) coincide:
+    \(\fc(a)=\fc(c)=\{c+\zeta^{j}(a-c):j=0,\dots,q-1\}\), where
+    \(\zeta=e^{2\pi i/q}\).
+  \item[\textup{(b)}] The local branch of \(\fc\) fixing \(a\) is holomorphic
+    near \(a\) with multiplier
+    \[
+      \lambda \;=\; \frac{p}{q}\bigl(1-\omega^{-1}\bigr),
+      \qquad
+      |\lambda| \;=\; \frac{2p}{q}\sin\!\Bigl(\frac{\pi k}{p}\Bigr)
+      \quad (\omega=e^{2\pi ik/p},\;1\le k\le p-1).
+    \]
+  \item[\textup{(c)}] When \(p-q=1\), the relation is single-valued,
+    \(c=(\omega-1)^{q}\). If \(q\ge2\) is even (so \(p=q+1\) is odd; in
+    particular \((3,2)\)), no nontrivial real parameter \(c\in\mathbb{R}\setminus\{0\}\)
+    admits such a two-step orbit.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Suppose first that \(a\in\fc(c)\) and \(a\in\fc(a)\) with \(a\ne c\).
+If \(c=0\), then \((a-c)^{q}=c^{p}\) reads \(a^{q}=0\), so \(a=0=c\),
+contradicting \(a\ne c\). If \(a=0\), then \((a-c)^{q}=a^{p}\) reads
+\((-c)^{q}=0\), so \(c=0\), again a contradiction. From \((a-c)^{q}=c^{p}\) and
+\((a-c)^{q}=a^{p}\) we obtain \(a^{p}=c^{p}\), hence \(a=\omega c\) with
+\(\omega^{p}=1\) and \(\omega\ne1\) (since \(a\ne c\)). Substituting
+\(a=\omega c\) into \((a-c)^{q}=c^{p}\) gives \(c^{q}(\omega-1)^{q}=c^{p}\),
+and canceling \(c^{q}\ne0\) yields \(c^{p-q}=(\omega-1)^{q}\).
+
+Conversely, if \(c\ne0\), \(\omega^{p}=1\) with \(\omega\ne1\),
+\(c^{p-q}=(\omega-1)^{q}\), and \(a=\omega c\), then \(a\ne c\) and
+\[
+  (a-c)^{q}=c^{q}(\omega-1)^{q}=c^{q}\cdot c^{p-q}=c^{p}=\omega^{p}c^{p}=a^{p},
+\]
+so \(a\in\fc(c)\) and \(a\in\fc(a)\).
+
+For \textup{(a)}, \(a^{p}=c^{p}\) implies that the equations \((w-c)^{q}=a^{p}\)
+and \((w-c)^{q}=c^{p}\) have the exact same solution set, namely
+\(w=c+\zeta^{j}(a-c)\) for \(j=0,\dots,q-1\).
+
+For \textup{(b)}, since \(a\ne0\) and \(a-c\ne0\), we have
+\(\partial_{w}\bigl[(w-c)^{q}-z^{p}\bigr]_{(a,a)}=q(a-c)^{q-1}\ne0\), so the
+holomorphic implicit function theorem defines a unique holomorphic branch
+\(w(z)\) near \(a\) with \(w(a)=a\). Implicit differentiation gives \(q(a-c)^{q-1}w'(a)=pa^{p-1}\);
+dividing by \((a-c)^{q}=a^{p}\) yields
+\[
+  w'(a)
+  =\frac{p\,a^{p-1}}{q(a-c)^{q-1}}
+  =\frac{p}{q}\frac{a-c}{a}
+  =\frac{p}{q}\bigl(1-\omega^{-1}\bigr).
+\]
+For \(\omega=e^{2\pi ik/p}\), \(|1-\omega^{-1}|=|1-e^{-2\pi ik/p}|=2\sin(\pi k/p)\).
+
+For \textup{(c)}, if \(p=q+1\) with \(q\) even and \(\omega=e^{2\pi ik/p}\)
+(\(1\le k\le p-1\)), write
+\(\omega-1=2i\sin(\pi k/p)\,e^{i\pi k/p}\), so
+\[
+  c=(\omega-1)^{q}=(-1)^{q/2}\bigl(2\sin(\pi k/p)\bigr)^{q}e^{i\pi qk/p}.
+\]
+Thus \(c\in\mathbb{R}\) if and only if \(qk/p\in\mathbb{Z}\). Since
+\(\gcd(q,q+1)=1\), this forces \(p\mid k\), impossible for \(1\le k\le p-1\).
+\end{proof}
+
+\begin{lemma}[Escape region]\label{lem:escape}
+Let \(c=\cs\), so \(|c|=3\), and put \(\varrho=3\sqrt7\). If
+\(|z|\ge\varrho\) and \(w\in\fc(z)\), then
+\[
+  |w|\ge2|z|-3\ge|z|+1 .
+\]
+Consequently every forward orbit that enters \(\{|z|\ge\varrho\}\) is
+unbounded.
+\end{lemma}
+
+\begin{proof}
+From \((w-c)^{2}=z^{3}\) we get \(|w-c|=|z|^{3/2}\), hence
+\(|w|\ge|z|^{3/2}-3\). Since \(\varrho>4\), we have \(|z|^{3/2}\ge2|z|\), so
+\(|w|\ge2|z|-3\); and \(2|z|-3\ge|z|+1\) because \(|z|\ge4\). An orbit in the
+region therefore satisfies \(|z_{n}|\ge|z_{0}|+n\), and is unbounded.
+\end{proof}
+
+\begin{theorem}\label{thm:main}
+Let \(\cs=\tfrac32-\tfrac{3\sqrt3}{2}i\). Then \(\cs\) is a Misiurewicz point
+for \((3,2)\), and its critical orbit is
+\[
+  0\;\longrightarrow\;\cs\;\longrightarrow\;\cbar\;\longrightarrow\;\cbar .
+\]
+The branch \(z\mapsto\cs+z^{3/2}\) fixes \(\cbar\) with multiplier
+\(\tfrac{3\sqrt3}{2}e^{i\pi/6}\), of modulus \(3\sqrt3/2>1\).
+\end{theorem}
+
+\begin{proof}
+Write \(\cs=3e^{-i\pi/3}\) and \(\cbar=3e^{i\pi/3}\). Under the principal
+determination, \(\cs^{3/2}=3\sqrt3\,e^{-i\pi/2}=-3\sqrt3\,i\) and
+\(\cbar^{3/2}=3\sqrt3\,e^{i\pi/2}=3\sqrt3\,i\). Hence
+\[
+  \cs-\cs^{3/2}=\tfrac32+\tfrac{3\sqrt3}{2}i=\cbar,
+  \qquad
+  \cs+\cbar^{3/2}=\tfrac32+\tfrac{3\sqrt3}{2}i=\cbar .
+\]
+The two branches at \(\cs\) are \(\cbar\) and
+\(w:=\cs+\cs^{3/2}=\tfrac32-\tfrac{9\sqrt3}{2}i\); the two branches at
+\(\cbar\) are \(\cbar\) and \(\cs-\cbar^{3/2}=w\). Since \(|w|=3\sqrt7\),
+Lemma~\ref{lem:escape} shows that \(w\) and its whole subtree escape. Since
+\(\fc(0)=\{\cs\}\), the tree from \(0\) is therefore
+\(0\to\cs\to\{\cbar,w\}\), \(\cbar\to\{\cbar,w\}\), and the only bounded infinite path
+is \(0\to\cs\to\cbar\to\cbar\).
+
+That orbit is strictly preperiodic: \(\cbar\) is fixed, while \(0\) and \(\cs\)
+are not on the cycle. Finally, the derivative of \(z\mapsto\cs+z^{3/2}\) at
+\(\cbar\) is \(\tfrac32\cbar^{1/2}=\tfrac32\sqrt3\,e^{i\pi/6}\), of modulus
+\(3\sqrt3/2>1\).
+\end{proof}
+
+
+\begin{remark}[The tree and the conjugate]\label{rem:tree}
+Figure~\ref{fig:tree} draws the tree. The two sibling branches at \(\cs\) and
+\(\cbar\) land on the same point \(w\), which is not an accident of \((3,2)\)
+but a direct instance of Proposition~\ref{prop:ansatz}\textup{(a)}:
+\(\cs^{3}=\cbar^{3}=-27\) forces \(\fc(\cs)=\fc(\cbar)=\{\cbar,w\}\). This
+identity truncates the critical tree up to the escaping sibling to four points,
+\(0,\cs,\cbar,w\), making the verification a finite computation rather than a
+numerical search. Uniqueness of the bounded orbit comes from
+Lemma~\ref{lem:escape}, which shows that \(w\) and its whole subtree escape, so
+no path through \(w\) is bounded. Complex conjugation conjugates \(\fc\) to
+\(\mathbf f_{\cbar}\), so \(\cbar\) is also a Misiurewicz point, with orbit
+\(0\to\cbar\to\cs\to\cs\).
+\end{remark}
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.40,>=stealth]
+  \draw[->] (-0.8,0)--(2.8,0) node[right]{\small$\operatorname{Re}$};
+  \draw[->] (0,-8.8)--(0,3.6) node[above]{\small$\operatorname{Im}$};
+  \fill (0,0) circle (1.7pt) node[above left]{\small$0$};
+  \fill (1.5,-2.598) circle (1.7pt) node[right]{\small$\cs$};
+  \fill (1.43,2.528) rectangle (1.57,2.668);
+  \node[right=6pt] at (1.57,2.598) {\small$\cbar$ (fixed)};
+  \draw[fill=white] (1.5,-7.794) circle (1.7pt) node[right]{\small$w$ (escapes)};
+  \draw[->,thick] (0,0)--(1.5,-2.598);
+  \draw[->,thick] (1.5,-2.598)--(1.5,2.598);
+  \draw[->,dashed] (1.5,-2.598) to[out=-120,in=100] (1.5,-7.794);
+  \draw[->,dashed] (1.5,2.598) to[out=-60,in=80] (1.5,-7.794);
+\end{tikzpicture}
+\caption{The critical tree at \(\cs\). Solid: the unique bounded orbit
+\(0\to\cs\to\cbar\to\cbar\), with \(\cbar\) fixed and repelling. Dashed: the
+escaping sibling \(w=\tfrac32-\tfrac{9\sqrt3}{2}i\), of modulus \(3\sqrt7\).
+Uniqueness of the bounded orbit follows from Lemma~\ref{lem:escape}: every
+path through \(w\) is unbounded. The coincidence that \(w\) is the same point
+at both nodes is the identity \(\fc(\cs)=\fc(\cbar)\) of
+Proposition~\ref{prop:ansatz}\textup{(a)}; it truncates the tree to four points,
+\(0,\cs,\cbar,w\).}
+\label{fig:tree}
+\end{figure}
+
+\begin{remark}[The rendered set at $\cs$]\label{rem:glynn}
+The branch $z\mapsto c+z^{3/2}$ of Theorem~\ref{thm:main} is the principal-root
+map whose bounded-orbit set is the rendered ``Glynn set'' of the Introduction.
+Every orbit of this branch is a forward orbit of the correspondence, so its
+bounded-orbit set is contained in the filled Julia set $K_c$ for every $c$. At
+$\cs$, Theorem~7.3 of \cite{Siqueira2025b} gives $J_{\cs}=K_{\cs}$, hence at
+the Misiurewicz point the rendered Glynn set is a subset of the Julia set
+$J_{\cs}$, and its Hausdorff dimension is at most $\dim_H J_{\cs}$.
+\end{remark}
+
+
+\section{The orbifold, minimality, and uniqueness}\label{sec:orbifold}
+
+\begin{lemma}[Forced two-step structure at minimal cardinality]\label{lem:forced-orbit}
+Fix integers \(p>q\ge2\) and \(c\in\C\). Then \(c\in\fc(z)\) if and only if
+\(z=0\). Consequently, if \(c\) is a Misiurewicz parameter with
+\(|P_{c}^{\mathrm{b}}|=2\), then its unique bounded critical orbit is
+\(0\to c\to a\to a\) for some \(a\in\C\setminus\{0,c\}\), so \((c,a)\) satisfies
+Proposition~\ref{prop:ansatz}.
+\end{lemma}
+
+\begin{proof}
+By definition, \(c\in\fc(z)\) holds if and only if \((c-c)^{q}=z^{p}\), i.e.,
+\(z^{p}=0\), i.e., \(z=0\). Now let \(c\) be a Misiurewicz parameter with
+\(|P_{c}^{\mathrm{b}}|=2\), and let \((z_{n})_{n\ge0}\) be its unique bounded
+critical orbit (\(z_{0}=0\), \(z_{1}=c\)). Since \(0\) is not periodic,
+\(z_{n}\ne0\) for all \(n\ge1\), and in particular \(c\ne0\). Thus
+\(P_{c}^{\mathrm{b}}=\{c,a\}\) for a unique \(a\in\C\setminus\{0,c\}\).
+Because \(z_{n}\ne0\) for all \(n\ge1\), the unique-preimage property forces
+\(z_{n+1}\ne c\) for every \(n\ge1\); hence \(z_{n}\in P_{c}^{\mathrm{b}}\setminus\{c\}=\{a\}\)
+for all \(n\ge2\). Therefore the critical orbit is \(0\to c\to a\to a\).
+\end{proof}
+
+\begin{proposition}[Least bounded postcritical set]\label{prop:orb}
+Every Misiurewicz point of the family with \(p>q\ge2\) has at least two
+nonzero points in its bounded postcritical set \(P_{c}^{\mathrm{b}}\), and
+\(\cs\) attains the bound: \(P_{\cs}^{\mathrm{b}}=\{\cs,\cbar\}\). At \(\cs\)
+the reduced orbifold is \((2,3,3,\infty)\), with
+\[
+  \chi_{\mathrm{red}}
+  =1+\Bigl(\frac12-1\Bigr)+2\Bigl(\frac13-1\Bigr)=-\frac56<0 .
+\]
+Consequently it is hyperbolic and admits a uniformizer
+\(\varphi:\mathbb{D}\to(\C,\nu_{\cs}^{\mathrm{red}})\)
+\cite[Theorem~2.1]{Siqueira2025b}. The full ramified set \(R_{\cs}\) is
+infinite, so the canonical characteristic diverges:
+\(\chi_{\mathrm{can}}(\C,\nu_{\cs})=-\infty\).
+\end{proposition}
+
+\begin{proof}
+The critical orbit of \(\cs\) is \(0\to\cs\to\cbar\to\cbar\), so
+\(P_{\cs}^{\mathrm{b}}=\{\cs,\cbar\}\); the indices of the reduced orbifold are
+\(2\) at \(0\) and \(3\) at each of \(\cs,\cbar\), and the fourth marked point is
+the puncture at \(\infty\). The Euler characteristic is the displayed
+computation, and negative characteristic gives hyperbolicity.
+
+For minimality, suppose that \(P_{c}^{\mathrm{b}}\) has at most one point.
+Since \(\fc(0)=\{c\}\), the first iterate of \(0\) is \(c\). If \(c=0\), then
+\(0\) is fixed and the critical orbit is periodic, so \(c\) is not a Misiurewicz
+point; hence \(c\ne0\), and \(c\in P_{c}^{\mathrm{b}}\). In particular
+\(P_{c}^{\mathrm{b}}\ne\emptyset\) at a Misiurewicz parameter, and the
+hypothesis forces \(P_{c}^{\mathrm{b}}=\{c\}\). Every nonzero iterate is then
+equal to \(c\). If some iterate after the first is \(0\), the orbit returns to
+\(0\) and is periodic (for \((3,2)\), \(c=1\) gives \(0\to1\to0\)), which is
+again excluded. Hence the successor of \(c\) is the nonzero value \(c\), so
+\(c\) is fixed by a branch, i.e.\ \(c\in\fc(c)\), so
+Lemma~\ref{lem:forced-orbit} gives \(c=0\), a contradiction. Two nonzero points is therefore the minimum, and \(\cs\)
+attains it.
+
+Finally, the escaping sibling \(w=\tfrac32-\tfrac{9\sqrt3}{2}i\) has
+\(|w|=3\sqrt7\), and Lemma~\ref{lem:escape} gives
+\(|z_{n+1}|\ge|z_{n}|+1\) along every forward orbit from \(w\), so the forward
+images of \(w\) are distinct. Every nonzero point of \(R_{\cs}\) has index \(3\)
+in \((\C,\nu_{\cs})\), so the terms \(\tfrac13-1=-\tfrac23\) of
+\(\chi_{\mathrm{can}}\) repeat infinitely often and the sum diverges to
+\(-\infty\).
+\end{proof}
+
+\begin{corollary}[Uniqueness of minimal Misiurewicz points for \((3,2)\)]\label{cor:unique32}
+For \((p,q)=(3,2)\),
+\[
+  \mathcal{M}_{3,2}^{\min}=\mathcal{T}_{3,2}=\{\cs,\cbar\}.
+\]
+\end{corollary}
+
+\begin{proof}
+Sufficiency is Theorem~\ref{thm:main} and Remark~\ref{rem:tree}. Conversely, if
+\(c\in\mathcal{M}_{3,2}^{\min}\), then Lemma~\ref{lem:forced-orbit} forces the
+critical orbit to be \(0\to c\to a\to a\) with \(a\ne c\), and
+Proposition~\ref{prop:ansatz} gives \(c\in\mathcal{T}_{3,2}=\{(\omega-1)^{2}:\omega\in\mu_{3}^{*}\}=\{\cs,\cbar\}\).
+\end{proof}
+
+\begin{remark}[Indices, and the \((4,2)\) case]\label{rem:cone}
+The recorded \((4,2)\) parameter \(c=-2\) also attains the bound (as do all six
+roots of \(c^{2}=(\omega-1)^{2}\), \(\omega\in\mu_{4}^{*}\), namely
+\(c\in\{\pm2,\pm(1\pm i)\}\), by Proposition~\ref{prop:q2}): its critical
+orbit is \(0\to-2\to2\to2\), its bounded postcritical set is \(\{-2,2\}\), and
+its reduced orbifold is \((2,4,4,\infty)\), with
+\[
+  \chi_{\mathrm{red}}=1+\Bigl(\frac12-1\Bigr)+2\Bigl(\frac14-1\Bigr)=-1 .
+\]
+Its full ramified set is infinite: \(R_{-2}\) contains the escaping forward tree
+of \(-6\), which begins \(-6,34,-38,\dots\) (for \(|z|\ge6\) and
+\(w\in\mathbf f_{-2}(z)\), \(|w|\ge|z|^{2}-2\ge|z|+1\)). The canonical
+characteristic of \((\C,\nu_{-2})\) therefore diverges as well. Two bounded
+postcritical points and a reduced four-point orbifold are not peculiar to
+\((3,2)\). The case is reducible, since \((w-c)^{2}=z^{4}\) is equivalent to
+\(w=c\pm z^{2}\) (Section~\ref{sec:discussion}).
+
+Among the reduced four-point orbifolds \((q,p,p,\infty)\) with \(p>q\ge2\), the
+triple \((2,3,3)\) is entrywise least, since \(q\ge2\) and then \(p\ge q+1\ge3\);
+Proposition~\ref{prop:orb} attains it. The characteristic \(1/q+2/p-2\) is
+therefore largest, and equal to \(-5/6\), at \((2,3,3)\). This is an observation
+about the indices, not a dynamical distinction.
+\end{remark}
+
+\begin{remark}[Why iteration misses the point]\label{rem:iteration}
+The parameter has \(|\cs|=3\), outside the box \([-2,2]^{2}\) used in most
+renderings. More importantly, the bounded orbit lies on a repelling cycle
+whose multiplier has modulus \(3\sqrt3/2>1\), so a numerical iterate
+accumulates error at that rate; a naive floating-point survivor test cannot
+certify the orbit. The point has to be constructed, not found by iteration.
+\end{remark}
+
+\section{Universal immediate-escape rule, infinite irreducible family, and the quadratic-branch case}\label{sec:family}
+
+Section~\ref{sec:point} established the sharp \((3,2)\) escape threshold
+\(\varrho=|w|=3\sqrt7\) that underlies the Lean~4 audit of
+Appendix~\ref{app:lean}. The algebraic mechanism behind
+Theorem~\ref{thm:main} is governed by a single inclusion of parameter sets
+valid for every \((p,q)\) with \(p>q\ge2\); this section replaces the sharp
+\((3,2)\) threshold by uniform analytic thresholds across the whole family.
+
+\begin{proposition}[Universal sandwich for minimal Misiurewicz parameters]\label{prop:sandwich}
+For all integers \(p>q\ge2\),
+\[
+  \Eloc \;\subseteq\; \Mmin \;\subseteq\; \Tloc.
+\]
+Moreover, for every \(c\in\Eloc\), the witnessing root \(\omega\in\mu_{p}^{*}\)
+is unique, the unique bounded critical orbit is \(0\to c\to\omega c\to\omega c\),
+the reduced orbifold is \((q,p,p,\infty)\) with
+\(\chi_{\mathrm{red}}=\tfrac{1}{q}+\tfrac{2}{p}-2<0\), and
+\(\chi_{\mathrm{can}}=-\infty\).
+\end{proposition}
+
+\begin{proof}
+The inclusion \(\Mmin\subseteq\Tloc\) is Lemma~\ref{lem:forced-orbit} combined
+with Proposition~\ref{prop:ansatz}. For \(\Eloc\subseteq\Mmin\), let
+\(c\in\Eloc\) with witness \(\omega\in\mu_{p}^{*}\), so
+\(c^{p-q}=(\omega-1)^{q}\) and
+\(|\omega-1|\,\sigma_{q}(\omega)^{p/q}>\sigma_{q}(\omega)+1\). Set
+\(a=\omega c\) and \(\varrho:=\sigma_{q}(\omega)|c|\). Since
+\(|c|^{(p-q)/q}=|\omega-1|\), we obtain
+\[
+  \delta
+  :=\varrho^{p/q}-\varrho-|c|
+  =|c|\Bigl(|\omega-1|\,\sigma_{q}(\omega)^{p/q}-\sigma_{q}(\omega)-1\Bigr)>0.
+\]
+In particular \(\varrho^{p/q}>\varrho+|c|>\varrho\), which forces \(\varrho>1\)
+(as \(p/q>1\)). Because \(r\mapsto r^{p/q}-r\) has positive derivative
+\(\tfrac{p}{q}r^{(p-q)/q}-1>0\) on \((1,\infty)\), every \(z\) with
+\(|z|\ge\varrho\) and \(w\in\fc(z)\) satisfy
+\(|w|\ge|z|^{p/q}-|c|\ge|z|+\delta\). By induction, every forward orbit entering
+\(\{|z|\ge\varrho\}\) satisfies \(|z_{n}|\ge|z_{0}|+n\delta\to\infty\) with
+strictly increasing moduli. By Proposition~\ref{prop:ansatz}\textup{(a)},
+\(\fc(a)=\fc(c)=\{a\}\cup\{w_{\zeta}:\zeta\in\mu_{q}^{*}\}\) with
+\(|w_{\zeta}|=|1+\zeta(\omega-1)|\,|c|\ge\varrho\) for every
+\(\zeta\in\mu_{q}^{*}\). Hence every sibling \(w_{\zeta}\) and its entire
+subtree escape, \(R_{c}\) is infinite (forcing \(\chi_{\mathrm{can}}=-\infty\)),
+and \(0\to c\to a\to a\) is the unique bounded forward orbit of \(0\). Strict
+preperiodicity holds because \(0\ne c\ne a\) and \(a\ne0\), so \(c\in\Mmin\).
+Uniqueness of \(\omega\) follows because \(\sigma_{q}(\omega)>1\) (otherwise
+\(|\omega-1|\sigma_{q}(\omega)^{p/q}\le2\sigma_{q}(\omega)\le\sigma_{q}(\omega)+1\),
+contradicting \(c\in\Eloc\)), so \(|c|<\varrho\); any other \(\omega'\in\mu_{p}^{*}\)
+with \(\omega'c\in\fc(c)\) would then have modulus \(|c|<\varrho\) and hence
+could not lie among the escaping siblings. Repellingness of the fixed point
+\(\omega c\) holds for every \(c\in\Mmin\) by the expansion theorem
+\cite[Theorem~7.1]{Siqueira2025b}, and is proved elementarily
+(\(|\lambda|\ge2\)) in Theorem~\ref{thm:family} and
+Proposition~\ref{prop:q2}. Finally,
+\(\chi_{\mathrm{red}}=\tfrac{1}{q}+\tfrac{2}{p}-2\le\tfrac{1}{2}+\tfrac{2}{3}-2=-\tfrac{5}{6}<0\).
+\end{proof}
+
+\begin{theorem}[Infinite closed-form irreducible family for \((q+1,q)\)]\label{thm:family}
+For every integer \(q\ge2\), the correspondence \((w-c)^{q}=z^{q+1}\) is
+irreducible and \(\mathcal{E}_{q+1,q}\neq\emptyset\); explicitly,
+\begin{enumerate}
+  \item[\textup{(i)}] \textbf{Odd \(q\ge3\):}
+    \(-2^{q}\in\mathcal{E}_{q+1,q}\subseteq\mathcal{M}_{q+1,q}^{\min}\)
+    (with \(\omega=-1\), critical orbit \(0\to-2^{q}\to2^{q}\to2^{q}\), and real
+    repelling multiplier \(\lambda=2(q+1)/q>2\)).
+  \item[\textup{(ii)}] \textbf{Even \(q\ge2\):}
+    \(\mathcal{M}_{q+1,q}^{\min}\cap\mathbb{R}=\emptyset\), while
+    \(\bigl\{\bigl(-e^{\mp i\pi/(q+1)}-1\bigr)^{q}\bigr\}
+      \subseteq\mathcal{E}_{q+1,q}\subseteq\mathcal{M}_{q+1,q}^{\min}\),
+    with repelling multiplier modulus
+    \(|\lambda|=\tfrac{2(q+1)}{q}\cos\bigl(\tfrac{\pi}{2(q+1)}\bigr)>2\).
+    For \(q=2\), this recovers \(\{\cs,\cbar\}\).
+\end{enumerate}
+In every case the reduced orbifold is \((q,q+1,q+1,\infty)\) with
+\(\chi_{\mathrm{red}}=\tfrac{1}{q}+\tfrac{2}{q+1}-2<0\) and
+\(\chi_{\mathrm{can}}=-\infty\).
+\end{theorem}
+
+\begin{proof}
+Irreducibility follows from Lemma~\ref{lem:irred} since \(\gcd(q+1,q)=1\). By
+Proposition~\ref{prop:sandwich}, it suffices to check membership in
+\(\mathcal{E}_{q+1,q}\), i.e., \(|\omega-1|\,\sigma_{q}(\omega)^{(q+1)/q}>\sigma_{q}(\omega)+1\),
+together with the multiplier and no-real-solution claims.
+
+\emph{Case \textup{(i)}: odd \(q\ge3\), \(\omega=-1\in\mu_{q+1}^{*}\).}
+Here \(c=(-2)^{q}=-2^{q}\), \(|\omega-1|=2\), and
+\(\lambda=\tfrac{q+1}{q}(1-(-1))=2(q+1)/q>2\). For \(\zeta=e^{2\pi ij/q}\in\mu_{q}^{*}\),
+\(|1+\zeta(-2)|=\sqrt{5-4\cos(2\pi j/q)}\), so
+\(\sigma_{q}(-1)=\sqrt{5-4\cos(2\pi/q)}>1\). Since \(r\mapsto2r^{(q+1)/q}-r\)
+is strictly increasing on \([1,\infty)\) and equals \(1\) at \(r=1\), we have
+\(2\sigma_{q}(-1)^{(q+1)/q}-\sigma_{q}(-1)>1\), hence
+\(-2^{q}\in\mathcal{E}_{q+1,q}\).
+
+\emph{Case \textup{(ii)}: even \(q\ge2\), \(\omega=-e^{-i\alpha}\in\mu_{q+1}^{*}\)
+with \(\alpha:=\pi/(q+1)\in(0,\pi/3]\)} (the conjugate follows by conjugation).
+That \(\mathcal{M}_{q+1,q}^{\min}\cap\mathbb{R}=\emptyset\) follows from
+\(\mathcal{M}_{q+1,q}^{\min}\subseteq\mathcal{T}_{q+1,q}\) and
+Proposition~\ref{prop:ansatz}\textup{(c)}. For \(\omega=-e^{-i\alpha}\), we have
+\(\omega-1=-2\cos(\alpha/2)\,e^{-i\alpha/2}\), so \(|\omega-1|=2\cos(\alpha/2)\),
+and
+\[
+  |\lambda|
+  =\frac{2(q+1)}{q}\cos\!\Bigl(\frac{\alpha}{2}\Bigr)
+  \ge\frac{2(q+1)}{q}\Bigl(1-\frac{\alpha^{2}}{8}\Bigr)
+  =2+\frac{2}{q}\Bigl(1-\frac{\pi^{2}}{8(q+1)}\Bigr)>2
+\]
+since \(8(q+1)\ge24>\pi^{2}\). Set \(\rho:=1+\alpha^{2}/2>1\). Using
+\(\rho^{(q+1)/q}>\rho\), \(\cos(\alpha/2)\ge1-\alpha^{2}/8\), and
+\(\alpha^{2}/2\le\pi^{2}/18<1\):
+\begin{align*}
+  2\cos(\alpha/2)\,\rho^{(q+1)/q}-\rho
+  &>\bigl(2\cos(\alpha/2)-1\bigr)\rho \\
+  &\ge\Bigl(1-\frac{\alpha^{2}}{4}\Bigr)\Bigl(1+\frac{\alpha^{2}}{2}\Bigr)
+  =1+\frac{\alpha^{2}}{4}\Bigl(1-\frac{\alpha^{2}}{2}\Bigr)>1.
+\end{align*}
+Since \(r\mapsto 2\cos(\alpha/2)\,r^{(q+1)/q}-r\) is strictly increasing on
+\([1,\infty)\) (its derivative is
+\(\tfrac{2(q+1)}{q}\cos(\alpha/2)r^{1/q}-1>\sqrt{3}-1>0\)), it remains only to
+show \(\sigma_{q}(\omega)>\rho\). For \(\zeta=e^{i\phi_{j}}\in\mu_{q}^{*}\)
+(\(\phi_{j}=2\pi j/q\), \(1\le j\le q-1\)),
+\[
+  \bigl|1+\zeta(\omega-1)\bigr|^{2}
+  =1+4\cos^{2}(\alpha/2)-4\cos(\alpha/2)\cos(\phi_{j}-\alpha/2).
+\]
+Because \(\tfrac{2\pi}{q}=\tfrac{2(q+1)}{q}\alpha>2\alpha\), we have
+\(\phi_{j}-\alpha/2\in\bigl[\tfrac{3}{2}\alpha,\,2\pi-\tfrac{3}{2}\alpha\bigr]\)
+with \(0<\tfrac{3}{2}\alpha\le\tfrac{\pi}{2}\), so
+\(\cos(\phi_{j}-\alpha/2)\le\cos(\tfrac{3}{2}\alpha)\). Using the identity
+\(1+4\cos^{2}(\alpha/2)-4\cos(\alpha/2)\cos(3\alpha/2)
+=(2\cos(\alpha/2)-1)^{2}+4\cos(\alpha/2)\bigl(1-\cos(3\alpha/2)\bigr)\) and
+\(1-\cos(3\alpha/2)=2\sin^{2}(3\alpha/4)\),
+\((2\cos(\alpha/2)-1)^{2}\ge1-\alpha^{2}/2\), \(\cos(\alpha/2)\ge\sqrt{3}/2>4/5\),
+and (by concavity of \(\sin\) on \([0,\pi/4]\))
+\(\sin(3\alpha/4)\ge\tfrac{2\sqrt{2}}{\pi}\cdot\tfrac{3\alpha}{4}>\tfrac{9}{10}\cdot\tfrac{3\alpha}{4}\)
+(since \(800>81\pi^{2}\)),
+\begin{align*}
+  \sigma_{q}(\omega)^{2}
+  &>1-\frac{\alpha^{2}}{2}+\frac{32}{5}\Bigl(\frac{27\alpha}{40}\Bigr)^{2}
+  =1+\frac{604}{250}\alpha^{2}
+  >1+\Bigl(1+\frac{\pi^{2}}{36}\Bigr)\alpha^{2}\\
+  &\ge\Bigl(1+\frac{\alpha^{2}}{2}\Bigr)^{2}=\rho^{2}.
+\end{align*}
+Thus \(\sigma_{q}(\omega)>\rho\), giving
+\(|\omega-1|\,\sigma_{q}(\omega)^{(q+1)/q}>\sigma_{q}(\omega)+1\) and hence
+\(c=(\omega-1)^{q}\in\mathcal{E}_{q+1,q}\).
+\end{proof}
+
+\begin{remark}[The \(q=1\) polynomial analogue]\label{rem:q1}
+Case~\textup{(i)} is the multivalued continuation of the classical quadratic
+Misiurewicz tip \(c=-2\) of \(z^{2}+c\) (\(0\to-2\to2\to2\)), which formally
+corresponds to \(q=1\); for \(q\ge3\) odd, the correspondence adds \(q-1\)
+nonreal siblings \(2^{q}(2\zeta^{j}-1)\), all outside \(|z|=2^{q}\). For even
+\(q\), including \((3,2)\), no such real parameter exists
+(Theorem~\ref{thm:family}\textup{(ii)}).
+\end{remark}
+
+\begin{proposition}[Exact classification for \(q=2\), \(3\le p\le10\), and the twelve \((5,2)\) points]\label{prop:q2}
+Fix \(q=2\) and an integer \(p\ge3\). Then \(\sigma_{2}(\omega)=|2-\omega|\),
+\(|\mathcal{T}_{p,2}|=(p-1)(p-2)\), and every \(c\in\mathcal{T}_{p,2}\) has
+repelling multiplier modulus \(|\lambda|=\tfrac{p}{2}|\omega-1|\ge2>1\).
+Moreover,
+\[
+  \mathcal{E}_{p,2}=\mathcal{M}_{p,2}^{\min}=\mathcal{T}_{p,2}
+  \qquad\text{for every }3\le p\le10,
+\]
+whereas \(\mathcal{E}_{p,2}\subsetneq\mathcal{T}_{p,2}\) for \(p\ge11\) (failing
+at \(\omega=e^{\pm2\pi i/p}\)). In particular, for \((5,2)\) all twelve
+algebraic roots of \(c^{3}=(\omega-1)^{2}\) (\(\omega\in\mu_{5}^{*}\)) belong
+to \(\mathcal{M}_{5,2}^{\min}\), with multiplier moduli
+\(|\lambda|\in\bigl\{\tfrac{5}{2}\sqrt{\tfrac{5-\sqrt{5}}{2}},\,
+\tfrac{5}{2}\sqrt{\tfrac{5+\sqrt{5}}{2}}\bigr\}\approx\{2.9389,\,4.7553\}\),
+including the exact parameter
+\(c=-1.02723176988\ldots+1.14085645926\ldots i\) within
+\(2.20\times10^{-4}\) of the numerical value recorded in
+\cite{Siqueira2025a}.
+\end{proposition}
+
+\begin{proof}
+Since \(\mu_{2}^{*}=\{-1\}\), \(\sigma_{2}(\omega)=|1-(\omega-1)|=|2-\omega|\).
+Each \(\omega\in\mu_{p}^{*}\) gives \(p-2\) nonzero roots of
+\(c^{p-2}=(\omega-1)^{2}\). If two distinct \(\omega_{1},\omega_{2}\in\mu_{p}^{*}\)
+yielded the same \(c\), then \((\omega_{1}-1)^{2}=(\omega_{2}-1)^{2}\), forcing
+\(\omega_{1}-1=-(\omega_{2}-1)\) and hence \(\omega_{1}+\omega_{2}=2\); since
+\(|\omega_{1}|=|\omega_{2}|=1\), this implies \(\omega_{1}=\omega_{2}=1\), a
+contradiction. Thus \(|\mathcal{T}_{p,2}|=(p-1)(p-2)\). For any
+\(\omega=e^{2\pi ik/p}\in\mu_{p}^{*}\), concavity of \(\sin\) on \([0,\pi/2]\)
+gives
+\[
+  |\lambda|=\frac{p}{2}|\omega-1|=p\sin\!\Bigl(\frac{\pi k}{p}\Bigr)
+  \ge p\sin\!\Bigl(\frac{\pi}{p}\Bigr)
+  \ge p\cdot\frac{2}{\pi}\cdot\frac{\pi}{p}=2>1.
+\]
+Writing \(s=\sin(\pi k/p)\), we have \(|\omega-1|=2s\) and
+\(\sigma_{2}(\omega)=|2-\omega|=\sqrt{5-4\cos(2\pi k/p)}=\sqrt{1+8s^{2}}\), so
+the defining inequality of \(\mathcal{E}_{p,2}\) is
+\(f_{p}(s):=2s(1+8s^{2})^{p/4}-\sqrt{1+8s^{2}}-1>0\). Multiplying
+\(f_{p}'(s)\) by \(\sqrt{1+8s^{2}}\) and using \((p+2)/4>1\) gives
+\begin{align*}
+  \sqrt{1+8s^{2}}\,f_{p}'(s)
+  &=2(1+8s^{2})^{(p+2)/4}-8s+8ps^{2}(1+8s^{2})^{(p-2)/4} \\
+  &\ge1+(4s-1)^{2}+8ps^{2}(1+8s^{2})^{(p-2)/4}>0
+\end{align*}
+for all \(s>0\) and \(p\ge3\). Hence \(\mathcal{E}_{p,2}=\mathcal{T}_{p,2}\)
+holds if and only if \(f_{p}(\sin(\pi/p))>0\). Direct evaluation gives
+\(f_{p}(\sin(\pi/p))>0\) for \(3\le p\le10\), with values
+\(3.81,\,3.83,\,3.22,\,2.46,\,1.75,\,1.14,\,0.63,\,0.23\) for
+\(p=3,\dots,10\), whereas \(f_{p}(\sin(\pi/p))<0\) for
+\(p\in\{11,12,13\}\) (values \(-0.1008,-0.3638,-0.5768\)). For all \(p\ge14\),
+\(s_{p}=\sin(\pi/p)\le\pi/p\) gives
+\[
+  2s_{p}(1+8s_{p}^{2})^{p/4}
+  \le\frac{2\pi}{p}\exp\!\Bigl(\frac{2\pi^{2}}{p}\Bigr)
+  \le\frac{2\pi}{14}\exp\!\Bigl(\frac{2\pi^{2}}{14}\Bigr)<1.84<2
+  <\sqrt{1+8s_{p}^{2}}+1,
+\]
+since \(p\mapsto\tfrac{2\pi}{p}\exp(2\pi^{2}/p)\) is strictly decreasing on
+\((0,\infty)\); hence \(f_{p}(s_{p})<0\) for every \(p\ge11\). By
+Proposition~\ref{prop:sandwich}, \(\mathcal{E}_{p,2}=\mathcal{M}_{p,2}^{\min}=\mathcal{T}_{p,2}\)
+for \(3\le p\le10\). At \(p=5\), \(|\omega-1|=\sqrt{(5\mp\sqrt{5})/2}\) gives
+the stated multiplier moduli, and \(\omega=e^{6\pi i/5}\) yields the exact
+second-quadrant root \(c=-1.02723176988\ldots+1.14085645926\ldots i\).
+\end{proof}
+
+\begin{proposition}[The \(p=11\) two-step certificate]\label{prop:p11}
+Every \(c\in\mathcal{T}_{11,2}\) belongs to \(\mathcal{M}_{11,2}^{\min}\).
+The one-step set is strict: \(\mathcal{E}_{11,2}\subsetneq\mathcal{T}_{11,2}\).
+\end{proposition}
+
+\begin{proof}
+The critical orbit is \(0\to c\to\omega c\to\omega c\), and the multiplier
+\(|\lambda|=(11/2)|\omega-1|\ge2>1\) is repelling. For each of the \(90\)
+parameters, the sibling \(s=c(2-\omega)\) must escape. The Arb script
+\texttt{code/verify\_p11\_depth2.py} verifies, at \(100\)-digit precision,
+that every first-step image of \(s\) either lies outside a
+parameter-dependent disk \(B(0,R_{+})\), or has both second-step images
+outside that disk, where
+\(R_{+}^{11/2}-R_{+}>|c|\), so \(R_{+}>R_{\mathrm{esc}}(|c|)\). Hence every
+forward orbit of \(s\) leaves the disk after at most two steps, and the
+bounded orbit of \(0\) is unique. The minimum two-step image margin is
+\(0.11215\ldots\), the minimum escape-radius gap is \(0.08481\ldots\), and
+the transcript is \texttt{code/verify\_p11\_depth2.out}.
+\end{proof}
+
+\begin{theorem}[Transversality for minimal two-step parameters]\label{thm:transversal}
+Let \(p>q\ge2\) be coprime, and let \(a\) be a Misiurewicz parameter whose
+critical orbit is \(0\to a\to a\omega\to a\omega\) for some
+\(\omega\in\mu_{p}^{*}\). Put \(r=p/q\). Then
+\(a^{p-q}=(\omega-1)^{q}\), and Siqueira's transversality condition holds at
+\(a\). More precisely, with \(P\) the branch of \(z^{r}\) satisfying
+\(P(a)=a(\omega-1)\) and
+\[
+  w(c)=\omega^{-r}P(c+P(c))-P(c),
+\]
+one has
+\[
+  w(a)=0,
+  \qquad
+  w'(a)=r(r-1)\frac{(\omega-1)^{2}}{\omega}\ne0.
+\]
+\end{theorem}
+
+\begin{proof}
+The critical orbit condition gives \(a^{p-q}=(\omega-1)^{q}\). The two
+branches along the orbit are
+\[
+  f_{1,c}(z)=c+P(z),
+  \qquad
+  f_{2,c}(z)=c+\omega^{-r}P(z).
+\]
+At \(c=a\), \(P(a)=a(\omega-1)\), so \(f_{1,a}(a)=a+P(a)=a\omega\).
+Also \(P(a\omega)=P(a)\omega^{r}=a(\omega-1)\omega^{r}\), hence
+\[
+  f_{2,a}(a\omega)
+  =a+\omega^{-r}P(a\omega)
+  =a+a(\omega-1)=a\omega.
+\]
+Thus \(g_{c}=f_{1,c}\), \(h_{c}=f_{2,c}\), and
+\[
+  w(c)=h_{c}(g_{c}(c))-g_{c}(c)
+  =\omega^{-r}P(c+P(c))-P(c).
+\]
+Since \(P'(z)=rP(z)/z\),
+\[
+  P'(a)=r(\omega-1),
+  \qquad
+  P'(a\omega)=r(\omega-1)\omega^{r-1}.
+\]
+Therefore
+\[
+\begin{aligned}
+  w'(a)
+  &=\omega^{-r}P'(a\omega)(1+P'(a))-P'(a)\\
+  &=r(\omega-1)\bigl[\omega^{-1}(1+r(\omega-1))-1\bigr]\\
+  &=r(r-1)\frac{(\omega-1)^{2}}{\omega}\ne0.
+\end{aligned}
+\]
+The last expression is nonzero because \(r>1\) and \(\omega\ne1\).
+\end{proof}
+
+\begin{corollary}\label{cor:transversal}
+Every minimal two-step Misiurewicz parameter of every coprime \(p>q\ge2\)
+satisfies Siqueira's transversality condition. In particular, this holds at
+\(\cs\), at every parameter of the \((q+1,q)\) family of
+Theorem~\ref{thm:family}, and at the \((p,2)\) parameters certified in
+Propositions~\ref{prop:q2} and~\ref{prop:p11}. Consequently, Siqueira's
+similarity theorem \cite[Theorem~B]{Siqueira2025a} applies at each such
+parameter.
+\end{corollary}
+
+\begin{remark}[The general transversality reduction]\label{rem:transversal-reduction}
+For an arbitrary Misiurewicz parameter, let \(\xi(c)\) be Siqueira's
+Misiurewicz point, let \(G_z=g_a'(a)\) be the derivative of \(g_c\) at the
+critical value along the preperiodic block, and let \(\lambda\) be the
+multiplier of the repelling cycle. Differentiating
+\(g_c(\xi(c))=z_\ell(c)\) and the fixed-point equation
+\(h_c(z_\ell(c))=z_\ell(c)\) gives
+\[
+  w'(a)=(1-\lambda)G_z\bigl(\xi'(a)-1\bigr).
+\]
+Since \(1-\lambda\ne0\) and \(G_z\ne0\), the full transversality conjecture is
+equivalent to \(\xi'(a)\ne1\). Theorem~\ref{thm:transversal} proves this for
+the minimal two-step class, and Section~\ref{sec:general-transversal} proves it
+for every Misiurewicz parameter of every coprime \((p,q)\).
+\end{remark}
+
+\section{Transversality for all coprime exponents}\label{sec:general-transversal}
+
+The minimal two-step theorem is the first case of a general valuation
+argument. The argument does not need an induction on the cycle block: it
+proves the twisted nonvanishing directly. The only arithmetic input is the
+existence of a prime over \(p\) at which the seam factor \(\eta-1\) is smaller
+than \(p\).
+
+\begin{theorem}[Transversality for coprime exponents]\label{thm:general-transversal}
+Let \(p>q\ge2\) be coprime, and let \(a\) be a Misiurewicz parameter of
+\(\fc(z)=\{w\in\C:(w-c)^{q}=z^{p}\}\), with critical orbit
+\[
+  0\longrightarrow a=z_0\longrightarrow z_1\longrightarrow\cdots
+  \longrightarrow z_\ell\longrightarrow\cdots\longrightarrow z_{\ell+n}=z_\ell,
+\]
+where \(\ell\ge1\) is the minimal preperiod and \(n\ge1\) is the exact period
+of the repelling cycle. Then Siqueira's transversality condition holds at
+\(a\): \(w'(a)\ne0\).
+\end{theorem}
+
+\begin{proof}
+Choose branch labels \(\zeta_j^{q}=1\) with
+\(z_j=a+\zeta_jz_{j-1}^{r}\), \(r=p/q\), and put
+\[
+  u_0(c)=c,\qquad u_j(c)=c+\zeta_ju_{j-1}(c)^{r}.
+\]
+Then \(u_j(a)=z_j\). Siqueira's \(g_c\) is
+\(f_{\ell,c}\circ\cdots\circ f_{1,c}\) and
+\(h_c=f_{\ell+n,c}\circ\cdots\circ f_{\ell+1,c}\), so
+\[
+  w(c)=h_c(g_c(c))-g_c(c)=u_{\ell+n}(c)-u_\ell(c).
+\]
+Hence
+\[
+  w'(a)=V_{\ell+n}-V_\ell,\qquad
+  V_0=1,\qquad V_j=1+D_jV_{j-1},
+\]
+where
+\[
+  D_j=\zeta_jrz_{j-1}^{r-1}=\frac{r(z_j-a)}{z_{j-1}}.
+\]
+From \(z_{\ell+n}=z_\ell\),
+\[
+  \zeta_{\ell+n}z_{\ell+n-1}^{r}=\zeta_\ell z_{\ell-1}^{r}
+  \ \Longrightarrow\
+  \eta:=\frac{z_{\ell+n-1}}{z_{\ell-1}}\in\mu_{p}.
+\]
+Minimality of \(\ell\) gives \(\eta\ne1\). Since \(z_{\ell+n}=z_\ell\),
+\[
+  D_{\ell+n}=\frac{r(z_\ell-a)}{z_{\ell+n-1}}=\frac{D_\ell}{\eta},
+\]
+and therefore
+\[
+  w'(a)=\frac{D_\ell}{\eta}\bigl(V_{\ell+n-1}-\eta V_{\ell-1}\bigr).
+  \tag{6.1}
+\]
+
+Let \(K=\mathbb{Q}(a,z_1,\dots,z_{\ell+n-1},\zeta_1,\dots,\zeta_{\ell+n})\).
+The Misiurewicz equations make \(a\) algebraic: eliminating the \(z_j\) from
+\((z_j-a)^{q}=z_{j-1}^{p}\), \(z_0=a\), \(z_{\ell+n}=z_\ell\), with fixed
+branch labels, gives a nonzero polynomial in \(a\) over
+\(\mathbb{Z}[\zeta_q]\). The elimination is not identically zero because
+\(w(c)=u_{\ell+n}(c)-u_\ell(c)\not\equiv0\): as \(c\to\infty\),
+\(u_j(c)\sim C_jc^{r^{j}}\) with \(C_j\ne0\), and \(r^{\ell+n}>r^{\ell}\), so
+the top term cannot cancel. Thus \(K\) is a number field.
+
+Choose a prime \(\mathfrak{p}\mid p\) of \(K\) with
+\[
+  v_{\mathfrak{p}}(\eta-1)<v_{\mathfrak{p}}(p).
+  \tag{6.2}
+\]
+Such a prime exists. If \(d=\operatorname{ord}(\eta)\) is not a prime power,
+then \(\Phi_d(1)=1\), so \(\eta-1\) is a unit at every prime. If
+\(d=\rho^{j}\), then at the unique prime over \(\rho\) one has
+\(v(\eta-1)/v(p)=1/(k\varphi(d))\) with \(p=\rho^{k}m\), and the only equality
+case \(k=1\), \(d=2\), \(p\equiv2\pmod4\) is repaired by passing to an odd
+prime factor of \(p\).
+
+We claim that \(v(a)\ge0\) and \(v(z_j)\ge0\). Suppose \(v(a)<0\). From
+\((z_j-a)^{q}=z_{j-1}^{p}\),
+\[
+  v(z_j-a)=\frac pq\,v(z_{j-1}).
+\]
+For \(j=1\), \(v(z_1-a)=\frac pq v(a)<v(a)\), so
+\(v(z_1)=\frac pq v(a)\); inductively \(v(z_j)=(p/q)^{j}v(a)<0\). The closure
+\(z_{\ell+n}=z_\ell\) then gives
+\((p/q)^{\ell+n}v(a)=(p/q)^{\ell}v(a)\), impossible because \(v(a)\ne0\) and
+\(p\ne q\). Hence \(v(a)\ge0\), and then \(v(z_j)\ge0\) inductively.
+
+Consequently, at \(\mathfrak{p}\),
+\[
+  v(D_j)=v(p)-v(q)+\frac{p-q}{q}v(z_{j-1})
+  =v(p)+\frac{p-q}{q}v(z_{j-1})\ge v(p),
+\]
+using \(\gcd(p,q)=1\). It follows by induction that \(v(V_j-1)\ge v(p)\) for
+every \(j\), so \(V_j\equiv1\pmod{\mathfrak{p}}\).
+
+Now write
+\[
+  V_{\ell+n-1}-\eta V_{\ell-1}
+  =(1-\eta)+\bigl[(V_{\ell+n-1}-1)-\eta(V_{\ell-1}-1)\bigr].
+\]
+The bracket has valuation at least \(v(p)\), while
+\(v(1-\eta)=v(\eta-1)<v(p)\) by (6.2). The ultrametric inequality therefore
+gives
+\[
+  v\bigl(V_{\ell+n-1}-\eta V_{\ell-1}\bigr)=v(\eta-1)<\infty.
+\]
+By (6.1),
+\[
+  v(w'(a))=v(D_\ell)+v(\eta-1)<\infty.
+\]
+Hence \(w'(a)\ne0\).
+\end{proof}
+
+\begin{corollary}\label{cor:general-transversal}
+For every coprime \(p>q\ge2\), Siqueira's similarity theorem
+\cite[Theorem~B]{Siqueira2025a} holds at every Misiurewicz parameter of
+\(\fc\).
+\end{corollary}
+
+\begin{remark}[The naive \((\eta-1)^{2}\) factorization]\label{rem:naive-factorization}
+The seam factor enters to first order, not second order. In the minimal
+two-step case \(w'=r(r-1)(\eta-1)^{2}/\eta\), and the cofactor has
+\(v(r)=v(p)>0\); it is not a unit. For \(\ell\ge2\) there is no algebraic
+factorization \(w'=(\eta-1)^{2}U\) with \(U\) regular: at the degenerate
+\(\eta=1\) solution \(a=-3\omega\), \(z_1=a\omega\), \(z_2=z_1\) of the
+\((3,2)\), \((\ell,n)=(2,1)\) equations, one has
+\(w'=-\tfrac{81}{16}-\tfrac{27\sqrt3}{16}i\ne0\). The correct statement is the
+first-order valuation \(v(w')=v(D_\ell)+v(\eta-1)>0\).
+\end{remark}
+
+\begin{remark}[Scope]\label{rem:transversal-scope}
+The argument uses only \(\gcd(p,q)=1\), the orbit equations, and
+\(\eta\ne1\); it does not use the cycle being repelling or the uniqueness of
+the bounded orbit. For non-coprime pairs the strict comparison between the
+bracket \((V_{\ell+n-1}-1)-\eta(V_{\ell-1}-1)\) and \(\eta-1\) can fail when
+the only excess prime is \(2\) and \(\eta=-1\). The case \((4,2)\) is
+Siqueira's Theorem~3.1 \cite{Siqueira2025a}; the remaining \(p=2q\) cases with
+\(\eta=-1\) are not covered by this argument.
+\end{remark}
+
+
+\section{Discussion and open problems}\label{sec:discussion}
+
+Sections~\ref{sec:orbifold} and~\ref{sec:family} place \(\cs\) in a broader
+classification while keeping the limits of the result explicit. By
+Lemma~\ref{lem:forced-orbit}, any minimal-postcritical Misiurewicz point
+(\(|P_{c}^{\mathrm{b}}|=2\)) in any \((p,q)\) family must satisfy the two-step
+equation \(c^{p-q}=(\omega-1)^{q}\). For \((3,2)\), Corollary~\ref{cor:unique32}
+gives a complete census at minimal cardinality: \(\{\cs,\cbar\}\) are the only
+such parameters. More generally, Theorem~\ref{thm:family} provides an explicit
+closed-form minimal Misiurewicz parameter for every irreducible correspondence
+\((q+1,q)\) (\(q\ge2\)), revealing a sharp parity split: real parameters
+\(c=-2^{q}\) when \(q\ge3\) is odd, and nonreal conjugate pairs with no real
+minimal counterpart when \(q\ge2\) is even.
+
+For \(q=2\) and \(p>3\), the relation \(c^{p-2}=(\omega-1)^{2}\) is multivalued,
+and Proposition~\ref{prop:q2} certifies all \((p-1)(p-2)\) algebraic solutions
+as minimal Misiurewicz points for every \(3\le p\le11\) (Proposition~\ref{prop:q2}
+for \(3\le p\le10\) and Proposition~\ref{prop:p11} for \(p=11\)). In particular, for
+\((5,2)\), the principal determination of \(c=[\zeta(\omega-1)]^{2/3}\),
+\(\zeta=\pm1\), produces eight of the twelve solutions and misses four; one
+missed value is \(c=-1.02723176988\ldots+1.14085645926\ldots i\) (and its
+conjugate), whose distance to the recorded numerical value
+\(-1.027124+1.141048i\) \cite[Section~1.1 and Figure~1]{Siqueira2025a} is
+\(2.20\times10^{-4}\). The two-step residual is at most \(10^{-8}\) at the
+printed truncation of the exact root and \(3.7\times10^{-3}\) at the recorded
+value, so the recorded parameter is plausibly a numerical approximation to this
+exact Misiurewicz point; we do not claim that the two coincide. At
+\(p=11\), \(\mathcal{E}_{p,2}\subsetneq\mathcal{T}_{p,2}\) (failing at
+\(\omega=e^{\pm2\pi i/11}\)); this reflects failure of the
+\emph{one-step radial escape bound} defining \(\mathcal{E}_{p,2}\), and
+Proposition~\ref{prop:p11} shows that the two-step escape argument still
+proves \(\mathcal{M}_{11,2}^{\min}=\mathcal{T}_{11,2}\). Whether
+\(\mathcal{M}_{p,2}^{\min}=\mathcal{T}_{p,2}\) for \(p\ge13\) (with
+\(\gcd(p,2)=1\)), via escape of the sibling \(w\) after several steps, is
+left open.
+
+For transversality, Theorem~\ref{thm:transversal} settles the minimal two-step
+class in every coprime \((p,q)\): the derivative is
+\(r(r-1)(\omega-1)^{2}/\omega\ne0\), so Siqueira's self-similarity theorem
+applies at \(\cs\), at the \((q+1,q)\) family, and at the certified \((p,2)\)
+points. Theorem~\ref{thm:general-transversal} extends this to every Misiurewicz
+parameter of every coprime \((p,q)\), for every preperiod and cycle length: the
+seam factor \(\eta=z_{\ell+n-1}/z_{\ell-1}\) is a nontrivial \(p\)-th root of
+unity, and a first-order \(p\)-adic valuation argument gives
+\(v(w')=v(D_\ell)+v(\eta-1)>0\). For polynomial maps, the analogous
+transversality is obtained from generalized dynatomic polynomials and their
+discriminants \cite{HutzTowsley2015}. The non-coprime correspondence cases
+outside \((4,2)\) remain open.
+
+Table~\ref{tab:known} places the newly constructed families beside the two
+parameters recorded earlier. The \((4,2)\) example is not the closest dynamical
+analogue of \((3,2)\): the correspondence \((w-c)^{2}=z^{4}\) is reducible,
+equivalent to the semigroup \(\langle z^{2}+c,-z^{2}+c\rangle\) of
+\cite[Example~2.1]{Siqueira2025b}, so each forward step is single-valued and
+the multivalued branch structure is not exercised. By contrast, every
+\((q+1,q)\) correspondence is irreducible (\(\gcd(q+1,q)=1\)), and \((3,2)\) is
+the smallest irreducible member, lying in the regime \(q^{2}>p\) where the
+dimension theorem of \cite{Siqueira2023} is silent.
+
+Two limits bound our claims. First, priority: we searched Crossref, OpenAlex
+full text, arXiv, and the full texts of the cited papers, and found no
+occurrence of \(\cs\) or the \((q+1,q)\) family; we did not have MathSciNet or
+zbMATH, and the search is current to November 2026. The construction is
+elementary, and individual values may be known in Siqueira's group in
+unpublished form. Second, we do not claim that \(\cs\) is a distinguished tip
+of the Multibrot set \(M_{3,2}\); that identification remains open.
+
+What these exact families supply is a structured benchmark suite. A four-point
+orbifold \((q,p,p,\infty)\) has one complex modulus (one free cross-ratio);
+rescaling \(z\mapsto z/c\) sends its four marked points \((0,c,\omega c,\infty)\)
+to \((0,1,\omega,\infty)\), so the modulus depends only on
+\(\omega\in\mu_{p}^{*}\) and not on which \((p-q)\)-th root \(c\) is chosen,
+whereas a three-point orbifold is rigid; in the Fuchsian ODE description this
+is the accessory-parameter step. A solver for that step can therefore be tested
+not only at \((2,4,4,\infty)\) (\(c=-2\)) and \((2,3,3,\infty)\) (\(\cs\)),
+but across the entire irreducible sequence \((q,q+1,q+1,\infty)\) of
+Theorem~\ref{thm:family} and the twelve exact \((5,2)\) points of
+Proposition~\ref{prop:q2}, with exact orbit, sibling, multiplier, and
+reduced-characteristic data in every case.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\((p,q)\) & parameter & critical orbit & \shortstack{reduced\\orbifold} & source \\
+\midrule
+\((4,2)\) & \(-2\) (6 total) & \(0\to-2\to2\to2\) & \((2,4,4,\infty)\)
+  & \cite[Ex.~2.1]{Siqueira2025b}; Prop.~\ref{prop:q2} \\
+\((5,2)\) & \(-1.027124+1.141048i\)\textsuperscript{\(\ast\)} & not stated & not stated
+  & \cite[Sec.~1.1, Fig.~1]{Siqueira2025a} \\
+\((5,2)\) & 12 roots of \(c^{3}=(\omega-1)^{2}\) & \(0\to c\to\omega c\to\omega c\)
+  & \((2,5,5,\infty)\) & Prop.~\ref{prop:q2} \\
+\((3,2)\) & \(\cs=\tfrac32-\tfrac{3\sqrt3}{2}i\) (unique pair) & \(0\to\cs\to\cbar\to\cbar\)
+  & \((2,3,3,\infty)\) & Thm.~\ref{thm:main}; Cor.~\ref{cor:unique32} \\
+\((4,3)\) & \(-8\) (real) & \(0\to-8\to8\to8\)
+  & \((3,4,4,\infty)\) & Thm.~\ref{thm:family}\textup{(i)} \\
+\((q+1,q)\) & \(-2^{q}\) (odd \(q\)); \((\omega-1)^{q}\) (even \(q\)) & \(0\to c\to\omega c\to\omega c\)
+  & \((q,q+1,q+1,\infty)\) & Thm.~\ref{thm:family} \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Explicit minimal-postcritical Misiurewicz parameters for
+\(\fc(z)=z^{p/q}+c\). The previously recorded \((5,2)\) value is numerical
+(marked \(\ast\)), quoted to six decimals; Proposition~\ref{prop:q2} upgrades
+it to all twelve exact algebraic minimal Misiurewicz points (and certifies all
+\((p-1)(p-2)\) two-step points for \(3\le p\le11\)). At every exact entry,
+the reduced orbifold is hyperbolic and Siqueira's full canonical orbifold is
+infinitely ramified with \(\chi_{\mathrm{can}}=-\infty\).}
+\label{tab:known}
+\end{table}
+
+\section{Conclusion}
+
+(i) Yes: \(\cs=\tfrac32-\tfrac{3\sqrt3}{2}i\) is a Misiurewicz point for the
+\((3,2)\) correspondence, with critical orbit \(0\to\cs\to\cbar\to\cbar\) and
+multiplier \(\tfrac{3\sqrt3}{2}e^{i\pi/6}\).
+(ii) It has the closed form \(c=(\omega-1)^{2}\) with \(\omega=e^{2\pi i/3}\),
+attains the minimum bounded postcritical cardinality \(|P_{c}^{\mathrm{b}}|=2\),
+and together with \(\cbar\) exhausts all minimal-postcritical Misiurewicz
+parameters of \((3,2)\) (Corollary~\ref{cor:unique32}).
+(iii) Its reduced orbifold is \((2,3,3,\infty)\) with
+\(\chi_{\mathrm{red}}=-5/6\) (while \(\chi_{\mathrm{can}}=-\infty\)), and the
+same mechanism extends to an explicit infinite family of irreducible minimal
+Misiurewicz parameters for every \((q+1,q)\) (\(q\ge2\),
+Theorem~\ref{thm:family}) as well as an immediate-escape criterion certifying
+all \((p-1)(p-2)\) minimal two-step points of \((p,2)\) for \(3\le p\le11\)
+(Proposition~\ref{prop:q2} and Proposition~\ref{prop:p11}), including all
+twelve exact \((5,2)\) points. For every minimal two-step Misiurewicz
+parameter of every coprime \((p,q)\), Siqueira's transversality condition
+holds, with \(w'(a)=r(r-1)(\omega-1)^{2}/\omega\ne0\). More generally, it holds
+at every Misiurewicz parameter of every coprime \((p,q)\), for every preperiod
+and cycle length (Theorem~\ref{thm:general-transversal}). Consequently the
+Multibrot set and the filled Julia set are asymptotically self-similar at each
+such parameter by \cite[Theorem~B]{Siqueira2025a}.
+
+\section*{Declarations}
+
+\subsection*{Author contributions}
+The author conceived the research problem, carried out the mathematical
+analysis, reviewed the Lean formalization, and wrote the manuscript.
+
+\subsection*{AI-use disclosure}
+AI research assistants were used for LaTeX drafting, editorial restructuring,
+Lean~4 proof engineering, and independent proof auditing. The author selected
+the research problem, is responsible for every mathematical claim in the final
+text, reviewed the Lean artifact reported in Appendix~\ref{app:lean}, and
+approved the submitted version. No AI system is an author, and none is
+accountable for the content.
+
+\subsection*{Data and code availability}
+The Lean~4 artifact is the \texttt{lean/} directory of the Fractonia
+publication repository for this preprint. It contains 42 content modules in the
+\texttt{Fractonia} import closure, four standalone modules, and eight
+\texttt{Transversality/} modules (55 Lean source files), including
+\texttt{Cusp/GlynnMisiurewicz.lean} (the 72 audited declarations),
+\texttt{Cusp/GlynnPostcriticalSet.lean} (the bounded postcritical set and
+strict preperiodicity), \texttt{Transversality/CyclotomicPrime.lean} and
+\texttt{Transversality/CyclotomicPrimeTransfer.lean} (the cyclotomic-prime
+lemma and its passage to a general number field),
+\texttt{axiom-audit-misiurewicz.txt} (the
+\texttt{\#print axioms} audit of the 72 declarations),
+\texttt{axiom-audit-postcritical-set.txt} (the companion
+strict-preperiodicity audit), \texttt{formalization.yaml},
+\texttt{THEOREMS.md}, and \texttt{README.md} with the exact commands. The
+artifact is pinned to Lean \texttt{leanprover/lean4:v4.34.0} and Mathlib
+commit \texttt{bbcd1968ee6950abe88b85dba6995da346c4b2a8}; the Lean version is
+in \texttt{lean/lean-toolchain} and \texttt{lean/formalization.yaml}, the
+Mathlib commit in \texttt{lean/formalization.yaml} and
+\texttt{lean/lake-manifest.json}. \texttt{formalization.yaml} lists selected
+headline declarations of the Misiurewicz module;
+\texttt{axiom-audit-misiurewicz.txt} lists all 72. The default
+\texttt{lake build} covers the 42-module artifact, the three standalone
+\texttt{Dimension} modules, and the eight \texttt{Transversality/} modules;
+\texttt{lean/README.md} records the build and the
+direct \texttt{lean} invocation (section \emph{Verification}) used for the
+saved audits. Appendix~\ref{app:lean} records what the check covers.
+The \(p=11\) two-step certificate is in \texttt{code/}:
+\texttt{verify\_p11\_depth2.py}, its transcript
+\texttt{verify\_p11\_depth2.out}, and a short README. It uses 100-digit
+\texttt{Arb} ball arithmetic and verifies the 90 parameters of
+\(\mathcal{T}_{11,2}\).
+
+\subsection*{Funding}
+None.
+
+\subsection*{Conflict of interest}
+The author declares no competing interests.
+
+\appendix
+
+\section{Machine-checked audit}\label{app:lean}
+
+The file \texttt{GlynnMisiurewicz.lean} encodes the correspondence as the
+relation \(\mathrm{Branch}(c,z,w):(w-c)^{2}=z^{3}\) (and, for the general
+\((p,q)\) family, \(\mathrm{BranchPQ}(p,q,c,z,w):(w-c)^{q}=z^{p}\)). Apart from
+the multiplier clause, no branch of \(z^{p/q}\) is chosen: the orbit, escape,
+two-step, and postcritical clauses quantify over all \(w\) with
+\((w-c)^{q}=z^{p}\). The multiplier clause selects the principal branch of
+Theorem~\ref{thm:main} explicitly. It checks the branch values at \(\cs\) and
+\(\cbar\), the escape inequality of
+Lemma~\ref{lem:escape} in the quantitative form \(|w|\ge2|z|-3\), and the two
+children of each postcritical point. It also checks existence and uniqueness of
+the bounded orbit, the two-step ansatz of Proposition~\ref{prop:ansatz} (the
+\((3,2)\) case including its ``no real \(c\)'' clause, and the general
+\((p,q)\) integer-power form \(c^{p-q}=(\omega-1)^{q}\)), the bounded postcritical count
+of Proposition~\ref{prop:orb} at \(\cs\) (the bounded postcritical set is
+exactly \(\{\cs,\cbar\}\)), the non-containment half of the minimality in
+Proposition~\ref{prop:orb} (both \((3,2)\) and general \((p,q)\): at a
+Misiurewicz parameter the bounded postcritical set is not contained in
+\(\{c\}\)), the multiplier of
+Theorem~\ref{thm:main} (the branch \(z\mapsto\cs+z^{3/2}\), realized as the
+principal branch \(z\mapsto\cs+z\sqrt z\), fixes \(\cbar\), and its holomorphic
+derivative at \(\cbar\) is \(\tfrac32\sqrt{\cbar}=\tfrac32\bar t\), of modulus
+\(3\sqrt3/2>1\), so \(\cbar\) is repelling; the multiplier is defined in the
+file as the derivative, and \texttt{sqrt\_cbar}, \texttt{branchMap\_hasDerivAt},
+\texttt{branchMap\_repelling} close it), and the arithmetic
+\(\chi=-5/6\). The 13 declarations added for Sections~\ref{sec:orbifold}
+and~\ref{sec:family} check, in the branch-free relational form, the converse
+of Proposition~\ref{prop:ansatz}, the sibling coincidence
+\(\fc(a)=\fc(c)\), the algebraic multiplier identity
+\(\tfrac{p\,a^{p-1}}{q\,(a-c)^{q-1}}=\tfrac pq(1-\omega^{-1})\), the unique
+preimage \(c\in\fc(z)\iff z=0\) and the forced two-step orbit of
+Lemma~\ref{lem:forced-orbit}, the facts \(c\in P_{c}^{\mathrm{b}}\) and
+``at least two postcritical points'', the \((3,2)\) uniqueness statement of
+Corollary~\ref{cor:unique32} (under the hypothesis that the nonzero iterates
+lie in \(\{c,a\}\)), the polar form of the multiplier, the algebraic two-step
+orbit \(0\to-2^{q}\to2^{q}\to2^{q}\) for every odd \(q\), the bound
+\(\chi_{\mathrm{red}}\le-5/6\) for \((q,q+1,q+1,\infty)\), and the injectivity
+\((\omega_{1}-1)^{2}=(\omega_{2}-1)^{2}\Rightarrow\omega_{1}=\omega_{2}\) on the
+unit circle used in Proposition~\ref{prop:q2}.
+
+The audit covers 72 declarations. These are theorem and lemma declarations, not
+every declaration in the file; the definitions and the relations
+\texttt{Branch} and \texttt{BranchPQ} are not counted. Every audited
+declaration depends only on \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}; there is no \texttt{sorryAx} and no
+\texttt{native\_decide}. An axiom audit checks dependencies, not statement
+fidelity, so Table~\ref{tab:lean} separates what the kernel proves from what is
+proved by hand or cited.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\theHtable}{lean}% keep the appendix link distinct from Table 1
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.29\textwidth}
+                  >{\raggedright\arraybackslash}p{0.29\textwidth}
+                  >{\raggedright\arraybackslash}p{0.29\textwidth}@{}}
+\toprule
+Kernel-checked & Hand-proved & Cited \\
+\midrule
+\texttt{GlynnMisiurewicz.lean}, 72 declarations:
+branch values \(t^{3}=-3\sqrt3\,i\), \(\bar t^{3}=3\sqrt3\,i\),
+\(c^{3}=\bar c^{3}=-27\);
+the children of \(c\) and \(\bar c\);
+escape bound, existence and uniqueness of the bounded orbit;
+two-step ansatz, \((3,2)\) and general integer-power form, and its converse;
+sibling coincidence \(\fc(a)=\fc(c)\) and the algebraic multiplier identity;
+\(c\in\fc(z)\iff z=0\), the forced two-step orbit, \(c\in P_{c}^{\mathrm{b}}\),
+and \(\neg(P_{c}^{\mathrm{b}}\subseteq\{c\})\);
+\((3,2)\) uniqueness at two postcritical points;
+bounded postcritical set \(\{\cs,\cbar\}\);
+derivative \(\tfrac32\bar t\), its modulus, polar form, \(\cbar\) repelling;
+\(\chi=-5/6\) and \(\chi_{\mathrm{red}}\le-5/6\) for \((q,q+1,q+1,\infty)\);
+two-step orbit for odd \(q\); \(\omega\)-injectivity for \((p,2)\).
+&
+Lemma~\ref{lem:irred} (irreducibility);
+the analytic escape inequalities of Proposition~\ref{prop:sandwich},
+Theorem~\ref{thm:family}\textup{(ii)} and Proposition~\ref{prop:q2}
+(including the sibling-modulus bounds and the numerical values
+\(f_{p}(\sin(\pi/p))\)), hence
+\(\Eloc\subseteq\Mmin\subseteq\Tloc\), membership of the explicit \((q+1,q)\)
+parameters in \(\Eloc\), and the \((p,2)\) classification;
+escape of the siblings for odd \(q\).
+&
+Siqueira \cite[Defs.~2.1, 2.6 and Thms.~2.1, 7.1]{Siqueira2025b}:
+Misiurewicz condition, orbifold, uniformizer, local agreement;
+\cite[Thm.~7.3]{Siqueira2025b}: \(J_{\cs}=K_{\cs}\);
+\cite[Example~2.1]{Siqueira2025b}: \((4,2)\) orbit;
+\cite[Section~1.1 and Figure~1]{Siqueira2025a}: \((5,2)\) numerical value.
+\\
+\bottomrule
+\end{tabular}
+\caption{What the Lean artifact checks, what is proved by hand, and what is
+cited. The first column summarizes the 72 audited declarations of
+\texttt{GlynnMisiurewicz.lean}.}
+\label{tab:lean}
+\end{table}
+
+The fractional-power notation \(c=[\zeta(\omega-1)]^{q/(p-q)}\) discussed in
+Section~\ref{sec:discussion} (as opposed to the polynomial form
+\(c^{p-q}=(\omega-1)^{q}\) of Proposition~\ref{prop:ansatz}) is multivalued: a
+single-valued complex power requires a determination, and the formula also
+fixes a \(q\)-th root \(\zeta\). Mathlib's \texttt{Complex.cpow} is single-valued---the file uses it,
+with \texttt{Complex.cpow\_neg}, for
+\(\cbar^{-1/2}=\bar t^{-1}\)---so the kernel statement is the branch-free
+integer form \(c^{p-q}=(\omega-1)^{q}\), and passing to a particular
+determination is a hand step. For \((3,2)\) the displayed formula is
+\(c=(\omega-1)^{2}\) and is checked exactly.
+ Three qualifications complete the audit. \texttt{minimality\_card} proves only
+\(\neg\,P_{c}^{\mathrm{b}}\subseteq\{c\}\); the further declarations
+\texttt{mem\_postcritical\_self} and \texttt{exists\_second\_postcritical}
+kernel-check \(c\in P_{c}^{\mathrm{b}}\) and the existence of a second
+postcritical point. (At \(\cs\) the count itself is kernel-checked, by
+\texttt{postcritical\_two}.) The Lean statements of
+Lemma~\ref{lem:forced-orbit}, Corollary~\ref{cor:unique32} and the odd-\(q\)
+orbit are algebraic: \texttt{unique\_minimal\_misiurewicz\_32} assumes that the
+nonzero iterates lie in \(\{c,a\}\), and \texttt{odd\_family\_two\_step} checks
+only that \(0\to-2^{q}\to2^{q}\to2^{q}\) is an orbit; the escape of the
+remaining siblings (Theorem~\ref{thm:family}) is hand-proved. In the
+multiplier clause the kernel checks the Cartesian derivative
+\(\tfrac32\bar t\) and its modulus \(3\sqrt3/2\), that \(\cbar\) is
+repelling, and (\texttt{multiplier\_polar}) the polar identity
+\(\tfrac32\bar t=\tfrac{3\sqrt3}{2}e^{i\pi/6}\). Strict preperiodicity is checked in
+\texttt{Cusp/GlynnPostcriticalSet.lean} (\texttt{no\_return\_to\_zero} and
+\texttt{critical\_orbit\_strictly\_preperiodic}, in that module's naming
+\texttt{cM} and \texttt{cMfixed}), which is outside the 72-declaration audit
+reported here; its separate audit is \texttt{axiom-audit-postcritical-set.txt}. The predicate of Definition~2.2 is assembled by hand from
+\texttt{misiurewicz\_point} (existence and uniqueness) and
+\texttt{critical\_orbit\_strictly\_preperiodic} (strict preperiodicity); the
+file's \texttt{IsMisiurewicz} omits the uniqueness clause. The proofs in this
+paper are hand proofs; the Lean files are a separate machine check of the named
+clauses, not an independent formalization of the paper.
+
+
+\bibliographystyle{amsplain}
+\bibliography{sn-bibliography}
+
+\end{document}

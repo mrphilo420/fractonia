@@ -1,0 +1,1105 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{
+  pdftitle={Reflection crescents and a rational spectral criterion for unicritical correspondences},
+  pdfauthor={Marco C. Mandap}
+}
+\setlength{\emergencystretch}{1.5em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dimH}{\dim_{\mathrm{H}}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Ree}{\operatorname{Re}}
+\newcommand{\Int}{\operatorname{int}}
+\newcommand{\Ltwo}{\mathcal{L}^2}
+
+\title[Reflection crescents and a rational spectral criterion]{Reflection crescents and a rational spectral criterion for unicritical correspondences}
+
+\author{Marco C. Mandap}
+\address{Mathematics Department, College of Science, Bulacan State University,
+Guinhawa, City of Malolos, Bulacan 3000, Philippines}
+\email{marco.mandap@bulsu.edu.ph}
+\subjclass[2020]{Primary 37F35; Secondary 37F10, 37D35, 28A78}
+\keywords{unicritical correspondences, reflection crescent, two-bite reduction, graph-directed IFS, composition IFS, Moran sum, Hausdorff dimension, exact-rational certificate}
+\date{30 November 2026; revised 7 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+For coprime integers \(p>q\ge2\), consider the \((p,q)\)-unicritical
+correspondence \((w-c)^q=z^p\). We prove a universal reflection-crescent
+theorem: the \(q-1\) sibling escape disks carve a sector of opening
+\(2\pi/q\), on which the \(p\) inverse branches are holomorphic and univalent
+and have pairwise disjoint images of angular width \(2\pi/p\). In fact, for
+\(q\ge3\), only the two extreme sibling disks bite the component containing
+\(0\): the \((q-1)\)-bite crescent is a two-bite crescent
+(Theorem~\ref{thm:two-bite}). We reduce
+dimension lower bounds to a finite graph-directed spectral criterion: a
+positive vector \(v\) with \(B(s)v>v\) forces \(\dim_H K_c\ge s\). As an
+application, at \((p,q)=(4,3)\) and \(c=-8\) we prove
+\[
+  1.20\le \dim_H K_{-8}=\dim_H J_{-8}\le 1.96<2,
+  \qquad
+  \mathcal L^2(K_{-8})=0.
+\]
+Both bounds are exact-rational: the lower bound is a \(3\times3\)
+Collatz--Wielandt certificate for the two-cylinder graph, and the upper
+bound is a rational quadtree for the cone-metric transfer operator. The
+implication from the transfer inequality to area zero and the dimension
+bound is proved here (Theorems~\ref{thm:zero-area} and~\ref{thm:cone}). For
+comparison, on the \((3,2)\) lune a direct composition-IFS (Moran)
+test---distinct from the two-cylinder criterion---needs only \(8\) words for
+\(\dimH K_{c_M}>1.01\) and \(39\) words for \(>1.1\) at the \((3,2)\)
+parameter. For the \((4,3)\) bounds, Arb is used only as a test cross-check.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection*{Background and related work}
+For coprime integers \(p>q\ge2\) and \(c\in\C\), the correspondence
+\[
+  f_c(w)=\{z\in\C:(w-c)^q=z^p\}
+\]
+is the multivalued form of \(z^{p/q}+c\). Let \(K_c\) be the set of points
+with a bounded forward orbit under \(f_c\), and let \(J_c\) be the closure of
+its repelling periodic points. Siqueira developed the hyperbolic and
+Misiurewicz theory of these correspondences \cite{Si2022,Si2023,Si2025}. At
+a Misiurewicz parameter \(J_c=K_c\) \cite[Theorem~7.3]{Si2025}, but the
+dimension and the area are still the hard part.
+
+\subsection*{Main results}
+The geometry is a reflection crescent: the \(q-1\) sibling escape disks
+carve a sector, and the \(p\) inverse branches have disjoint images on it
+because the angular widths satisfy
+\[
+  \frac{q}{p}\cdot\frac{2\pi}{q}=\frac{2\pi}{p}.
+\]
+Although \(q-1\) disks are excised, for \(q\ge3\) only the two extreme ones
+\(b_1,b_{q-1}\) can bound the component containing \(0\); the intermediate
+disks are redundant on \(B(0,R_{\mathrm{in}})\). (For \(q=3\) this is
+vacuous, since there are only two siblings.) We prove this two-bite
+reduction in Theorem~\ref{thm:two-bite}. It gives a general lower-bound
+criterion (Theorems~\ref{thm:crescent}
+and~\ref{thm:spectral}, and the graph-directed refinement
+Theorem~\ref{thm:gd}) that does not require a global non-overlap hypothesis.
+The \((4,3)\) application and its exact-rational verifiers are in
+Section~\ref{subsec:43} and Appendix~\ref{app:cone}; the code is in the
+ancillary directory \texttt{code/}. Section~\ref{subsec:32moran} compares
+the two-cylinder criterion with a direct composition-IFS (Moran) test at the
+\((3,2)\) parameter: \(8\) words suffice for \(\dimH K_{c_M}>1.01\) and
+\(39\) words for \(>1.1\). The exact-rational \((4,3)\) certificate here is
+independent of any Arb cross-check.
+
+\subsection*{Proof strategy and roadmap}
+Section~\ref{sec:crescent} proves the universal sector, the two-cylinder
+spectral criterion, the graph-directed refinement, and the cone-metric upper
+bound, then applies them at $(4,3)$, $c=-8$ in Section~\ref{subsec:43} and
+Appendix~\ref{app:cone}; the direct Moran test at $(3,2)$ is
+Section~\ref{subsec:32moran}. The code is in \texttt{code/}. The two-bite
+identity and the disjointness of the branch images are also
+machine-checked in the Lean~4 artifact (the repository's \path{lean/}
+directory; \(42\) content modules, four standalone modules, and eight
+\texttt{Transversality/} modules (\(55\) source files); standard axioms
+only); the relevant module is \path{Dimension/VoronoiCrescentPQ.lean}.
+
+\section{Reflection crescents and a spectral criterion}\label{sec:crescent}
+
+\subsection*{Setting}
+
+Fix coprime integers \(p>q\ge 2\). For \(c\in\C\setminus\{0\}\), let
+\[
+  f_c(w):=\{z\in\C:(w-c)^q=z^p\}
+\]
+be the \((p,q)\)-unicritical correspondence, and let
+\[
+  \psi_m(w):=\omega_p^m(w-c)^{q/p},\qquad m=0,\dots,p-1,
+\]
+be its inverse branches, where \(\omega_p=e^{2\pi i/p}\). Put \(\zeta_q=e^{2\pi i/q}\) and
+\[
+  b_j:=c(1-\zeta_q^{-j}),\qquad 1\le j\le q-1.
+\]
+Thus the \(q-1\) forward siblings of \(w\) are
+\[
+  \sigma_j(w)=c+\zeta_q^j(w-c),\qquad |\sigma_j(w)|=|w-b_j|.
+\]
+
+\subsection{The universal sector}
+
+\begin{lemma}[The \((q-1)\)-bite sector]\label{lem:sector}
+For \(c\ne0\),
+\begin{equation}\label{eq:H}
+\begin{aligned}
+  \mathbb H_{c,q}
+  &:=\left\{w\in\C:\left|\arg\frac{w-c}{-c}\right|<\frac{\pi}{q}\right\}\\
+  &=\left\{w\in\C:|w-b_j|>|w|\ \text{for all }1\le j\le q-1\right\}.
+\end{aligned}
+\end{equation}
+It is the open sector with vertex \(c\), opening \(2\pi/q\), centered on the ray from \(c\) in the direction \(-c\). In particular, \(c\notin\mathbb H_{c,q}\).
+\end{lemma}
+
+\begin{proof}
+Let \(u=w-c\). For \(1\le j\le q-1\),
+\[
+  |w-b_j|^2-|w|^2
+  =|u+c\zeta_q^{-j}|^2-|u+c|^2
+  =2\Ree\bigl(u\bar c\,\zeta_q^j\bigr)-2\Ree(u\bar c).
+\]
+Write \(u=re^{i\theta}(-c)/|c|\) with \(r>0\) and \(\theta\in(-\pi,\pi]\). Then \(u\bar c=-r|c|e^{i\theta}\), so
+\[
+  |w-b_j|^2-|w|^2
+  =2r|c|\bigl(\cos\theta-\cos(\theta+2\pi j/q)\bigr)
+  =4r|c|\sin\Bigl(\theta+\frac{\pi j}{q}\Bigr)\sin\Bigl(\frac{\pi j}{q}\Bigr).
+\]
+Since \(\sin(\pi j/q)>0\) for \(1\le j\le q-1\), the inequality \(|w-b_j|>|w|\) is equivalent to
+\[
+  \sin\Bigl(\theta+\frac{\pi j}{q}\Bigr)>0.
+\]
+For \(\theta\in(-\pi/q,\pi/q)\) and \(1\le j\le q-1\),
+\[
+  \theta+\frac{\pi j}{q}\in\Bigl(\frac{\pi(j-1)}{q},\frac{\pi(j+1)}{q}\Bigr)
+  \subset(0,\pi),
+\]
+so all \(q-1\) inequalities hold. Conversely, if \(\theta\ge\pi/q\), the choice \(j=q-1\) gives \(\theta+\pi(q-1)/q\ge\pi\), hence the sine is \(\le0\); if \(\theta\le-\pi/q\), the choice \(j=1\) gives \(\theta+\pi/q\le0\), hence the sine is \(\le0\). Thus the intersection is exactly the open sector \(|\theta|<\pi/q\). The vertex \(c\) corresponds to \(u=0\), where all inequalities are equalities; hence \(c\notin\mathbb H_{c,q}\).
+\end{proof}
+
+\begin{lemma}[Branches on the sector]\label{lem:branches}
+On \(\mathbb H_{c,q}\), each branch \(\psi_m\) is holomorphic and univalent. The image \(\psi_m(\mathbb H_{c,q})\) is an open sector of angular width \(2\pi/p\), and the \(p\) sectors \(\psi_m(\mathbb H_{c,q})\), \(m=0,\dots,p-1\), are pairwise disjoint.
+\end{lemma}
+
+\begin{proof}
+Let \(\theta(w)=\arg((w-c)/(-c))\in(-\pi/q,\pi/q)\). Since \(\mathbb H_{c,q}\) is a simply connected sector avoiding \(c\), the function
+\[
+  w\longmapsto (w-c)^{q/p}
+  :=\exp\Bigl(\frac{q}{p}\bigl(\log|w-c|+i(\theta(w)+\arg(-c))\bigr)\Bigr)
+\]
+is a holomorphic branch of the power. The other branches are obtained by multiplying by \(\omega_p^m\).
+
+For univalence, suppose \(\psi_m(w_1)=\psi_m(w_2)\). Then \(|w_1-c|=|w_2-c|\) and
+\[
+  \frac{q}{p}\bigl(\theta(w_1)-\theta(w_2)\bigr)\in 2\pi\mathbb Z.
+\]
+But \(|\theta(w_1)-\theta(w_2)|<2\pi/q\), so \((q/p)|\theta(w_1)-\theta(w_2)|<2\pi/p<2\pi\), and the only possibility is \(\theta(w_1)=\theta(w_2)\), hence \(w_1=w_2\). Thus \(\psi_m\) is univalent.
+
+Finally, the principal branch maps \(\mathbb H_{c,q}\) onto an open sector of angular width
+\[
+  \frac{q}{p}\cdot\frac{2\pi}{q}=\frac{2\pi}{p}.
+\]
+Multiplication by \(\omega_p^m\) rotates this sector by \(2\pi m/p\). The \(p\) rotations have disjoint interiors and tile the plane (up to their boundary rays). Hence the images are pairwise disjoint.
+\end{proof}
+
+\begin{theorem}[Universal reflection crescent]\label{thm:crescent}
+Let \(\Omega\subset\mathbb H_{c,q}\) be a domain with \(\overline{\Omega}\subset\mathbb H_{c,q}\). Then the \(p\) inverse branches \(\psi_0,\dots,\psi_{p-1}\) are holomorphic and univalent on \(\Omega\), and their images \(\psi_m(\Omega)\) are pairwise disjoint. If \(I\subset\{0,\dots,p-1\}\) and
+\[
+  \psi_m(\overline{\Omega})\subset\Omega\qquad(m\in I),
+\]
+then the maps \(\{\psi_m\}_{m\in I}\) form a strongly separated conformal IFS on \(\Omega\).
+\end{theorem}
+
+\begin{proof}
+The first two assertions are immediate from Lemmas~\ref{lem:sector} and~\ref{lem:branches}. If \(\psi_m(\overline{\Omega})\subset\Omega\), then the images are compactly contained in \(\Omega\); together with the pairwise disjointness from Lemma~\ref{lem:branches}, this is strong separation.
+\end{proof}
+
+\begin{theorem}[Two-bite reduction of the \((q-1)\)-bite crescent]\label{thm:two-bite}
+Let \(p>q\ge3\), \(c\in\C\setminus\{0\}\), \(0<R_{\mathrm{in}}<R_{\mathrm{out}}\), and
+\[
+  b_j:=c(1-\zeta_q^{-j}),\qquad 1\le j\le q-1.
+\]
+Put
+\[
+  \Omega
+  :=B(0,R_{\mathrm{in}})\setminus
+  \bigcup_{j=1}^{q-1}\overline B(b_j,R_{\mathrm{out}}).
+\]
+Then:
+\begin{enumerate}
+  \item[\textnormal{(i)}] \emph{(Two-bite identity)}
+  \[
+    \Omega
+    =B(0,R_{\mathrm{in}})\setminus
+    \left(\overline B(b_1,R_{\mathrm{out}})\cup
+    \overline B(b_{q-1},R_{\mathrm{out}})\right).
+  \]
+  In particular, if \(0\in\Omega\), then the component of \(\Omega\)
+  containing \(0\) is the component of the two-bite crescent
+  \(B(0,R_{\mathrm{in}})\setminus(\overline B(b_1,R_{\mathrm{out}})\cup
+  \overline B(b_{q-1},R_{\mathrm{out}}))\) containing \(0\).
+  \item[\textnormal{(ii)}] \(\Omega\subset\mathbb H_{c,q}\). Consequently, on
+  every component of \(\Omega\), the \(p\) inverse branches are holomorphic
+  and univalent, with pairwise disjoint images.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) The inclusion
+\[
+  \Omega\subset
+  B(0,R_{\mathrm{in}})\setminus
+  \left(\overline B(b_1,R_{\mathrm{out}})\cup
+  \overline B(b_{q-1},R_{\mathrm{out}})\right)
+\]
+is immediate. For the reverse inclusion, let \(w\in B(0,R_{\mathrm{in}})\)
+satisfy \(|w-b_1|>R_{\mathrm{out}}\) and \(|w-b_{q-1}|>R_{\mathrm{out}}\).
+Put
+\[
+  u:=\frac{w-c}{-c},\qquad w=c(1-u).
+\]
+Then
+\[
+  |w|=|c|\,|1-u|,\qquad
+  |w-b_j|=|c|\,|u-\zeta_q^{-j}|.
+\]
+The inequalities for \(j=1\) and \(j=q-1\), together with
+\(|w|<R_{\mathrm{in}}<R_{\mathrm{out}}\), give
+\[
+  |u-1|<\frac{R_{\mathrm{in}}}{|c|}
+  <\frac{R_{\mathrm{out}}}{|c|}
+  <|u-\zeta_q^{-1}|,\ |u-\zeta_q^{-(q-1)}|.
+\]
+In particular \(u\ne0\). Write \(u=re^{i\theta}\) with \(r>0\) and
+\(\theta\in(-\pi,\pi]\). The identities
+\[
+  |u-\zeta_q^{-1}|^2-|u-1|^2
+  =4r\sin\frac{\pi}{q}\sin\left(\theta+\frac{\pi}{q}\right),
+\]
+\[
+  |u-\zeta_q^{-(q-1)}|^2-|u-1|^2
+  =4r\sin\frac{\pi}{q}\sin\left(\frac{\pi}{q}-\theta\right)
+\]
+force \(\sin(\theta+\pi/q)>0\) and \(\sin(\pi/q-\theta)>0\), hence
+\(|\theta|<\pi/q\).
+
+The roots \(\zeta_q^{-j}\) adjacent to \(1\) are
+\(\zeta_q^{-1}=e^{-2\pi i/q}\) and
+\(\zeta_q^{-(q-1)}=e^{2\pi i/q}\). Since \(|\theta|<\pi/q\), the direction
+\(u/|u|\) lies in the arc between these two roots that contains \(1\); every
+other root \(\zeta_q^{-j}\), \(2\le j\le q-2\), lies outside this arc. For
+fixed \(r\), the distance \(|re^{i\theta}-e^{i\phi}|\) increases with the
+angular distance \(|\phi-\theta|\in[0,\pi]\). Therefore
+\[
+  |u-\zeta_q^{-j}|
+  \ge\min\{|u-\zeta_q^{-1}|,|u-\zeta_q^{-(q-1)}|\}
+  >\frac{R_{\mathrm{out}}}{|c|}
+\]
+for every \(1\le j\le q-1\). Hence \(|w-b_j|>R_{\mathrm{out}}\) for every
+\(j\), which proves the reverse inclusion.
+
+(ii) For \(w\in\Omega\), the identity (i) gives \(|w-b_j|>R_{\mathrm{out}}\)
+for every \(j\), while \(|w|<R_{\mathrm{in}}<R_{\mathrm{out}}\). Thus
+\(|w-b_j|>|w|\) for every \(j\), and Lemma~\ref{lem:sector} gives
+\(w\in\mathbb H_{c,q}\). The same inequalities are strict on
+\(\overline{\Omega}\), where \(|w|\le R_{\mathrm{in}}<R_{\mathrm{out}}\le
+|w-b_j|\), so \(\overline{\Omega}\subset\mathbb H_{c,q}\). The branch
+conclusions follow from Theorem~\ref{thm:crescent}.
+
+\end{proof}
+
+\subsection{The spectral criterion}
+
+We use the following standard Koebe consequence.
+
+\begin{lemma}[Diameter lower bound]\label{lem:koebe}
+Let \(\Omega\subset\C\) be a bounded domain, let \(B(z_0,r)\subset\Omega\), and let \(\psi:\Omega\to\C\) be holomorphic and univalent. Then
+\[
+  \diam\psi(\Omega)\ge \frac{r}{2}\,|\psi'(z_0)|.
+\]
+\end{lemma}
+
+\begin{proof}
+Koebe's \(\tfrac14\)-theorem gives
+\[
+  \psi(B(z_0,r))\supset B\Bigl(\psi(z_0),\frac{r}{4}|\psi'(z_0)|\Bigr).
+\]
+The diameter of the right-hand disk is \(\frac r2|\psi'(z_0)|\), and it is contained in \(\psi(\Omega)\).
+\end{proof}
+
+\begin{lemma}[Cylinder-to-ball]\label{lem:frostman}
+Let \(\{\psi_i\}_{i=1}^N\) be a strongly separated conformal IFS on a bounded domain \(\Omega\), with bounded distortion. Let \(\Lambda\) be its attractor. If \(\mu\) is a Borel probability measure on \(\Lambda\) and there are constants \(C,s>0\) such that
+\[
+  \mu(\Omega_w)\le C(\diam\Omega_w)^s
+\]
+for every cylinder \(\Omega_w=\psi_{i_1}\circ\cdots\circ\psi_{i_n}(\Omega)\), then \(\dimH\Lambda\ge s\).
+\end{lemma}
+
+\begin{proof}
+This is the standard stopping-time argument. For \(x\in\Lambda\) and \(0<r<r_0\), let \(Q_r\) be the family of maximal cylinders meeting \(B(x,r)\) with \(\diam\Omega_w\le r\). Maximality, strong separation, and bounded distortion imply that the cylinders in \(Q_r\) have diameters comparable to \(r\) and bounded overlap; hence \(|Q_r|\le M\) for a constant \(M\) independent of \(x,r\). Therefore
+\[
+  \mu(B(x,r))\le \sum_{\Omega_w\in Q_r}\mu(\Omega_w)
+  \le M C' r^s.
+\]
+The mass distribution principle \cite[Prop.~4.2]{Falconer} gives \(\dimH\Lambda\ge s\).
+\end{proof}
+
+\begin{theorem}[Spectral lower bound]\label{thm:spectral}
+Let \(\{\psi_i\}_{i=1}^N\) be a strongly separated conformal IFS on a bounded domain \(\Omega\), with bounded distortion, and let \(\Lambda\) be its attractor. Suppose there are constants \(c_i>0\) such that
+\[
+  |\psi_i'(z)|\ge c_i\qquad(z\in\overline{\Omega},\ i=1,\dots,N).
+\]
+If
+\[
+  \sum_{i=1}^N c_i^s>1,
+\]
+then \(\dimH\Lambda\ge s\).
+\end{theorem}
+
+\begin{proof}
+Set \(S:=\sum_{i=1}^N c_i^s>1\) and \(p_i:=c_i^s/S\). Let \(\mu\) be the Bernoulli measure on \(\Lambda\) with weights \(p_i\), so that for a word \(w=(i_1,\dots,i_n)\),
+\[
+  \mu(\Omega_w)=\prod_{k=1}^n p_{i_k}=\frac{\prod_{k=1}^n c_{i_k}^s}{S^n}.
+\]
+By the chain rule and the lower bound on each derivative,
+\[
+  |\psi_w'(z)|\ge \prod_{k=1}^n c_{i_k}\qquad(z\in\overline{\Omega}).
+\]
+Choose \(z_0\in\Omega\) and \(r>0\) with \(B(z_0,r)\subset\Omega\). Lemma~\ref{lem:koebe} applied to \(\psi_w\) gives
+\[
+  \diam\Omega_w\ge \frac r2\,|\psi_w'(z_0)|
+  \ge \frac r2\prod_{k=1}^n c_{i_k}.
+\]
+Hence
+\[
+  \mu(\Omega_w)
+  =\frac{\prod_{k=1}^n c_{i_k}^s}{S^n}
+  \le \frac{1}{S^n}\Bigl(\frac2r\Bigr)^s(\diam\Omega_w)^s
+  \le C(\diam\Omega_w)^s,
+\]
+with \(C=(2/r)^s\). Lemma~\ref{lem:frostman} now yields \(\dimH\Lambda\ge s\).
+\end{proof}
+
+\begin{remark}\label{rem:lower}
+The constants \(c_i\) are \emph{lower} bounds for \(|\psi_i'|\), not contraction ratios. The theorem is therefore a lower-bound criterion: it says that if the inverse branches expand at least by \(c_i\), then the attractor is at least \(s\)-dimensional. In the crescent application, the derivative is
+\[
+  |\psi_i'(z)|=\frac qp\,|z-c|^{-(p-q)/p},
+\]
+so a lower bound is obtained from an \emph{upper} bound on \(|z-c|\) over the relevant image.
+\end{remark}
+
+\subsection{The graph-directed refinement}
+
+For the edge-refined application, let \(I\subset\{0,\dots,p-1\}\) be a set of
+clean branches with
+\[
+  \psi_i(\overline{\Omega})\subset\Omega\qquad(i\in I),
+\]
+and put \(V_i:=\psi_i(\overline{\Omega})\). For \(i,j\in I\), define the
+two-cylinder image
+\[
+  W_{i,j}:=\psi_j(V_i)
+\]
+and the contraction weight
+\[
+  c_{i,j}:=\inf_{z\in W_{i,j}}|\psi'(z)|
+  =\frac qp\Bigl(\sup_{z\in W_{i,j}}|z-c|\Bigr)^{-(p-q)/p}.
+\]
+All inverse branches have the same derivative modulus, so the choice of
+\(\psi\) in the first expression does not matter. Put
+\[
+  B(s)_{i,j}:=c_{i,j}^s.
+\]
+
+\begin{theorem}[Two-cylinder spectral bound]\label{thm:gd}
+Let \(I\subset\{0,\dots,p-1\}\), put \(V_i:=\psi_i(\overline{\Omega})\) and
+\(W_{i,j}:=\psi_j(V_i)\) for \(i,j\in I\). Assume:
+\begin{enumerate}
+  \item[\textnormal{(i)}] each \(\psi_k\) (\(k\in I\)) is univalent on a
+        neighborhood of \(\overline{\Omega}\), and \(W_{i,j}\Subset\Omega\)
+        for all \(i,j\in I\);
+  \item[\textnormal{(ii)}] \(c_{i,j}:=\inf_{z\in W_{i,j}}|\psi'(z)|<1\)
+        for all \(i,j\in I\), and \(B(s)_{i,j}:=c_{i,j}^s\).
+\end{enumerate}
+If \(\rho(B(s))>1\), then \(\dimH K_c\ge s\).
+\end{theorem}
+
+\begin{proof}
+Let \(\Sigma\) be the edge shift with states \(e=(i,j)\in I^2\) and
+transitions \(e=(i,j)\to e'=(j,k)\). For a finite path
+\(e_0=(i_0,i_1),\dots,e_n=(i_n,i_{n+1})\), put
+\[
+  W_{e_0\cdots e_n}
+  :=\psi_{i_{n+1}}\circ\cdots\circ\psi_{i_1}(V_{i_0})
+  \subset W_{i_n,i_{n+1}}.
+\]
+The composition \(\Phi:=\psi_{i_{n+1}}\circ\cdots\circ\psi_{i_1}\) is
+univalent on a neighborhood of \(V_{i_0}\), because every intermediate image
+lies in \(W_{i_t,i_{t+1}}\Subset\Omega\) and each \(\psi_k\) is univalent
+there. For \(z\in V_{i_0}\), the chain rule and (ii) give
+\begin{equation}\label{eq:edge-derivative}
+  |\Phi'(z)|
+  =\prod_{t=1}^{n+1}|\psi_{i_t}'(\Phi_t(z))|
+  \ge\prod_{t=1}^{n+1}c_{i_{t-1},i_t}
+  =\prod_{t=0}^{n}c_{e_t},
+\end{equation}
+where \(\Phi_t:=\psi_{i_t}\circ\cdots\circ\psi_{i_1}\) and
+\(\Phi_t(z)\in W_{i_{t-1},i_t}\).
+
+Since \(I\) is finite and every \(V_i\) has nonempty interior, there is
+\(r_0>0\) such that each \(V_i\) contains a disk of radius \(r_0\). Koebe's
+lemma (Lemma~\ref{lem:koebe}) applied to \(\Phi\) on such a disk gives
+\begin{equation}\label{eq:edge-diameter}
+  \diam W_{e_0\cdots e_n}
+  \ge \frac{r_0}{2}\prod_{t=0}^{n}c_{e_t}.
+\end{equation}
+
+Let \(M\) be the edge matrix \(M_{e,e'}:=c_e^s\) for \(e\to e'\), and zero
+otherwise. Its nonzero eigenvalues coincide with those of \(B(s)\). Indeed,
+if \(B(s)v=\lambda v\) with \(\lambda\neq0\), then
+\(u_{i,j}:=c_{i,j}^s v_j/\lambda\) satisfies
+\[
+  (Mu)_{i,j}
+  =c_{i,j}^s\sum_k u_{j,k}
+  =c_{i,j}^s\,\frac{(B(s)v)_j}{\lambda}
+  =c_{i,j}^s v_j
+  =\lambda u_{i,j}.
+\]
+Conversely, if \(Mu=\lambda u\) with \(\lambda\neq0\) and
+\(v_j:=\sum_k u_{j,k}\), then summing
+\(c_{i,j}^s v_j=\lambda u_{i,j}\) over \(j\) gives
+\((B(s)v)_i=\lambda v_i\). Hence the nonzero spectra agree and
+\(\rho(M)=\rho(B(s))>1\).
+
+Let \(u>0\) be the Perron eigenvector of \(M\) with eigenvalue
+\(\lambda:=\rho(M)\), and define the Markov measure \(\mu\) on \(\Sigma\) by
+\[
+  \pi(e):=\frac{u_e}{\sum_{e'}u_{e'}},
+  \qquad
+  q(e\to e'):=\frac{M_{e,e'}u_{e'}}{\lambda u_e}.
+\]
+For a cylinder of \(n+1\) edges,
+\[
+  \mu([e_0\cdots e_n])
+  =\frac{u_{e_n}}{\sum_{e'}u_{e'}}\,
+    \lambda^{-n}\prod_{t=0}^{n-1}M_{e_t,e_{t+1}}.
+\]
+The missing factor is controlled by
+\(c_{\min}:=\min_{i,j\in I}c_{i,j}>0\): since \(c_{e_n}\ge c_{\min}\),
+\[
+  \prod_{t=0}^{n-1}c_{e_t}^s
+  \le c_{\min}^{-s}\prod_{t=0}^{n}c_{e_t}^s.
+\]
+Therefore
+\[
+  \mu([e_0\cdots e_n])
+  \le C\lambda^{-n}\prod_{t=0}^{n}c_{e_t}^s
+  \le C'(\diam W_{e_0\cdots e_n})^s
+\]
+by \eqref{eq:edge-diameter} and \(\lambda>1\). Since every \(\psi_k\) maps \(\overline{\Omega}\) into the compact subset
+\(\Omega\), the compositions are uniform contractions in the hyperbolic
+metric of \(\Omega\); hence \(\diam W_{e_0\cdots e_n}\to0\) along the edge
+shift. The limit set
+\(\Lambda:=\bigcap_{n\ge0}\bigcup_{|e_0\cdots e_n|=n+1}W_{e_0\cdots e_n}\)
+is contained in \(K_c\), because the selected branches map \(\Omega\) into
+itself and every limit point therefore has a forward orbit in the bounded set
+\(\Omega\). The mass distribution principle (Lemma~\ref{lem:frostman}) gives
+\(\dimH\Lambda\ge s\), hence \(\dimH K_c\ge s\).
+\end{proof}
+
+\begin{corollary}[Crescent criterion]\label{cor:spectral-crescent}
+In the setting of Theorem~\ref{thm:crescent}, let \(I\) be a set of clean
+branches with
+\[
+  \psi_i(\overline{\Omega})\subset\Omega\qquad(i\in I),
+\]
+and put \(V_i:=\psi_i(\overline{\Omega})\). For \(i,j\in I\), define
+\[
+  S_{i,j}
+  :=\sup_{z\in\psi_j(V_i)}|z-c|,
+  \qquad
+  c_{i,j}:=\frac qp\,S_{i,j}^{-(p-q)/p},
+  \qquad
+  B(s)_{i,j}:=c_{i,j}^s.
+\]
+Assume in addition that \(W_{i,j}\Subset\Omega\), that the maps are
+univalent with bounded distortion on the cylinders \(W_{i,j}\), and that
+\(c_{i,j}<1\). If there is a positive vector \(v=(v_i)_{i\in I}\) such that
+\[
+  B(s)v>v
+\]
+componentwise, then \(\rho(B(s))>1\) and \(\dimH K_c\ge s\). If \(B(s)\) is
+irreducible, the existence of such a \(v\) is equivalent to \(\rho(B(s))>1\).
+
+In the special case where \(S_{i,j}=S_j\) is independent of \(i\), the matrix
+is rank one and the criterion reduces to
+\[
+  \sum_{j\in I}c_j^s>1,\qquad c_j:=\frac qp\,S_j^{-(p-q)/p}.
+\]
+\end{corollary}
+
+\begin{proof}
+For \(z\in\psi_j(V_i)=W_{i,j}\),
+\[
+  |\psi'(z)|=\frac qp\,|z-c|^{-(p-q)/p}\ge c_{i,j}.
+\]
+Since \(j\in I\), \(\psi_j(\overline{\Omega})\subset\Omega\), so
+\(W_{i,j}\Subset\Omega\); the maps are univalent with bounded distortion on
+the cylinders and \(c_{i,j}<1\) by hypothesis. Theorem~\ref{thm:gd} applies. Its attractor is contained in \(K_c\), because the selected inverse
+branches map \(\Omega\) into itself, so every point of the attractor has a
+forward orbit remaining in the bounded set \(\Omega\). The rank-one reduction
+is immediate: \(B(s)={\bf 1}\,c^s\), so
+\(\rho(B(s))=\sum_j c_j^s\).
+\end{proof}
+
+\begin{remark}
+The corollary is the precise form of the ``clean-sector'' and ``edge-refined GDMS'' bounds used in the examples. The numerical task is only to exhibit a positive vector \(v\) with \(B(s)v>v\) (or \(\sum c_j^s>1\) in the clean case); the dimension conclusion is Theorem~\ref{thm:spectral} or~\ref{thm:gd}. When \(\Omega\) is the \((q-1)\)-bite crescent, Theorem~\ref{thm:two-bite} reduces the geometric checks to the two extreme disks \(b_1,b_{q-1}\).
+\end{remark}
+
+\subsection{The cone-metric upper bound}
+
+\begin{theorem}[Zero area from a super-solution]\label{thm:zero-area}
+Let \(D=B(0,R_D)\) contain \(c\), and suppose the inverse branches satisfy
+\(\psi_j(D)\subset D\) for \(j=0,\dots,p-1\). Suppose
+\(h_2:D\to(0,\infty]\) is measurable, \(h_2\in L^1(D,\Ltwo)\),
+\(\inf_D h_2>0\), and
+\[
+  (\mathcal L_2 h_2)(w)
+  :=\sum_{j=0}^{p-1}|\psi_j'(w)|^2 h_2(\psi_j(w))
+  \le\gamma\,h_2(w)
+\]
+for \(\Ltwo\)-a.e.\ \(w\in D\) and some \(\gamma<1\). Then
+\(\Ltwo(K_c)=0\), \(\operatorname{int}K_c=\emptyset\), and
+\[
+  \Ltwo(f_c^{-n}(D))
+  \le(\inf_D h_2)^{-1}\|h_2\|_{L^1(D,\Ltwo)}\,\gamma^n
+  \qquad(n\ge0).
+\]
+\end{theorem}
+
+\begin{proof}
+Let \(L_{\mathrm{cut}}:=\{c-s:s\ge0\}\). Its preimage
+\(f_c^{-1}(L_{\mathrm{cut}})=\{z:z^p\in\R_{\ge0}\}\) is a union of \(p\)
+rays, hence has zero area. On the slit disk \(\Omega_{\mathrm{cut}}:=D\setminus
+L_{\mathrm{cut}}\), the \(p\) inverse branches \(\psi_0,\dots,\psi_{p-1}\)
+are single-valued and injective. For a measurable preimage family
+\(E_{n+1}=f_c^{-1}(E_n)\subset D\) (with \(E_0=D\) or \(E_n\equiv K_c\)),
+\[
+  E_{n+1}\setminus f_c^{-1}(L_{\mathrm{cut}})
+  \subset\bigcup_{j=0}^{p-1}\psi_j(E_n\cap\Omega_{\mathrm{cut}}).
+\]
+By subadditivity and the change-of-variables formula for the conformal
+(inverse) branches,
+\[
+  \begin{aligned}
+  \int_{E_{n+1}}h_2\,d\Ltwo
+  &\le\sum_{j=0}^{p-1}\int_{\psi_j(E_n\cap\Omega_{\mathrm{cut}})}h_2\,d\Ltwo\\
+  &=\int_{E_n\cap\Omega_{\mathrm{cut}}}(\mathcal L_2h_2)\,d\Ltwo
+  \le\gamma\int_{E_n}h_2\,d\Ltwo.
+  \end{aligned}
+\]
+For \(E_n\equiv K_c\), the integral \(I:=\int_{K_c}h_2\,d\Ltwo<\infty\)
+satisfies \((1-\gamma)I\le0\), so \(I=0\); since \(h_2>0\), \(\Ltwo(K_c)=0\).
+If \(K_c\) had interior, its area would be positive, so
+\(\operatorname{int}K_c=\emptyset\). Iterating the inequality from
+\(E_0=D\) gives the stated decay bound.
+\end{proof}
+
+\begin{theorem}[Dimension upper bound from a cusp-weighted super-solution]\label{thm:cone}
+Let \(D=B(0,R_D)\) contain \(c\) and the postcritical fixed point \(a\),
+suppose the inverse branches satisfy \(\psi_j(D)\subset D\) for
+\(j=0,\dots,p-1\), and let \(h:D\setminus\{c,a\}\to(0,\infty)\) be
+continuous, \(h\in L^1(D)\), with \(m:=\inf_D h>0\). Suppose
+\[
+  h(w)\sim A_1|w-c|^{-\alpha},
+  \qquad
+  h(w)\sim A_2|w-a|^{-\alpha}
+\]
+as \(w\to c,a\), with
+\(\alpha\in[(p-q)t/p,t)\) and \(\alpha<2\) when \(t=2\). If
+\[
+  (\mathcal L_t h)(w)
+  :=\sum_{j=0}^{p-1}|\psi_j'(w)|^t h(\psi_j(w))
+  \le\gamma h(w)
+\]
+on \(D\setminus\{c,a\}\) for some \(\gamma<1\), then
+\(\mathcal H^t_{\mathrm{Euc}}(K_c)=0\), hence \(\dimH K_c\le t<2\).
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (cone metric).} Extend \(h\) to \(D\) by \(h(c)=h(a)=+\infty\),
+with the convention \(+\infty\cdot0=0\). For a piecewise \(C^1\) curve
+\(\sigma:[0,1]\to D\), put
+\[
+  \operatorname{len}_h(\sigma)
+  :=\int_0^1h(\sigma(s))^{1/t}|\sigma'(s)|\,ds,
+  \qquad
+  d_h(u,v):=\inf_\sigma\operatorname{len}_h(\sigma).
+\]
+Since \(\alpha/t<1\), the radial integrals \(\int_0^\rho s^{-\alpha/t}ds\)
+converge at both cusps; since \(h\ge m\), \(d_h(u,v)\ge
+m^{1/t}|u-v|\). Thus \(d_h\) is a finite metric on \(D\) inducing the
+Euclidean topology, and
+\(\mathcal H^t_{\mathrm{Euc}}(K_c)\le m^{-1}\mathcal H^t_{d_h}(K_c)\).
+
+\emph{Step 2 (dilation).} On \(D\setminus\{c,a\}\), the \(d_h\)-dilation of
+\(\psi_j\) is
+\[
+  |D_{d_h}\psi_j(w)|^t
+  :=\frac{|\psi_j'(w)|^t h(\psi_j(w))}{h(w)},
+\]
+so \(\sum_j|D_{d_h}\psi_j(w)|^t=(\mathcal L_t h)(w)/h(w)\le\gamma\). As
+\(w\to c\), all \(p\) preimages tend to \(0\), where \(h(0)\in(0,\infty)\),
+and
+\[
+  |D_{d_h}\psi_j(w)|^t
+  \sim\Bigl(\frac qp\Bigr)^t\frac{h(0)}{A_1}
+  |w-c|^{\alpha-(p-q)t/p},
+\]
+which has a finite limit because \(\alpha\ge(p-q)t/p\). All \(p\) limits
+are equal (the derivative modulus is common and \(h(\psi_j(w))\to h(0)\)),
+and their sum is at most \(\gamma\), so the common limit is at most
+\(\gamma/p<1\). As \(w\to a\), the inverse branches are holomorphic with
+\(|\psi_j'(a)|=|\lambda|^{-1}\), and their dilations extend continuously
+across \(a\) with limits whose sum is at most \(\gamma\).
+
+\emph{Step 3 (path-lifting cover).} We use the following standard consequence
+of Step 2. For every
+\(\gamma'<1\) there is \(\delta_0>0\) such that for every \(x\in K_c\) and
+\(0<r<\delta_0\), the preimage \(f_c^{-1}(B_h(x,r))\) is contained in a union
+of at most \(p\) \(d_h\)-balls \(B_h(y_j,r_j)\) with
+\begin{equation}\label{eq:path-lift}
+  \sum_{j=0}^{p-1}r_j^t\le\gamma' r^t.
+\end{equation}
+Indeed, away from the cusp \(c\) the branches are single-valued on a definite
+neighborhood and their dilations are uniformly continuous; near \(c\) the
+common limit in Step 2 is at most \(\gamma/p<1\). Lifting a path
+\(\sigma\) from \(w\in B_h(x,r)\) to \(x\) through the branch \(\psi_j\) and
+integrating the dilation gives \(d_h(\psi_j(w),y_j)\le
+(\sup|\psi_j'|_{d_h})\operatorname{len}_h(\sigma)\), which yields
+\eqref{eq:path-lift} after choosing the radii \(r_j\) from the sup-dilations
+and absorbing the \(p\)-term sum into \(\gamma'\). Paths through \(c\) are
+handled by a detour: the preimage of \(c\) is \(0\), and a cubic
+reparameterization of a small radial segment makes the lift \(C^1\) down to
+\(0\) without increasing the \(d_h\)-length.
+
+\emph{Step 4 (iteration).} Cover the compact set \(K_c\) by finitely many
+\(d_h\)-balls \(B_h(x_i,r_i)\) with \(r_i<\delta_0\), and put
+\(S_0:=\sum_i r_i^t\). Applying \eqref{eq:path-lift} \(n\) times to
+\(K_c=f_c^{-n}(K_c)\) produces a cover of \(K_c\) by \(d_h\)-balls of radius
+at most \(2(\gamma')^{n/t}\delta_0\to0\) and with
+\[
+  \sum\diam_{d_h}^t\le2^t(\gamma')^nS_0\longrightarrow0.
+\]
+Hence \(\mathcal H^t_{d_h}(K_c)=0\), and Step 1 gives
+\(\mathcal H^t_{\mathrm{Euc}}(K_c)=0\). Since \(t<2\), this implies
+\(\dimH K_c\le t<2\).
+\end{proof}
+
+\begin{remark}
+At the fixed point \(a\), the local balance for the two-term weight
+\(h=A_1|w-c|^{-\alpha}+A_2|w-a|^{-\alpha}\) is
+\((1+\beta^{-1})|\lambda|^{-(t-\alpha)}<1\), where \(\beta=A_2/A_1\) and
+\(\lambda\) is the multiplier of \(a\). At the critical value \(c\), the
+condition \(\alpha\ge(p-q)t/p\) makes the cusp limit finite.
+Appendix~\ref{app:cone} checks these hypotheses for the two pairs used below.
+\end{remark}
+
+\subsection{Application: the \texorpdfstring{\((4,3)\)}{(4,3)} real resonance at \texorpdfstring{\(c=-8\)}{c=-8}}\label{subsec:43}
+
+Take \(p=4\), \(q=3\), \(c=-8\). The escape radius is \(R=8\): the function
+\(r^{4/3}-r-8\) is increasing for \(r>8\) and vanishes at \(r=8\), so
+\(|z|>8\) implies \(|z|^{4/3}-8>|z|\) and \(K_{-8}\subset\overline B(0,8)\).
+The critical orbit is
+\[
+  0\longmapsto -8\longmapsto +8\longmapsto +8,
+\]
+so \(c=-8\) is a Misiurewicz parameter: the critical point is strictly
+preperiodic to the fixed point \(+8\), whose multiplier is
+\((4/3)8^{1/3}=8/3>1\). By \cite[Theorem~7.3]{Si2025},
+\(J_{-8}=K_{-8}\). The two nontrivial siblings of \(+8\) are
+\[
+  w_{1,2}=-16\pm 8\sqrt3\,i,\qquad |w_{1,2}|=8\sqrt7>8.
+\]
+Put
+\[
+  b_{1,2}=-12\pm 4\sqrt3\,i,\qquad
+  \Omega_0:=B(0,8.015)\setminus\bigl(\overline B(b_1,8.025)\cup\overline B(b_2,8.025)\bigr).
+\]
+A rational quadtree cover of the boundary \(\partial\Omega_0\) (side length at most \(0.02\), \(4084\) boxes) checks that the three clean branches
+\[
+  I=\{0,1,3\},\qquad \psi_j(w)=i^j(w+8)^{3/4},
+\]
+satisfy \(\psi_j(\overline{\Omega_0})\subset\Omega_0\) for \(j\in I\). The clean
+inclusion also gives \(\psi_j(\overline{\Omega_0})\subset\Omega_0\subset
+\mathbb H_{-8,3}\), so the principal branch is single-valued and
+\(\psi_j(\overline{\Omega_0})\subset B(0,8.015)\). The table below gives
+\(S_{i,j}>9\), hence \(c_{i,j}<1\); these are the contraction factors required
+by Theorem~\ref{thm:gd}. On each boundary box \(Q\), the script evaluates
+\(\psi_j\) at the center and uses the Lipschitz bound
+\[
+  |\psi_j'(w)|\le \frac34\Bigl(\inf_{Q}|w+8|\Bigr)^{-1/4}.
+\]
+The closest sibling image is at distance \(\ge 8.748545>8.025\). Since \(z\mapsto|\psi_j(\psi_i(z))+8|\) is the modulus of a holomorphic function on \(\Omega_0\), its maximum on \(\overline{\Omega_0}\) occurs on the boundary; the same cover therefore gives the following rational upper bounds for
+\[
+  S_{i,j}=\sup_{z\in\psi_j(V_i)}|z+8|,\qquad V_i=\psi_i(\overline{\Omega_0}).
+\]
+
+\begin{center}
+\begin{tabular}{c|ccc}
+\toprule
+\(S_{i,j}\) & \(j=0\) & \(j=1\) & \(j=3\)\\
+\midrule
+\(i=0\) & \(16.003642\) & \(11.766025\) & \(11.766025\)\\
+\(i=1\) & \(14.484740\) & \(9.280576\) & \(12.573940\)\\
+\(i=3\) & \(14.484740\) & \(12.573940\) & \(9.280576\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Since
+\[
+  c_{i,j}=\frac34 S_{i,j}^{-1/4},
+  \qquad
+  B(1.20)_{i,j}=c_{i,j}^{1.20}
+  =\Bigl(\frac34\Bigr)^{1.20}S_{i,j}^{-0.30},
+\]
+these upper bounds give the following rational \emph{lower} bounds for \(B(1.20)\) (for example, \(S_{0,0}\le16.003642\) gives \(B(1.20)_{0,0}\ge0.308182\)):
+\[
+  B_{\mathrm{rat}}
+  =
+  \begin{pmatrix}
+    0.308182 & 0.337975 & 0.337975\\
+    0.317541 & 0.362911 & 0.331308\\
+    0.317541 & 0.331308 & 0.362911
+  \end{pmatrix},
+\]
+with rows and columns indexed by \((0,1,3)\). Take
+\[
+  v=
+  \begin{pmatrix}
+    1\\ 1.028189\\ 1.028189
+  \end{pmatrix}.
+\]
+An exact rational check gives
+\[
+  B_{\mathrm{rat}}v-v
+  =
+  \begin{pmatrix}
+    \dfrac{63727091}{20000000000}\\[2mm]
+    \dfrac{3140339391}{1000000000000}\\[2mm]
+    \dfrac{3140339391}{1000000000000}
+  \end{pmatrix}
+  >0.
+\]
+Thus \(B(1.20)v>v\), and Theorem~\ref{thm:gd} yields
+\[
+  \dimH K_{-8}\ge 1.20.
+\]
+The minimum ratio is
+\[
+  \frac{1031329339391}{1028189000000}=1.003054243\ldots>1.
+\]
+The geometry and the exact matrix check are reproduced by
+\par\noindent\texttt{certify\_43\_rational\_geometry.py}\par
+and \texttt{certify\_43\_rational.py}. The matching upper bound \(\dimH K_{-8}\le1.96\) is the exact-rational cone-metric quadtree certificate in
+\par\noindent\texttt{certify\_43\_cone\_rational.py}\par
+with pair \((t,\mathrm{cap})=(49/25,499/500)\). The same program certifies
+the area-zero pair \((t,\mathrm{cap})=(2,39/40)\).
+Theorem~\ref{thm:cone} turns the first pair into \(\dimH K_{-8}\le49/25\),
+and Theorem~\ref{thm:zero-area} turns the second into
+\(\Ltwo(K_{-8})=0\). Thus both bounds are independent of Arb:
+\[
+  1.20\le \dimH K_{-8}=\dimH J_{-8}\le 1.96<2,
+  \qquad
+  \Ltwo(K_{-8})=0.
+\]
+
+\begin{remark}
+The matrix entries above are rational lower bounds; they are not the exact values of \(B(1.20)\). The geometric inputs \(\psi_j(\overline{\Omega_0})\subset\Omega_0\) and the \(S_{i,j}\) enclosures are certified by the rational quadtree cover and rational Lipschitz bounds. Both the lower bound \(1.20\) and the upper bound \(1.96\) (and the area-zero statement) are now exact-rational certificates; Arb is used only as a test cross-check.
+\end{remark}
+
+\subsection{A direct Moran certificate at the \texorpdfstring{\((3,2)\)}{(3,2)} parameter}\label{subsec:32moran}
+
+The two-cylinder criterion is not the only finite test available on a
+crescent. At the \((3,2)\) parameter the lune below carries much smaller
+certificates for a \emph{direct} composition-IFS test. Take
+\[
+  p=3,\qquad q=2,\qquad c=c_M:=\frac32-\frac{3\sqrt3}{2}i .
+\]
+Then \(|c|=3\), the sibling is \(b_1=2c_M\), and with
+\(R_{\mathrm{in}}=87/25\), \(R_{\mathrm{out}}=7/2\) the \(q=2\) crescent
+\(B(0,R_{\mathrm{in}})\setminus\overline B(b_1,R_{\mathrm{out}})\) is the
+lune
+\[
+  X=\bigl\{w\in\C:|w|\le 87/25,\ |w-2c_M|\ge 7/2\bigr\}.
+\]
+For a word \(w=(a_1,\dots,a_n)\in\{0,1,2\}^n\) put
+\(\psi_w:=\psi_{a_n}\circ\cdots\circ\psi_{a_1}\) (application order, \(a_1\)
+first) and
+\[
+  b_w:=\min_X|\psi_w'|,\qquad a_w:=\max_X|\psi_w'| .
+\]
+Call \(w\) \emph{admissible} if every intermediate image
+\(\psi_{(a_1,\dots,a_j)}(X)\), \(j<n\), lies in \(\mathbb H_{c_M,2}\) and
+\(\psi_w(X)\subset X\), and call a finite set \(W\) \emph{outer-prefix-free}
+if no reversed word is a proper prefix of another. For such a family the maps
+\(\{\psi_w\}_{w\in W}\) form a finite conformal IFS on \(X\) with the open
+set condition, and the Mauldin--Urba\'nski formula \cite{MU03}, applied to
+this lune, gives
+\begin{equation}\label{eq:moran}
+  a_w<1\ (w\in W),\qquad \sum_{w\in W}b_w^{t}>1
+  \quad\Longrightarrow\quad \dimH K_{c_M}>t .
+\end{equation}
+This is a scalar Moran sum over compositions. It is \emph{not} an instance of
+the two-cylinder spectral criterion of Theorem~\ref{thm:gd}: there is no edge
+matrix \(B(s)\) and no Perron--Frobenius step, only the one-dimensional
+inequality \eqref{eq:moran}.
+
+At \(t=1.01\), an exhaustive search over the \(26{,}675\) admissible words of
+length at most \(10\) produces the \(8\)-word outer-prefix-free family
+\[
+  \begin{aligned}
+    W_8=\{&(0),(1),(1,2),(1,2,2),(1,2,2,2),\\
+          &(1,2,0,2,2),(1,2,2,2,2),(1,2,0,0,2,2)\},
+  \end{aligned}
+\]
+of lengths \(1,1,2,3,4,5,5,6\), with
+\[
+  \max_{w\in W_8}a_w\le0.8420010114<1,\qquad
+  \sum_{w\in W_8}b_w^{1.01}\ge1.002425343343132>1 .
+\]
+Thus \(\dimH K_{c_M}>1.01\). A \(39\)-word family, of lengths \(2\)--\(7\),
+satisfies
+\[
+  \max_{w}a_w\le0.3835417033<1,\qquad
+  \sum_{w}b_w^{1.1}\ge1.025396412432195>1,
+\]
+so \(\dimH K_{c_M}>1.1\). Both families are certified in the same \(128\)-bit Arb core. The \(8\)-word
+and \(39\)-word families are disjoint and outer-prefix-free; the single
+letters \((0),(1)\), which carry the largest \(b\)-values, are not used. The
+\(8\)-word sum margin at \(t=1.01\) is \(0.24\%\), while the \(39\)-word
+family has a \(2.5\%\) sum margin and a containment margin of \(0.074686\);
+both are Arb certificates, not exact-rational ones. The families, certifier,
+selection search, and transcripts are in \path{code/route2/}; the derivation
+and the hypothesis ledger are included there as
+\path{ROUTE2-SMALL-CERTIFICATE-2026-12-07.md}.
+
+\section*{Outlook and open problems}
+The exact-rational \((4,3)\) enclosure leaves a gap between \(1.20\) and
+\(1.96\); sharpening either endpoint, extending the spectral criterion beyond
+the Misiurewicz setting, and comparing the two-cylinder bound with the direct
+Moran sum for general \((p,q)\) remain open. The \((3,2)\) certificates are
+Arb, not exact-rational; an exact-rational version would put them on the same
+trust base as the \((4,3)\) result.
+
+\appendix
+\section{Exact-rational certification of the \texorpdfstring{\((4,3)\)}{(4,3)} cone metric}\label{app:cone}
+
+This appendix records the exact-rational certificate behind
+\[
+  \Ltwo(K_{-8})=0,\qquad \dimH K_{-8}\le 1.96<2.
+\]
+The verifier is the script
+\par\noindent\texttt{certify\_43\_cone\_rational.py}\par
+Its main path uses only \texttt{Fraction} and integer arithmetic. Arb is imported only in the cross-check section.
+
+\subsection*{The transfer operator}
+
+Let
+\[
+  D=B(0,161/20),\qquad
+  h(w)=|w+8|^{-3/4}+\frac45|w-8|^{-3/4},
+\]
+and, for \(t>0\),
+\[
+  (\mathcal L_t h)(w)
+  =\sum_{j=0}^{3}|\psi_j'(w)|^t h(\psi_j(w)),
+  \qquad
+  \psi_j(w)=i^j(w+8)^{3/4}.
+\]
+The certificate proves
+\[
+  \mathcal L_t h\le \gamma h\quad\text{on }D
+\]
+for
+\[
+  (t,\gamma)=\left(2,\frac{39}{40}\right)
+  \quad\text{and}\quad
+  (t,\gamma)=\left(\frac{49}{25},\frac{499}{500}\right).
+\]
+The first pair gives \(\Ltwo(K_{-8})=0\) and empty interior; the second gives
+\(\dimH K_{-8}\le 49/25=1.96\).
+
+\subsection*{The root-free identity}
+
+Put \(U=(w+8)^3\),
+\[
+  A=|U|^{1/2},\qquad
+  X=\Re\sqrt U=\sqrt{\frac{|U|+\Re U}{2}},
+\]
+and
+\[
+  B=\sqrt{\frac{A+X}{2}},\qquad
+  C=\sqrt{\frac{A-X}{2}}.
+\]
+The four preimages are the four roots of \(z^4=U\), whose real parts are
+\(B,-C,-B,C\), all of modulus \(\sqrt A\). Since \(8^4=(-8)^4\), the sums of
+\(|z_j+8|^{-3/4}\) and \(|z_j-8|^{-3/4}\) coincide, and
+\begin{equation}\label{eq:axy}
+  \sum_{j=0}^{3}h(\psi_j(w))
+  =\frac95\sum_{\sigma=\pm1}
+  \left[
+    (A+64+16\sigma B)^{-3/8}
+    +(A+64+16\sigma C)^{-3/8}
+  \right].
+\end{equation}
+Thus
+\[
+  \frac{(\mathcal L_t h)(w)}{h(w)}
+  =\Bigl(\frac34\Bigr)^t |w+8|^{-t/4}
+  \frac{\sum_j h(\psi_j(w))}{h(w)},
+\]
+with the numerator evaluated by \eqref{eq:axy}. This identity has no branch
+cut and no fourth root of \(w+8\).
+
+\subsection*{Near the two singularities}
+
+For \(r=|w+8|\le 1/100\),
+\[
+  \frac{\mathcal L_t h}{h}(w)
+  \le 4\Bigl(\frac34\Bigr)^t\frac95
+  r^{3/4-t/4}(8-r^{3/4})^{-3/4}.
+\]
+For \(r=|w-8|\le 1/4\), with
+\[
+  \psi_\infty=\frac34\Bigl(\frac{65}{4}\Bigr)^{-1/4},
+  \qquad
+  c_0=\frac95\left(2\cdot 10^{-3/4}+15^{-3/4}\right),
+\]
+one has
+\[
+  \frac{\mathcal L_t h}{h}(w)
+  \le \Bigl(\frac34\Bigr)^t
+  \Bigl(\frac{63}{4}\Bigr)^{-t/4}
+  \frac{\frac95\psi_\infty^{-3/4}+c_0r^{3/4}}{4/5}.
+\]
+The constants are justified by the sector bound
+\(|\arg(w+8)|\le 1/63\) on \(|w-8|\le1/4\) and the mean-value bound
+\[
+  |\psi_j(w)\mp 8|\ge \psi_\infty |w-8|
+\]
+for the two branches through \(z=\pm8\).
+
+\subsection*{The quadtree certificate}
+
+The verifier starts with the closed square
+\[
+  [-161/20,161/20]^2.
+\]
+For each closed box it
+\begin{enumerate}
+  \item prunes the box if \(\min_{Q}|w|^2>25921/400\);
+  \item applies the near-\(-8\) bound if \(\max_Q|w+8|\le1/100\);
+  \item applies the near-\(+8\) bound if \(\max_Q|w-8|\le1/4\);
+  \item otherwise evaluates \eqref{eq:axy} with outward-rounded rational
+        interval arithmetic;
+  \item accepts the box iff the resulting rational upper bound is \(<\gamma\);
+  \item otherwise splits the box into its four closed children.
+\end{enumerate}
+All comparisons are exact rational comparisons. The final audit checks
+\[
+  \max_Q R_t(Q)<\gamma,
+\]
+the area identity \(\sum_Q |Q|=25921/100\), that every pruned box lies outside
+\(D\), that every accepted box has a strict margin, and the hypotheses
+\(3/4<t<3\), \(t\le2\), and \(h>0\) on \(D\).
+
+The resulting certificates are:
+\begin{center}
+\begin{tabular}{c|c|c|c|c|c}
+\toprule
+\(t\) & \(\gamma\) & rational max of \(R_t\) & accepted & pruned & depth\\
+\midrule
+\(2\) & \(39/40\) & \(0.974945481190\ldots\) & 4212 & 310 & 11\\
+\(49/25\) & \(499/500\) & \(0.997991333967\ldots\) & 7408 & 630 & 11\\
+\bottomrule
+\end{tabular}
+\end{center}
+The displayed decimals are truncations; the verifier compares the exact
+\texttt{Fraction}s. The transcript is
+\texttt{certify\_43\_cone\_rational\_output.txt}, and the independent audit is
+\texttt{certify\_43\_cone\_rational\_audit.md}.
+
+\section*{Code availability}
+
+The ancillary directory \path{code/} contains the exact-rational verifiers:
+\begin{itemize}
+  \item \path{certify_43_rational.py} --- the \(3\times3\) Collatz--Wielandt
+        certificate for the lower bound;
+  \item \path{certify_43_rational_geometry.py} --- the rational quadtree and
+        Lipschitz certificate for \(\psi_j(\overline{\Omega_0})\subset\Omega_0\)
+        and the \(S_{i,j}\) bounds;
+  \item \path{certify_43_cone_rational.py} --- the cone-metric quadtree
+        for \((t,\gamma)=(2,39/40)\) and \((49/25,499/500)\);
+  \item the corresponding \texttt{.txt} transcripts and the independent audit
+        report.
+\end{itemize}
+The verifiers require only Python~3 and its standard library. Arb is imported
+only in the optional cross-check sections.
+
+\section*{Declarations}
+
+\subsection*{AI-use disclosure}
+AI research assistants were used for LaTeX drafting, editorial work, and
+verification scripting. The author selected the research problem, is
+responsible for every mathematical claim in the final text, reviewed the
+exact-rational certificates, and approved this version. No AI system is an
+author, and none is accountable for the content.
+
+\subsection*{Data and code availability}
+The exact-rational verifiers, transcripts, and the independent audit report
+are included in the ancillary directory \path{code/}. No private research
+workspace is required to reproduce the \((4,3)\) certificates.
+
+The Lean~4 artifact is the \path{lean/} directory of the Fractonia
+repository: the root \path{Fractonia.lean} imports \(42\) content modules, and
+the tree contains \(55\) source files (four standalone modules and eight
+\texttt{Transversality/} modules). The module
+\path{Dimension/VoronoiCrescentPQ.lean} formalizes the two-bite set identity
+\texttt{crescentAll\_eq\_crescentTwo}, the sibling escape, branch injectivity,
+and disjointness of the branch images for \(q\ge3\); the audited declarations
+use only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+{\sloppy
+The \((3,2)\) families of Section~\ref{subsec:32moran} are Arb certificates in
+\path{code/route2/}; the Route~2 report is included there as
+\path{ROUTE2-SMALL-CERTIFICATE-2026-12-07.md}. They are not needed for the
+exact-rational \((4,3)\) results.\par}
+
+\begin{thebibliography}{9}
+\bibitem{Falconer}
+K.~Falconer, \emph{Fractal Geometry: Mathematical Foundations and
+Applications}, 3rd ed., Wiley, 2014.
+
+\bibitem{MU03}
+R.~D. Mauldin and M.~Urba\'nski, \emph{Graph Directed Markov Systems:
+Geometry and Dynamics of Limit Sets}, Cambridge Tracts in Mathematics,
+Cambridge Univ. Press, 2003.
+
+\bibitem{Si2022}
+C.~Siqueira, \emph{Dynamics of hyperbolic correspondences}, Ergodic Theory
+Dynam. Systems \textbf{42} (2022), 2661--2692.
+DOI~10.1017/etds.2021.49.
+
+\bibitem{Si2023}
+C.~Siqueira, \emph{Hausdorff dimension of Julia sets of unicritical
+correspondences}, Proc. Amer. Math. Soc. \textbf{151} (2023), 633--645.
+DOI~10.1090/proc/16125.
+
+\bibitem{Si2025}
+C.~Siqueira, \emph{Misiurewicz points and subhyperbolicity in unicritical
+algebraic correspondences}, arXiv:2509.05682v2; Indiana Univ. Math. J., to
+appear.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,11 @@
+W2 50-digit Arb audit over 8x128 polar c-boxes (closedBall(c_M, 5e-3))
+  first image max |psi2| on Omega^sharp <= 3.515093
+  first image min |psi2-2c| on Omega^sharp >= 2.646268
+  first image max |psi2| on Omt <= 3.515461
+  first image min |psi2-2c| on Omt >= 2.645891
+  transverse crossings != 2: 0 (all 1024 boxes have ['+', '0', '-', '0', '+'])
+  min |d/dtheta| at crossings >= 1.109438 (need > 1)
+  W2 invariance max |psi2| <= 2.203233 (need <= 2.21 < R_in^sharp)
+  W2 invariance min |psi2-2c| >= 3.789263 (need >= 3.60 > R_out^sharp)
+  cut margin min Re((w-c)rot) >= 4.175159e-07 (need > 0)
+PASS

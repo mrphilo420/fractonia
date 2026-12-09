@@ -1,0 +1,49 @@
+This is BibTeX, Version 0.99e (TeX Live 2026)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: manuscript.aux
+The style file: amsplain.bst
+Database file #1: sn-bibliography.bib
+Warning--missing pages in Siqueira2025b
+Warning--missing pages in Siqueira2025a
+You've used 16 entries,
+            2213 wiz_defined-function locations,
+            611 strings with 6143 characters,
+and the built_in function-call counts, 4480 in all, are:
+= -- 421
+> -- 123
+< -- 0
++ -- 56
+- -- 36
+* -- 382
+:= -- 679
+add.period$ -- 16
+call.type$ -- 16
+change.case$ -- 70
+chr.to.int$ -- 0
+cite$ -- 18
+duplicate$ -- 190
+empty$ -- 440
+format.name$ -- 36
+if$ -- 945
+int.to.chr$ -- 0
+int.to.str$ -- 16
+missing$ -- 31
+newline$ -- 58
+num.names$ -- 26
+pop$ -- 91
+preamble$ -- 1
+purify$ -- 54
+quote$ -- 0
+skip$ -- 103
+stack$ -- 0
+substring$ -- 369
+swap$ -- 26
+text.length$ -- 0
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 62
+warning$ -- 2
+while$ -- 48
+width$ -- 18
+write$ -- 147
+(There were 2 warnings)

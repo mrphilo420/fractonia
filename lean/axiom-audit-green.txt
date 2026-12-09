@@ -1,0 +1,18 @@
+# Green-function audit: Theorem 2, Steps 1-4
+# Lean 4.34.0-rc2, Mathlib bbcd1968ee6950abe88b85dba6995da346c4b2a8
+# Command: lean -R . -o <tmp>.olean <module>.lean
+# Result: rc=0, no sorryAx, standard axioms.
+
+'GlynnWaveExt.escape_step_arith' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlynnWaveExt.summable_green_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExponentLimitsGreen.abs_log_one_add_re_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExponentLimitsGreen.abs_log_one_add_re_sub_le_of_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExponentLimitsTail.error_exponent_three_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExponentLimitsTail.R0_three_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExponentLimitsTail.Cconst_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExponentLimitsTail.green_tail_exp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExponentLimitsTail.tsum_green_tail_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExponentLimitsTail.green_tail_tsum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# Scope: these are the forward-branch estimates. The assembly of Steps 1-4
+# into the stated G(z) formula is still [paper]; see ExponentLimitsTail.lean.

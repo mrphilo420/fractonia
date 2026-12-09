@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this artifact, please cite it using the metadata below."
+title: "Mathematics of unicritical correspondences"
+type: software
+version: "1.0.0"
+date-released: 2026-12-09
+license: Apache-2.0
+license-url: https://www.apache.org/licenses/LICENSE-2.0
+authors:
+  - family-names: Mandap
+    given-names: Marco
+    affiliation: Bulacan State University
+abstract: >-
+  Six preprints and a Lean 4 formalization artifact for the (3,2) unicritical
+  correspondence and the coprime (p,q) family, including the cyclotomic-prime
+  lemma and its transfer to a general number field.
+keywords:
+  - Lean 4
+  - mathlib
+  - formalization
+  - holomorphic correspondences
+  - unicritical correspondence
+  - Misiurewicz point
+  - transversality
+  - cyclotomic fields
+  - p-adic valuations
+  - Hausdorff dimension
+  - Julia set
+  - McMullen formula
+  - Poincaré series

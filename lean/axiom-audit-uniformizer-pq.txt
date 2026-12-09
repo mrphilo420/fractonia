@@ -1,0 +1,20 @@
+# UniformizerPQ axiom audit
+# Lean 4.36.0 / Mathlib 4.36.0 standalone harness (pinned 4.34 package not present).
+# Re-run under the pinned toolchain when restored; no sorryAx.
+
+'UniformizerPQ.phiPQ_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformizerPQ.phiPQ_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformizerPQ.phiPQ_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformizerPQ.phiPQ_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformizerPQ.TPQ_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformizerPQ.TPQ_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformizerPQ.TPQ_pow_pq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformizerPQ.TPQ_eq_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformizerPQ.Kpq_rotate_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformizerPQ.branch_sibling_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformizerPQ.Kpq_param_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformizerPQ.Kpq_param_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformizerPQ.Kpq_odd_odd_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformizerPQ.curve_parameter_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformizerPQ.multibrot_parameter_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformizerPQ.multibrot_critical_orbit_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]

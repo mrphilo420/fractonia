@@ -1,0 +1,395 @@
+{
+  "schema": "fractonia/paper-lean-comparator/v1",
+  "generated": "2026-12-09",
+  "project": "fractonia",
+  "preprints": [
+    {
+      "id": "01",
+      "path": "preprints/01_misiurewicz_32/manuscript.pdf",
+      "title": "Explicit minimal Misiurewicz parameters for unicritical correspondences: the (3,2) point and an infinite irreducible family"
+    },
+    {
+      "id": "02",
+      "path": "preprints/02_cusp_dimension/manuscript.pdf",
+      "title": "Cuspidal Symmetry and Hausdorff Dimension for the (3,2) Glynn Correspondence at an Explicit Misiurewicz Parameter"
+    },
+    {
+      "id": "03",
+      "path": "preprints/03_crescent_criterion/manuscript.pdf",
+      "title": "Reflection crescents and a rational spectral criterion for unicritical correspondences"
+    },
+    {
+      "id": "04",
+      "path": "preprints/04_phase_transitions/manuscript.pdf",
+      "title": "Global phase architecture, horizon parity dichotomy, and super-unit Cantor Julia sets for unicritical (p,q) correspondences"
+    },
+    {
+      "id": "05",
+      "path": "preprints/05_antiholomorphic_exterior/manuscript.pdf",
+      "title": "Anti-holomorphic unicritical correspondences: Cantor sets and a Misiurewicz point"
+    },
+    {
+      "id": "06",
+      "path": "preprints/06_transversality/manuscript.pdf",
+      "title": "Transversality for unicritical correspondences at Misiurewicz points: a p-adic proof for coprime exponents"
+    }
+  ],
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.34.0",
+    "mathlib_revision": "bbcd1968ee6950abe88b85dba6995da346c4b2a8",
+    "root_module": "Fractonia",
+    "module_roots": [
+      "Core",
+      "Cusp",
+      "Dimension",
+      "Asymptotics",
+      "Companions",
+      "Transversality"
+    ],
+    "audit_glob": "axiom-audit-*.txt"
+  },
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "claims": [
+    {
+      "id": "P01-T3.3-orbit",
+      "paper": "01",
+      "locator": "Theorem 3.3",
+      "claim": "c_M = 3/2 - (3*sqrt(3)/2)i is a Misiurewicz point, and every bounded critical orbit from 0 is 0 -> c_M -> cbar_M -> cbar_M.",
+      "declarations": [
+        "Glynn.misiurewicz_point"
+      ],
+      "module": "Cusp/GlynnMisiurewicz.lean",
+      "audit": "axiom-audit-misiurewicz.txt",
+      "status": "formalized",
+      "note": "The Lean statement quantifies over orbits with Branch c, so it does not choose a branch of z^(3/2)."
+    },
+    {
+      "id": "P01-T3.3-chi",
+      "paper": "01",
+      "locator": "Theorem 3.3",
+      "claim": "The reduced orbifold has chi_red = 1 + (1/2 - 1) + 2(1/3 - 1) = -5/6.",
+      "declarations": [
+        "Glynn.orbifold_chi"
+      ],
+      "module": "Cusp/GlynnMisiurewicz.lean",
+      "audit": "axiom-audit-misiurewicz.txt",
+      "status": "formalized",
+      "note": "Rational arithmetic only."
+    },
+    {
+      "id": "P01-T3.3-mult",
+      "paper": "01",
+      "locator": "Theorem 3.3",
+      "claim": "The fixed-point multiplier has modulus (3*sqrt(3))/2.",
+      "declarations": [
+        "Glynn.multiplier_norm"
+      ],
+      "module": "Cusp/GlynnMisiurewicz.lean",
+      "audit": "axiom-audit-misiurewicz.txt",
+      "status": "formalized",
+      "note": "Norm computation for the complex multiplier."
+    },
+    {
+      "id": "P01-T3.3-mult-gt1",
+      "paper": "01",
+      "locator": "Theorem 3.3",
+      "claim": "The fixed-point multiplier has modulus greater than 1.",
+      "declarations": [
+        "GlynnPostcriticalSet.cMmult_gt_one"
+      ],
+      "module": "Cusp/GlynnPostcriticalSet.lean",
+      "audit": "axiom-audit-postcritical-set.txt",
+      "status": "formalized",
+      "note": "The sharper value (3*sqrt(3))/2 is in P01-T3.3-mult."
+    },
+    {
+      "id": "P01-P4.2",
+      "paper": "01",
+      "locator": "Proposition 4.2",
+      "claim": "The bounded postcritical set is exactly {0, c_M, cbar_M}; the paper's nonzero set is {c_M, cbar_M}.",
+      "declarations": [
+        "GlynnPostcriticalSet.boundedPostcritical_eq"
+      ],
+      "module": "Cusp/GlynnPostcriticalSet.lean",
+      "audit": "axiom-audit-postcritical-set.txt",
+      "status": "formalized",
+      "note": "The Lean set includes 0, matching BoundedPostcritical rather than the paper's nonzero P_c^b."
+    },
+    {
+      "id": "P01-C4.3",
+      "paper": "01",
+      "locator": "Corollary 4.3",
+      "claim": "For (3,2), the minimal-cardinality Misiurewicz points are unique up to conjugation.",
+      "declarations": [
+        "Glynn.unique_minimal_misiurewicz_32"
+      ],
+      "module": "Cusp/GlynnMisiurewicz.lean",
+      "audit": "axiom-audit-misiurewicz.txt",
+      "status": "formalized",
+      "note": "Uniqueness at minimal postcritical cardinality."
+    },
+    {
+      "id": "P01-T5.2",
+      "paper": "01",
+      "locator": "Theorem 5.2",
+      "claim": "There is an infinite closed-form irreducible family for (q+1,q).",
+      "declarations": [
+        "Glynn.odd_family_two_step",
+        "Glynn.family_orbifold_chi_le",
+        "Glynn.two_step_q2_omega_unique"
+      ],
+      "module": "Cusp/GlynnMisiurewicz.lean",
+      "audit": "axiom-audit-misiurewicz.txt",
+      "status": "partial",
+      "note": "The family's two-step structure, orbifold bound, and q=2 root uniqueness are formalized as separate lemmas; the full irreducibility theorem is not a single Lean declaration."
+    },
+    {
+      "id": "P02-T1.1-zero",
+      "paper": "02",
+      "locator": "Theorem 1.1, c=0 control",
+      "claim": "At c=0, K_0 is the closed unit disk, J_0 is the unit circle, and the interior is the open unit disk.",
+      "declarations": [
+        "GlynnZeroFilled.Filled32_zero",
+        "GlynnZeroFilled.frontier_Filled32_zero",
+        "GlynnZeroFilled.interior_Filled32_zero"
+      ],
+      "module": "Core/GlynnZeroFilled.lean",
+      "audit": null,
+      "status": "formalized_no_saved_audit",
+      "note": "Source theorems are present; this snapshot has no saved #print axioms transcript for this module."
+    },
+    {
+      "id": "P02-L3.1",
+      "paper": "02",
+      "locator": "Lemma 3.1",
+      "claim": "The escape bound: 4 <= |z| implies z is not in K_cM.",
+      "declarations": [
+        "GlynnCusp.not_mem_Filled32_of_four_le"
+      ],
+      "module": "Cusp/GlynnCusp.lean",
+      "audit": "axiom-audit-cusp.txt",
+      "status": "formalized",
+      "note": "The paper's sharper escape radius is 3 < R < 3.4735; Lean proves the coarser 4 bound."
+    },
+    {
+      "id": "P02-T5.5-dim1",
+      "paper": "02",
+      "locator": "Theorem 5.5, base case",
+      "claim": "dim_H K_cM >= 1.",
+      "declarations": [
+        "DimLowerBound.one_le_dimH_filled32_cM"
+      ],
+      "module": "Dimension/DimLowerBound.lean",
+      "audit": null,
+      "status": "formalized_no_saved_audit",
+      "note": "This is only the >= 1 base case, not the paper's 1.119 bound."
+    },
+    {
+      "id": "P02-P3.2",
+      "paper": "02",
+      "locator": "Proposition 3.2",
+      "claim": "Orbifold subhyperbolicity gives J_cM = K_cM, conditional on the interior of K_cM being empty and the cited external theorems.",
+      "declarations": [
+        "ExternalDeps.siqueira_J_eq_K_boundary_cM"
+      ],
+      "module": "Companions/ExternalDeps.lean",
+      "audit": "axiom-audit-external-deps.txt",
+      "status": "conditional",
+      "note": "The Lean theorem takes hint : interior (Filled32 cM) = empty; the external-deps audit records the named Siqueira and Hurewicz-Wallman inputs."
+    },
+    {
+      "id": "P02-T4.2",
+      "paper": "02",
+      "locator": "Theorem 4.2",
+      "claim": "An area cover, a super-solution contraction, and integrability imply zero area.",
+      "declarations": [
+        "ZeroArea.area_eq_zero_of_super_solution"
+      ],
+      "module": "Dimension/ZeroArea.lean",
+      "audit": "axiom-audit-zero-area.txt",
+      "status": "abstract",
+      "note": "Abstract reduction only; the paper's specific super-solution and numerical constants are not formalized."
+    },
+    {
+      "id": "P02-T4.3",
+      "paper": "02",
+      "locator": "Theorem 4.3",
+      "claim": "A cusp-weighted super-solution gives the dimension upper bound.",
+      "declarations": [
+        "AbstractBounds.dimH_le_of_cover_decay"
+      ],
+      "module": "Dimension/AbstractBounds.lean",
+      "audit": "axiom-audit-abstract-bounds.txt",
+      "status": "abstract",
+      "note": "Abstract finite-cover criterion; the paper's 1.71 certificate is separate computational evidence."
+    },
+    {
+      "id": "P02-P2.1",
+      "paper": "02",
+      "locator": "Proposition 2.1",
+      "claim": "The uniformizer phi(t) = (t^2, c + t^3) is a bijection and is mu_6-equivariant.",
+      "declarations": [
+        "Uniformizer.phi_bijective"
+      ],
+      "module": "Companions/Uniformizer.lean",
+      "audit": "axiom-audit-uniformizer.txt",
+      "status": "formalized",
+      "note": "The equivariance lemmas T_mul and T_six are also in the same module."
+    },
+    {
+      "id": "P02-L5.1",
+      "paper": "02",
+      "locator": "Lemma 5.1",
+      "claim": "For q >= 3, the (q-1)-bite crescent reduces to a two-bite crescent.",
+      "declarations": [
+        "VoronoiCrescentPQ.crescentAll_eq_crescentTwo"
+      ],
+      "module": "Dimension/VoronoiCrescentPQ.lean",
+      "audit": "axiom-audit-voronoi-pq.txt",
+      "status": "formalized",
+      "note": "This module was compiled and audited in the Lean 4.36 / Mathlib 4.36 harness; recheck under the pinned 4.34 package when available."
+    },
+    {
+      "id": "P02-disk",
+      "paper": "02",
+      "locator": "Disk criterion",
+      "claim": "If |c| <= critParam(p/q), then dim_H GPq(p,q,c) = 2.",
+      "declarations": [
+        "GlynnDisks.dimH_GPq_eq_two"
+      ],
+      "module": "Core/GlynnDisks.lean",
+      "audit": "axiom-audit-disks.txt",
+      "status": "formalized",
+      "note": "General (p,q) disk criterion, not the c_M dimension interval."
+    },
+    {
+      "id": "P03-L5.1",
+      "paper": "03",
+      "locator": "Lemma 5.1",
+      "claim": "The (q-1)-bite crescent reduces to a two-bite crescent.",
+      "declarations": [
+        "VoronoiCrescentPQ.crescentAll_eq_crescentTwo"
+      ],
+      "module": "Dimension/VoronoiCrescentPQ.lean",
+      "audit": "axiom-audit-voronoi-pq.txt",
+      "status": "formalized",
+      "note": "The module also checks sibling escape, branch injectivity, and disjointness."
+    },
+    {
+      "id": "P06-L4.4-cyclotomic",
+      "paper": "06",
+      "locator": "Lemma 4.4, cyclotomic field",
+      "claim": "For d | p and p > 2, the cyclotomic-prime lemma in Q(zeta_d), including the non-prime-power and d=2 cases.",
+      "declarations": [
+        "Transversality.cyclotomic_prime_valuation"
+      ],
+      "module": "Transversality/CyclotomicPrime.lean",
+      "audit": "axiom-audit-transversality.txt",
+      "status": "formalized",
+      "note": "The case analysis is a kernel-checked theorem; the prime is over (p)."
+    },
+    {
+      "id": "P06-L4.4",
+      "paper": "06",
+      "locator": "Lemma 4.4",
+      "claim": "For every eta in mu_p \\ {1} with d = ord(eta) | p and p > 2, there is a prime v | p with v(eta-1) < v(p).",
+      "declarations": [
+        "Transversality.cyclotomic_prime_valuation_numberField"
+      ],
+      "module": "Transversality/CyclotomicPrimeTransfer.lean",
+      "audit": "axiom-audit-transversality.txt",
+      "status": "formalized",
+      "note": "Stated for any number field K containing eta; the height-one prime is the paper's v."
+    },
+    {
+      "id": "P06-T4.5-core",
+      "paper": "06",
+      "locator": "Theorem 4.5 (valuation core)",
+      "claim": "The seam factorization and valuation estimates imply w'(a) != 0, conditional on a prime with v(eta-1) < v(p).",
+      "declarations": [
+        "Transversality.transversality_core"
+      ],
+      "module": "Transversality/Main.lean",
+      "audit": "axiom-audit-transversality.txt",
+      "status": "conditional",
+      "note": "The cyclotomic-prime input is supplied by cyclotomic_prime_valuation_numberField."
+    },
+    {
+      "id": "P06-T4.5",
+      "paper": "06",
+      "locator": "Theorem 4.5",
+      "claim": "w'(a) != 0 at every Misiurewicz parameter of every coprime (p,q).",
+      "declarations": [
+        "Transversality.transversality_core"
+      ],
+      "module": "Transversality/Main.lean",
+      "audit": "axiom-audit-transversality.txt",
+      "status": "partial",
+      "note": "The valuation core and the cyclotomic-prime lemma are separate kernel-checked declarations; the dynamical instantiation is not a single Lean declaration."
+    }
+  ],
+  "not_formalized": [
+    {
+      "id": "P01-P5.4",
+      "paper": "01",
+      "claim": "The exact classification for q=2, 3<=p<=10, and the twelve (5,2) points.",
+      "reason": "No Lean declaration covers the classification table; the algebraic construction is formalized only in its general two-step and minimality components."
+    },
+    {
+      "id": "P02-T1.1-interval",
+      "paper": "02",
+      "claim": "1.119 <= dim_H J_cM = dim_H K_cM <= 1.71 < 2, zero area, and area decay O(0.8200^n).",
+      "reason": "The interval, the specific numerical certificates, and the decay constant are not formalized. Lean proves the abstract reductions and the base bound dim_H K_cM >= 1 only."
+    },
+    {
+      "id": "P02-T5.6",
+      "paper": "02",
+      "claim": "dim_H K_c >= 1.118 for every non-autonomous sequence in the 10^-3 ball.",
+      "reason": "Not formalized; the 1.118 certificate is a 50-digit Arb computation."
+    },
+    {
+      "id": "P02-T5.7",
+      "paper": "02",
+      "claim": "dim_H K_c >= 1.117 for every c in the 5*10^-3 ball.",
+      "reason": "Not formalized; the 1.117 certificate is a 50-digit Arb ring cover, and its W_2 audit is numerical."
+    },
+    {
+      "id": "P02-T6.3",
+      "paper": "02",
+      "claim": "The principal-root filled set is exactly {0, c_M, cbar_M, -3}.",
+      "reason": "No Lean declaration for the exact four-point classification."
+    },
+    {
+      "id": "P02-T6.4",
+      "paper": "02",
+      "claim": "0.669 <= dim_H K^log_cM <= ... < 0.9116.",
+      "reason": "The logarithmic-branch dimension gap is not formalized."
+    },
+    {
+      "id": "P02-certificates",
+      "paper": "02",
+      "claim": "The twin-cusp, three-term, edge-matrix, and 5*10^-3 family certificates.",
+      "reason": "These are Arb/Acb computations, not Lean proofs. They are reproduced by the verifier scripts in the paper's code/ directories."
+    },
+    {
+      "id": "P01-full-family",
+      "paper": "01",
+      "claim": "The full infinite irreducible (q+1,q) family theorem and the irreducibility criterion.",
+      "reason": "Only the two-step structure, orbifold bound, and q=2 root uniqueness are separate Lean lemmas; the full theorem is not a single declaration."
+    },
+    {
+      "id": "P04-phase",
+      "paper": "04",
+      "claim": "The four-zone phase architecture and super-unit Cantor Julia sets are not formalized."
+    },
+    {
+      "id": "P05-anti",
+      "paper": "05",
+      "claim": "The anti-holomorphic Cantor theorem and anti-Misiurewicz point are not formalized."
+    }
+  ]
+}

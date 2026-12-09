@@ -1,0 +1,9 @@
+# Axiom audit — Dimension/UnitCircleDimension
+# Harness: Lean 4.34.0 / Mathlib bbcd1968ee6950abe88b85dba6995da346c4b2a8;
+# also checked in the 4.36 harness
+# Date: 2026-12-06
+# Command: lake build Dimension.UnitCircleDimension
+# Result: build succeeded; the audited declaration uses only
+# [propext, Classical.choice, Quot.sound]; no sorryAx.
+
+UnitCircleDimension.dimH_unitCircle: [propext, Classical.choice, Quot.sound]

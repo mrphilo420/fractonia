@@ -1,0 +1,744 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\hypersetup{
+  pdftitle={Anti-holomorphic unicritical correspondences: Cantor sets and a Misiurewicz point},
+  pdfauthor={Marco C. Mandap}
+}
+\setlength{\emergencystretch}{1.5em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\K}{\mathcal{K}}
+\newcommand{\J}{\mathcal{J}}
+\newcommand{\Anti}{\mathrm{anti}}
+
+\title[Anti-holomorphic unicritical correspondences]{Anti-holomorphic unicritical correspondences: Cantor sets and a Misiurewicz point}
+
+\author{Marco C. Mandap}
+\address{Mathematics Department, College of Science, Bulacan State University,
+Guinhawa, City of Malolos, Bulacan 3000, Philippines}
+\email{marco.mandap@bulsu.edu.ph}
+\subjclass[2020]{Primary 37F10; Secondary 37F35, 28A80}
+\keywords{anti-holomorphic correspondence, unicritical correspondence, Cantor set, Poincar\'e contraction, Misiurewicz point, orbifold}
+\date{7 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+For coprime integers \(p>q\ge2\) and \(c\in\C\), consider the anti-holomorphic
+unicritical correspondence
+\[
+  f_c^{\Anti}(z)=\{w\in\C:(w-c)^q=\bar z^p\}.
+\]
+We prove that for
+\[
+  |c|>C_{\mathrm{IFS}}(p,q)
+  :=\frac{(1+\sin(\pi/q))^{q/(p-q)}}{(\sin(\pi/q))^{p/(p-q)}},
+\]
+the filled set \(K_c^{\Anti}\) is a nonempty totally disconnected compact
+Cantor set and \(J_c^{\Anti}=K_c^{\Anti}\), for both the boundary definition
+and the closure-of-repelling-cycles definition. The proof uses the
+anti-conformal inverse IFS and a Schwarz--Pick contraction in the Poincar\'e
+metric. In the complementary regime \(|c|\le c_{\mathrm{sn}}(p,q)\), a disk
+is forward invariant under every branch, so \(K_c^{\Anti}\) has interior and
+\(J_c^{\Anti}\) is a proper subset of \(K_c^{\Anti}\).  At the explicit
+anti-Misiurewicz parameter \(c_\star=\overline{c_M}=3e^{i\pi/3}\), we prove
+\(J_{c_\star}^{\Anti}=K_{c_\star}^{\Anti}\), identify the filled set as
+the union of the preimages of the critical point, prove that \(c_\star\) is
+accessible along a straight ray from infinity, and deduce local eventual
+ontoness on \(K_{c_\star}^{\Anti}\).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection*{Background and related work}
+The holomorphic unicritical correspondence
+\[
+  f_c(z)=\{w\in\C:(w-c)^q=z^p\},\qquad p>q\ge2,\quad \gcd(p,q)=1,
+\]
+is the multivalued form of \(z^{p/q}+c\). In the exterior strong-separation
+regime \(|c|>C_{\mathrm{IFS}}(p,q)\), its filled Julia set is a Cantor set and
+\(J_c=K_c\); this is the holomorphic analogue of Theorem~\ref{thm:main}(1),
+in Siqueira's framework \cite{Si2022,Si2023,Si2025}. We prove the corresponding
+statement for the anti-holomorphic correspondence
+\[
+  f_c^{\Anti}(z)=\{w\in\C:(w-c)^q=\bar z^p\}.
+\]
+The proof uses the same angular separation of the \(p\) inverse branches.
+The branches are now anti-holomorphic, but complex conjugation is a
+hyperbolic isometry of the disk, so the Poincar\'e contraction argument
+goes through unchanged.  In Section~\ref{sec:misiurewicz} we prove the
+corresponding Misiurewicz theorem and apply it at
+\(c_\star=\overline{c_M}\). At \(c_\star\) we also prove
+accessibility of the critical value along a straight ray from infinity
+(Lemma~\ref{lem:accessibility}) and deduce local eventual ontoness of
+\(f_{c_\star}^{\Anti}\) on \(K_{c_\star}^{\Anti}\)
+(Theorem~\ref{thm:anti-leo}), directly for the anti-holomorphic
+correspondence and without a collision lemma. Dimension bounds for the
+holomorphic forward correspondence do not transfer to
+\(f_{c_\star}^{\Anti}\); see Remark~\ref{rem:leo}.
+
+\begin{definition}\label{def:sets}
+Let
+\[
+  K_c^{\Anti}
+  :=\{z\in\C:\exists\ (z_n)_{n\ge0},\ z_0=z,\
+  z_{n+1}\in f_c^{\Anti}(z_n),\ \sup_n|z_n|<\infty\}
+\]
+be the \emph{existential} filled set, and let
+\[
+  J_c^{\Anti}:=\partial K_c^{\Anti}.
+\]
+We also write \(J_c^{\Anti,\mathrm{dyn}}\) for the closure of the repelling
+periodic points of \(f_c^{\Anti}\).
+\end{definition}
+
+\subsection*{Main results}
+\begin{theorem}\label{thm:main}
+Fix coprime integers \(p>q\ge2\).
+\begin{enumerate}
+  \item If \(|c|>C_{\mathrm{IFS}}(p,q)\), then \(K_c^{\Anti}\) is a nonempty
+        totally disconnected compact Cantor set, and
+        \[
+          J_c^{\Anti}=K_c^{\Anti}=J_c^{\Anti,\mathrm{dyn}}.
+        \]
+  \item If \(|c|\le c_{\mathrm{sn}}(p,q):=\frac{p-q}{p}(q/p)^{q/(p-q)}\), then
+        \[
+          \operatorname{int}K_c^{\Anti}\neq\emptyset,
+          \qquad
+          J_c^{\Anti}\subsetneq K_c^{\Anti}.
+        \]
+\end{enumerate}
+\end{theorem}
+
+\subsection*{Proof strategy and roadmap}
+Section~\ref{sec:exterior} constructs the trapping disk and the anti-conformal
+IFS, proves strong separation and the Poincar\'e contraction, and identifies
+the two Julia sets. Section~\ref{sec:fatou} gives the Fatou-core estimate.
+Section~\ref{sec:misiurewicz} proves the anti-holomorphic Misiurewicz theorem
+at $c_\star=\overline{c_M}$, proves accessibility of $c_\star$, and
+establishes local eventual ontoness there;
+Section~\ref{sec:remarks} records the
+non-transfer and sharpness remarks.
+
+\section{The exterior regime}\label{sec:exterior}
+
+\subsection{The threshold and the trapping disk}
+
+Put \(s:=\sin(\pi/q)\in(0,1]\). The condition \(|c|>C_{\mathrm{IFS}}(p,q)\)
+is equivalent to
+\begin{equation}\label{eq:threshold}
+  (s|c|)^{p/q}-s|c|>|c|.
+\end{equation}
+Indeed, raising \(|c|>C_{\mathrm{IFS}}\) to the power \((p-q)/q\) gives
+\[
+  |c|^{(p-q)/q}s^{p/q}>1+s,
+\]
+which is \eqref{eq:threshold} after multiplying by \(|c|\).
+
+We shall use that \(s|c|>1\). This follows from
+\[
+  s\,C_{\mathrm{IFS}}(p,q)
+  =\left(\frac{1+s}{s}\right)^{q/(p-q)}>1.
+\]
+By \eqref{eq:threshold}, the function \(f(r)=r^{p/q}-r-|c|\) is negative at
+\(r=1\) and positive at \(r=s|c|\). Let \(R_0\in(1,s|c|)\) be a zero. Any
+\(R\in(R_0,s|c|)\) satisfies
+\begin{equation}\label{eq:R}
+  R^{p/q}-R>|c|.
+\end{equation}
+Set
+\begin{equation}\label{eq:Rprime}
+  R':=(|c|+R)^{q/p}.
+\end{equation}
+Then \eqref{eq:R} gives \(R'<R\).
+
+Since \(R<s|c|\le|c|\), the point \(c\) is outside the closed disk
+\(\overline B(0,R)\). The disk is simply connected and avoids the branch
+point \(c\), so the \(p\) holomorphic branches
+\[
+  g_j(w):=\omega_p^j(w-c)^{q/p},\qquad j=0,\dots,p-1,
+\]
+are single-valued on a neighborhood of \(\overline B(0,R)\). The backward
+correspondence is
+\begin{equation}\label{eq:inverse}
+  (f_c^{\Anti})^{-1}(w)
+  =\{z:\bar z^p=(w-c)^q\}
+  =\{\bar g_0(w),\dots,\bar g_{p-1}(w)\}.
+\end{equation}
+For \(w\in\overline B(0,R)\),
+\[
+  |\bar g_j(w)|=|w-c|^{q/p}\le(|c|+R)^{q/p}=R'<R.
+\]
+Thus each anti-holomorphic inverse branch maps \(\overline B(0,R)\) into the
+smaller closed disk \(\overline B(0,R')\), and
+\(\overline B(0,R')\Subset B(0,R)\).
+
+\subsection{The filled set as an IFS attractor}
+
+Let
+\[
+  F(E):=\bigcup_{j=0}^{p-1}\bar g_j(E).
+\]
+By \eqref{eq:inverse}, a point \(z\) lies in \(K_c^{\Anti}\) exactly when
+\(f_c^{\Anti}(z)\cap K_c^{\Anti}\neq\emptyset\), that is,
+\(K_c^{\Anti}=F(K_c^{\Anti})\).
+
+We next show that \(K_c^{\Anti}\subset\overline B(0,R)\). If \(|z|>R\) and
+\(w\in f_c^{\Anti}(z)\), then
+\[
+  |w|\ge|\bar z|^{p/q}-|c|=|z|^{p/q}-|c|.
+\]
+The function \(r\mapsto r^{p/q}-r\) is strictly increasing on \([R,\infty)\)
+because \(R>1>(q/p)^{q/(p-q)}\). Therefore \eqref{eq:R} gives
+\[
+  |z|^{p/q}-|c|>|z|.
+\]
+Every forward orbit starting outside \(\overline B(0,R)\) escapes strictly to
+infinity, so \(K_c^{\Anti}\subset\overline B(0,R)\).
+
+Iterating the inclusion \(K_c^{\Anti}\subset\overline B(0,R)\) gives
+\[
+  K_c^{\Anti}\subset\bigcap_{n\ge0}F^n(\overline B(0,R)).
+\]
+Conversely, suppose \(z\in\bigcap_{n\ge0}F^n(\overline B(0,R))\). For every
+\(n\ge1\) there is a forward orbit \(z=z_0,z_1,\dots,z_n\) contained in
+\(\overline B(0,R)\). The tree of finite forward orbits is finitely branching
+of degree \(q\), so K\"onig's lemma yields an infinite forward orbit in
+\(\overline B(0,R)\). Hence \(z\in K_c^{\Anti}\), and
+\begin{equation}\label{eq:K-IFS}
+  K_c^{\Anti}=\bigcap_{n\ge0}F^n(\overline B(0,R)).
+\end{equation}
+In particular \(K_c^{\Anti}\) is nonempty and compact.
+
+\subsection{Strong separation}
+
+We claim that the \(p\) compact sets
+\(\bar g_j(\overline B(0,R))\), \(j=0,\dots,p-1\), are pairwise disjoint.
+
+Suppose \(\bar g_j(w_1)=\bar g_k(w_2)\) for some
+\(w_1,w_2\in\overline B(0,R)\) and \(j\ne k\). Taking conjugates and raising
+to the \(p\)-th power gives
+\[
+  (w_1-c)^q=(w_2-c)^q.
+\]
+Hence
+\[
+  w_1-c=e^{2\pi i m/q}(w_2-c)
+\]
+for some \(m\in\{0,\dots,q-1\}\). Since \(j\ne k\), we have \(w_1\ne w_2\);
+otherwise \(g_j(w_1)=g_k(w_1)\) would force \(j=k\). Thus \(m\not\equiv0\)
+modulo \(q\), and the angular separation between \(w_1-c\) and \(w_2-c\) is
+at least \(2\pi/q\).
+
+On the other hand, \(w-c\) lies in the closed disk
+\(\overline B(-c,R)\). As seen from the origin, this disk subtends the angle
+\[
+  2\arcsin\frac{R}{|c|}<2\arcsin(s)=\frac{2\pi}{q}.
+\]
+Thus any two vectors \(w_1-c,w_2-c\) in this disk have angular separation
+strictly less than \(2\pi/q\), a contradiction. The branches are therefore
+strongly separated.
+
+\subsection{Poincar\'e contraction and Cantor structure}
+
+Let \(D:=B(0,R)\) and let \(\rho\) be the Poincar\'e hyperbolic metric on
+\(D\). Put \(\lambda:=R'/R\in(0,1)\). For each \(j\), the rescaled map
+\[
+  h_j(\zeta):=\frac{1}{R'}\,g_j(R\zeta)
+\]
+maps the unit disk \(\mathbb D\) into itself. Schwarz--Pick gives
+\[
+  \frac{|h_j'(\zeta)|}{1-|h_j(\zeta)|^2}
+  \le\frac{1}{1-|\zeta|^2}
+  \qquad(\zeta\in\mathbb D).
+\]
+For \(\tilde g_j(\zeta):=\frac1R g_j(R\zeta)=\lambda h_j(\zeta)\), we have
+\(1-|\tilde g_j(\zeta)|^2\ge1-|h_j(\zeta)|^2\), hence
+\[
+  \frac{|\tilde g_j'(\zeta)|}{1-|\tilde g_j(\zeta)|^2}
+  \le\frac{\lambda}{1-|\zeta|^2}.
+\]
+Integrating along Poincar\'e geodesics yields
+\[
+  \rho(g_j(x),g_j(y))\le\lambda\,\rho(x,y)
+  \qquad(x,y\in D).
+\]
+Complex conjugation \(\iota(z)=\bar z\) preserves \(D\), has
+\(|\iota'(z)|=1\), and is a \(\rho\)-isometry. Therefore
+\[
+  \rho(\bar g_j(x),\bar g_j(y))
+  =\rho(g_j(x),g_j(y))
+  \le\lambda\,\rho(x,y)
+  \qquad(x,y\in D).
+\]
+So every anti-holomorphic branch is a \(\lambda\)-contraction in the
+hyperbolic metric.
+
+Set \(K_1:=F(\overline B(0,R))\subset\overline B(0,R')\Subset D\). Since \(K_1\) is
+compact, its hyperbolic diameter
+\[
+  D_1:=\operatorname{diam}_\rho(K_1)
+\]
+is finite. For a word
+\(\omega=(j_0,j_1,\dots)\in\Sigma_p:=\{0,\dots,p-1\}^{\mathbb N}\), define
+the nested compact cylinders
+\[
+  C_n(\omega):=
+  \bar g_{j_0}\circ\cdots\circ\bar g_{j_{n-1}}(\overline B(0,R))
+  \subset K_1\qquad(n\ge1).
+\]
+The first map lands in \(K_1\), and each subsequent map contracts
+\(\rho\)-diameters by at least \(\lambda\). Hence
+\[
+  \operatorname{diam}_\rho C_n(\omega)
+  \le\lambda^{n-1}D_1\longrightarrow0.
+\]
+Therefore \(\bigcap_{n\ge1}C_n(\omega)=\{\pi(\omega)\}\) is a singleton.
+
+The same angular argument with \(j=k\) shows that each \(\bar g_j\) is
+injective on \(\overline B(0,R)\); compositions of the branches are
+therefore injective as well. By strong separation, distinct sequences in
+\(\Sigma_p\) land in disjoint cylinders at their first differing index, so
+\(\pi\) is injective.
+
+For continuity, note that \(K_1\) is compactly contained in \(D\), so the
+hyperbolic and Euclidean metrics are comparable on \(K_1\). The estimate
+\(\operatorname{diam}_\rho C_n(\omega)\to0\) therefore gives
+\(\operatorname{diam} C_n(\omega)\to0\) in the Euclidean metric, uniformly
+in \(\omega\).
+
+For surjectivity, fix \(z\in K_c^{\Anti}\). For each \(n\), choose a forward
+orbit \(z=z_0,\dots,z_n\) in \(\overline B(0,R)\), and let \(w_n\) be the
+length-\(n\) word that codes it. The words \(w_n\) form a finitely branching
+tree, so König's lemma gives an infinite word \(\omega\) whose prefixes
+occur among the \(w_n\). Then \(z\in\bigcap_n C_n(\omega)=\{\pi(\omega)\}\).
+
+Thus \(\pi:\Sigma_p\to K_c^{\Anti}\) is a continuous bijection from a
+compact space onto a Hausdorff space, hence a homeomorphism. Consequently
+\(K_c^{\Anti}\) is homeomorphic to the Cantor space \(\Sigma_p\), so it is
+totally disconnected. Every nonempty open subset of \(\C\) contains a
+connected disk of cardinality \(>1\), so
+\(\operatorname{int}K_c^{\Anti}=\emptyset\). Since \(K_c^{\Anti}\) is closed,
+\[
+  J_c^{\Anti}=\partial K_c^{\Anti}
+  =K_c^{\Anti}\setminus\operatorname{int}K_c^{\Anti}
+  =K_c^{\Anti}.
+\]
+
+Finally, periodic words are dense in \(\Sigma_p\). A periodic word
+\(\omega\) corresponds to a periodic point \(x\) of \(f_c^{\Anti}\) fixed by
+the inverse composition \(\bar g_\omega\). That composition is a strict
+\(\rho\)-contraction. At a fixed point, the conformal factor of \(\rho\) is
+the same at \(x\) and at \(\bar g_\omega(x)=x\), so
+\(|D\bar g_\omega(x)|\le\lambda^n<1\) in the Euclidean metric, where \(n\)
+is the period. The corresponding forward branch of \(f_c^{\Anti}\) therefore
+has derivative modulus at least \(\lambda^{-n}>1\). We call a periodic point
+repelling when the derivative of the relevant forward branch has modulus
+\(>1\). Every repelling periodic point lies in \(K_c^{\Anti}\), since its
+cycle is a bounded orbit. Thus repelling periodic points are dense in
+\(K_c^{\Anti}\), and \(J_c^{\Anti,\mathrm{dyn}}=K_c^{\Anti}\) as well.
+
+\section{The Fatou-core regime}\label{sec:fatou}
+
+Let \(r_*:=(q/p)^{q/(p-q)}\). For \(|c|\le c_{\mathrm{sn}}(p,q)\),
+\[
+  r_*^{p/q}+|c|\le r_*^{p/q}+c_{\mathrm{sn}}(p,q)
+  =\Bigl(\frac qp+\frac{p-q}{p}\Bigr)r_*=r_*.
+\]
+For any \(z\in\overline B(0,r_*)\) and any forward image
+\(w\in f_c^{\Anti}(z)\),
+\[
+  |w|\le|\bar z|^{p/q}+|c|\le r_*^{p/q}+|c|\le r_*.
+\]
+Thus \(\overline B(0,r_*)\) is forward invariant under every branch of
+\(f_c^{\Anti}\), including every branch selection. Hence
+\(\overline B(0,r_*)\subset K_c^{\Anti}\), so
+\(\operatorname{int}K_c^{\Anti}\neq\emptyset\).
+
+It remains to see that \(K_c^{\Anti}\) is closed. Choose \(R_0>r_*\) with
+\(R_0^{p/q}-R_0>|c|\); such an \(R_0\) exists because
+\(r_*^{p/q}-r_*<0<|c|\) and \(r^{p/q}-r\to\infty\). Every forward orbit
+starting outside \(\overline B(0,R_0)\) escapes, so
+\(K_c^{\Anti}\subset\overline B(0,R_0)\). Let
+\(f^{-1}(E)=\{z:f_c^{\Anti}(z)\cap E\neq\emptyset\}\). Then
+\[
+  K_c^{\Anti}=\bigcap_{n\ge0}f^{-n}\bigl(\overline B(0,R_0)\bigr).
+\]
+The inclusion \(\subset\) is immediate. For the converse, a point in the
+intersection has forward orbits of every length in the disk; König's lemma
+gives one infinite bounded orbit. Each \(f^{-n}(\overline B(0,R_0))\) is
+closed, since the correspondence is finite and proper, so
+\(K_c^{\Anti}\) is closed and bounded, hence compact. Therefore
+\(\partial K_c^{\Anti}\subset K_c^{\Anti}\), and
+\(\partial K_c^{\Anti}\neq K_c^{\Anti}\) because
+\(B(0,r_*)\subset K_c^{\Anti}\). Thus
+\(J_c^{\Anti}=\partial K_c^{\Anti}\subsetneq K_c^{\Anti}\). This proves
+Theorem~\ref{thm:main}(2).
+
+\section{The Misiurewicz point \texorpdfstring{\(c_\star=\overline{c_M}\)}{c* = conj(cM)}}\label{sec:misiurewicz}
+
+The exterior theorem is not the only regime where \(J=K\).  At the explicit
+anti-Misiurewicz parameter
+\[
+  c_\star=3e^{i\pi/3}=\frac32+\frac{3\sqrt3}{2}i,
+  \qquad
+  c_M=\overline{c_\star}=\frac32-\frac{3\sqrt3}{2}i,
+\]
+the critical orbit is finite and Siqueira's orbifold argument applies.
+
+\begin{definition}\label{def:anti-misiurewicz}
+A parameter \(c\) is \emph{Misiurewicz} for \(f_c^{\Anti}\) if the critical
+point \(0\) has a unique bounded forward orbit and that orbit is strictly
+preperiodic to a repelling cycle.
+\end{definition}
+
+\begin{theorem}\label{thm:anti-jk}
+If \(c\) is Misiurewicz for \(f_c^{\Anti}\), then
+\[
+  J_c^{\Anti}=K_c^{\Anti},
+  \qquad
+  K_c^{\Anti}=\bigcup_{n\ge0}(f_c^{\Anti})^{-n}(0).
+\]
+\end{theorem}
+
+\begin{proof}
+Let \(R=\bigcup_{k\ge0}(f_c^{\Anti})^k(0)\) be the postcritical set and let
+\(\nu(0)=q\), \(\nu(a)=p\) for \(a\in R\setminus\{0\}\), \(\nu=1\) elsewhere,
+be the canonical ramification function.  Let \(\rho\) be the orbifold metric
+on \(\C\setminus R\).  At a ramified point \(a_j\),
+\begin{equation}\label{eq:anti-orbifold-local}
+  ds=\frac{\rho_j(\sqrt[d]{z})}{|z|^{1-1/d}}\,|dz|,
+  \qquad d=\nu(a_j),
+\end{equation}
+with \(\rho_j\) smooth and positive near \(0\) \cite[Lemma~7.1]{Si2025}.
+
+The following is the anti-holomorphic form of \cite[Theorem~6.1]{Si2025}.
+
+\begin{lemma}\label{lem:anti-contraction}
+For every compact \(K\subset\C\) with \(K\setminus R\ne\emptyset\), there
+is \(\eta_K\in(0,1)\) such that every univalent anti-holomorphic branch
+\(g\) of \((f_c^{\Anti})^{-1}\) on a region \(W\subset K\) satisfies
+\[
+  \|g'(w)\|_\rho
+  :=|g'(w)|\frac{\rho(g(w))}{\rho(w)}
+  \le\eta_K
+  \qquad(w\in W\setminus R).
+\]
+\end{lemma}
+
+\begin{proof}
+Near a ramified point, use the local coordinate \eqref{eq:anti-orbifold-local}.
+The computation of \cite[Lemma~6.2]{Si2025} uses only \(|g'|\) and the local
+expression, so it is unchanged for an anti-holomorphic branch (conjugate
+the branch to a holomorphic map with the same derivative modulus).  Away
+from \(R\), lift \(g\) through the orbifold covering
+\(\phi:\mathbb{D}\to\C\): the lift \(G=\phi^{-1}\circ g\circ\phi\) is an
+anti-holomorphic self-map of a relatively compact subset of \(\mathbb{D}\).  By
+Schwarz--Pick for anti-holomorphic maps (compose with \(\iota(z)=\bar z\)),
+\(G\) strictly contracts the Poincar\'e metric; since \(\phi\) is a local
+isometry, \(g\) strictly contracts \(\rho\).  The finite-cover compactness
+argument is verbatim \cite[Proof of Theorem~6.1]{Si2025}.
+\end{proof}
+
+As in \cite[Theorem~7.1]{Si2025}, Lemma~\ref{lem:anti-contraction} gives an
+open neighborhood \(V\) of \(K_c^{\Anti}\) and \(\eta\in(0,1)\) such that
+every univalent anti-holomorphic inverse branch on \(W\subset V\) contracts
+\(\rho\) by \(\eta\).
+
+Next, the postcritical cycle is repelling.  Let
+\(\zeta_0\mapsto\cdots\mapsto\zeta_n=\zeta_0\) be the cycle, with univalent
+branches \(f_i\) at \(\zeta_{i-1}\), and let
+\(f=f_n\circ\cdots\circ f_1\).  Applying Lemma~\ref{lem:anti-contraction}
+to \(f_i^{-1}\), each forward branch \(f_i\) expands the orbifold metric
+\(\rho\) by a uniform factor \(\lambda>1\) on a punctured neighborhood of
+\(\zeta_i\).  In a local
+chart \(z=\phi(\zeta)\) at \(\zeta_0\) with \(\phi(\zeta_0)=0\), put
+\(g=\phi\circ f\circ\phi^{-1}\).  The chain rule gives, for
+\(\zeta\ne\zeta_0\) near \(\zeta_0\),
+\[
+  \lambda^n
+  \le\|f'(\zeta)\|_\rho
+  =|g'(z)|\,
+    \frac{\rho_j(\sqrt[d]{g(z)})}{\rho_j(\sqrt[d]{z})}\,
+    \frac{|z|^\ell}{|g(z)|^\ell},
+  \qquad \ell=1-\frac1d.
+\]
+Letting \(z\to0\) yields \(|g'(0)|^{1/d}\ge\lambda^n>1\), so the cycle is
+repelling \cite[Theorem~7.2]{Si2025}.  The same computation is metric and
+does not use holomorphicity.  The analytic-continuation step is the
+anti-holomorphic form of \cite[Lemma~7.2]{Si2025}, which we state next.
+
+\begin{lemma}\label{lem:anti-continuation}
+For every conformal disk \(U\) meeting \(K_c^{\Anti}\), there are a finite
+sequence of anti-holomorphic branches \(f_0=\mathrm{id},f_1,\dots,f_n\) of
+iterates of \(f_c^{\Anti}\), defined on \(U\), with \(f_j'\ne0\), such that
+\(f_n(U)\) contains \(0\).
+\end{lemma}
+
+\begin{proof}
+Follow \cite[Proof of Lemma~7.2]{Si2025}.  The only modifications are the
+anti-holomorphic monodromy theorem, Montel's theorem, and the Schwarz--Pick
+theorem.  The monodromy theorem follows by conjugating the anti-holomorphic
+germ; Montel's theorem follows by conjugating the family; Schwarz--Pick
+follows by composing with \(\iota\).  The contradiction argument uses the
+orbifold norm and is otherwise identical.
+\end{proof}
+
+Now let \(U\) be an arbitrary disk meeting \(K_c^{\Anti}\).  By
+Lemma~\ref{lem:anti-continuation}, an anti-holomorphic branch \(H\) of an
+iterate sends \(U\) onto a neighborhood \(V\) of \(0\), with \(H'\ne0\).
+Choose \(w_0\in U\) with \(H(w_0)=0\); then \(w_0\notin R\).  The set
+\(W=f_c^{\Anti}(V)\) is a neighborhood of \(c\).  As in
+\cite[Proof of Theorem~7.3]{Si2025}, choose a simply connected
+\(U_1\subset\C\setminus R\) containing \(w_0\) and a point of the repelling
+cycle, a branch \(h\) of an iterate sending a neighborhood \(W_1\subset W\)
+of \(c\) onto a small disk \(\Omega_1\) around the cycle, and a branch
+\(g_k\) returning a small disk \(O_2\subset\Omega_1\) into a compact
+subset of \(\Omega_1\) with a slit removed.  The composition of the five
+branches in \cite[(7.5)]{Si2025} is a holomorphic or anti-holomorphic
+self-map of the hyperbolic domain \(\Omega_1\setminus\tilde L\) into a
+compact subset.  By Schwarz--Pick it is a strict contraction, so it has an
+attracting fixed point in \(\Omega_2\).  That fixed point is a repelling
+periodic point of \(f_c^{\Anti}\) lying in \(U\).  Since \(U\) is arbitrary,
+repelling periodic points are dense in \(K_c^{\Anti}\), and
+\(J_c^{\Anti}=K_c^{\Anti}\).  The identity
+\(K_c^{\Anti}=\bigcup_{n\ge0}(f_c^{\Anti})^{-n}(0)\) follows from
+Lemma~\ref{lem:anti-continuation}, as in \cite[Proof of Theorem~7.3]{Si2025}.
+\end{proof}
+
+\begin{corollary}\label{cor:cstar-jk}
+At \(c_\star\),
+\[
+  J_{c_\star}^{\Anti}=K_{c_\star}^{\Anti},
+  \qquad
+  K_{c_\star}^{\Anti}
+  =\bigcup_{n\ge0}(f_{c_\star}^{\Anti})^{-n}(0).
+\]
+\end{corollary}
+
+\begin{proof}
+The critical orbit is
+\[
+  0\longmapsto c_\star\longmapsto c_M\longmapsto c_M.
+\]
+Indeed, \(c_\star^3=c_M^3=-27\), so
+\[
+  f_{c_\star}^{\Anti}(c_\star)
+  =\{w:(w-c_\star)^2=-27\}
+  =\Bigl\{\frac32-\frac{3\sqrt3}{2}i,\;
+          \frac32+\frac{9\sqrt3}{2}i\Bigr\},
+\]
+and the second point has modulus \(3\sqrt7>R_{\mathrm{esc}}\approx3.4734\).
+The same computation gives \(f_{c_\star}^{\Anti}(c_M)\ni c_M\) and one
+escaping sibling, so the critical orbit is unique and strictly preperiodic.
+The fixed branch has multiplier
+\[
+  \lambda
+  =\frac{3\bar z^2}{2(w-c_\star)}
+  \Big|_{\,z=c_M,\;w=c_M}
+  =-\frac94-\frac{3\sqrt3}{4}i,
+  \qquad
+  |\lambda|=\frac{3\sqrt3}{2}>1.
+\]
+Thus \(c_\star\) is Misiurewicz and Theorem~\ref{thm:anti-jk} applies.
+\end{proof}
+
+\begin{lemma}[Accessibility of \(c_\star\)]\label{lem:accessibility}
+The straight ray \(\gamma(t)=c_\star+te^{i\pi/4}\) (\(t\ge0\)) satisfies
+\(\gamma(t)\notin K_{c_\star}^{\Anti}\) for every \(t>0\).
+\end{lemma}
+
+\begin{proof}
+First, for \(R=\frac{7}{2}\), \((\frac{7}{2})^3=\frac{343}{8}>\frac{338}{8}=(\frac{13}{2})^2\), so \(R^{3/2}-R>\frac{13}{2}-\frac{7}{2}=3=|c_\star|\). Since \(r\mapsto r^{3/2}-r\) is increasing on \([1,\infty)\), any \(z\) with \(|z|\ge\frac{7}{2}\) satisfies \(|w|\ge|z|^{3/2}-3>|z|\) for every \(w\in f_{c_\star}^{\Anti}(z)\), so \(|z|\ge\frac{7}{2}\implies z\notin K_{c_\star}^{\Anti}\).
+
+On \(B(c_M,1)\cup B(c_\star,1)\subset\{\operatorname{Re}z>0\}\), the two anti-holomorphic branches are \(g_0(z)=c_\star-\bar z^{3/2}\) and \(g_1(z)=c_\star+\bar z^{3/2}\) (principal \(3/2\)-power). Consider \(F(v)=(c_\star+v)^{3/2}\) for \(|v|\le\frac{2}{3}\). Since \(|c_\star+v|\ge 3-\frac{2}{3}=\frac{7}{3}\), we have
+\[
+  |F''(v)|=\frac{3}{4}|c_\star+v|^{-1/2}\le\frac{3\sqrt{21}}{28}<\frac{1}{2}
+  \qquad(189<196).
+\]
+Expanding around \(v=0\) gives, for \(|u|=r\le\frac{2}{3}\),
+\begin{gather*}
+  g_0(c_M+u)-c_M=\lambda\bar u+E(u),\\
+  \lambda=-\frac{3\sqrt3}{2}e^{i\pi/6}=\frac{3\sqrt3}{2}e^{-5i\pi/6},
+  \qquad
+  |E(u)|\le\frac{1}{4}r^2.
+\end{gather*}
+Meanwhile \(g_1(c_M)=s=\frac{3}{2}+\frac{9\sqrt3}{2}i\) has \(|s|=3\sqrt7\), and \(|F'(v)|\le\frac{3}{2}(\frac{11}{3})^{1/2}<\sqrt{33/4}<3\) on \(|v|\le\frac{2}{3}\), or more sharply \(|g_1(c_M+u)-s|\le \frac{3}{2}(\frac{11}{3})^{1/2}\frac{2}{3}<2\), so \(|g_1(c_M+u)|>3\sqrt7-2>5.9>\frac{7}{2}\). Thus \(g_1(z)\notin K_{c_\star}^{\Anti}\) for every \(z\in\overline{B(c_M,2/3)}\).
+
+Set \(\alpha_+=-\frac{5\pi}{12}\) and define the escaping wedge at \(c_M\):
+\[
+  W:=\bigl\{c_M+re^{i(\alpha_++\phi)}:\ 0<r\le\tfrac{2}{3},\ |\phi|\le\tfrac{r}{5}\bigr\}.
+\]
+Because \(\lambda\overline{e^{i(\alpha_++\phi)}}=|\lambda|e^{i(\alpha_+-\phi)}\) with \(|\lambda|=\frac{3\sqrt3}{2}>2.59\), any \(z=c_M+re^{i(\alpha_++\phi)}\in W\) satisfies
+\[
+  r':=|g_0(z)-c_M|\ge\Bigl(\frac{3\sqrt3}{2}-\frac{r}{4}\Bigr)r>2r,
+\]
+and
+\[
+  \left|\frac{E(u)}{\lambda\bar u}\right|\le\frac{r}{6\sqrt3}<\frac{r}{10}\le\frac{1}{15}<\frac{1}{2}.
+\]
+Hence the angle \(\phi'\) of \(g_0(z)-c_M\) relative to \(\alpha_+\) satisfies \(|\phi'+\phi|\le\arcsin(r/10)<r/5\), so \(|\phi'|\le|\phi|+r/5\le 2r/5\). If \(r'\le\frac{2}{3}\), then \(|\phi'|\le 2r/5<r'/5\), so \(g_0(z)\in W\). If \(r'>\frac{2}{3}\), then \(|\phi'|\le\frac{4}{15}\), so the angle between \(c_M=3e^{-i\pi/3}\) and \(g_0(z)-c_M\) is at most \(\frac{\pi}{12}+\frac{4}{15}<\frac{\pi}{4}\), giving
+\[
+  |g_0(z)|^2 > 9+\frac{4}{9}+6\cdot\frac{2}{3}\cdot\frac{\sqrt2}{2} > 12.27 > \Bigl(\frac{7}{2}\Bigr)^2,
+\]
+so \(|g_0(z)|>\frac{7}{2}\). Since \(r_n\) more than doubles at each \(g_0\)-step and every \(g_1\)-step lands outside \(\overline{B(0,7/2)}\), every forward orbit from \(W\) escapes, so \(W\cap K_{c_\star}^{\Anti}=\emptyset\).
+
+Finally, consider \(\gamma(t)=c_\star+te^{i\pi/4}\). For \(t\ge\frac{3}{5}\), the angle between \(c_\star=3e^{i\pi/3}\) and \(e^{i\pi/4}\) is \(\frac{\pi}{12}<\frac{\pi}{6}\), so
+\[
+  |\gamma(t)|^2\ge 9+\frac{9}{25}+\frac{18}{5}\cdot\frac{\sqrt3}{2}>12.47>\Bigl(\frac{7}{2}\Bigr)^2,
+\]
+and \(\gamma(t)\notin K_{c_\star}^{\Anti}\). For \(0<t\le\frac{3}{5}<\frac{2}{3}\), applying the same Taylor estimate to \(G(v)=(c_\star+v)^{3/2}\) on \(|v|\le\frac{2}{3}\) yields \(|g_0(\gamma(t))|>5.9>\frac{7}{2}\) and
+\[
+  g_1(\gamma(t))-c_M=\frac{3\sqrt3}{2}te^{i\alpha_+}+\widetilde E(u),
+  \qquad |\widetilde E(u)|\le\frac{1}{4}t^2,
+\]
+since \(g_1(c_\star+v)=c_\star+\overline{G(v)}\), \(\overline{e^{i\pi/4}}=e^{-i\pi/4}\), and \(G'(0)=\frac{3}{2}c_\star^{1/2}=\frac{3\sqrt3}{2}e^{i\pi/6}\), so that \(\overline{G'(0)}\,\overline{e^{i\pi/4}}=\frac{3\sqrt3}{2}e^{-5i\pi/12}=\frac{3\sqrt3}{2}e^{i\alpha_+}\). Thus \(r_1:=|g_1(\gamma(t))-c_M|>2t\) and \(|\phi_1|\le\arcsin(t/10)<t/5<r_1/5\). Hence either \(r_1\le\frac{2}{3}\), in which case \(g_1(\gamma(t))\in W\), or \(r_1>\frac{2}{3}\) with \(|\phi_1|<\frac{3}{25}<\frac{4}{15}\), in which case \(|g_1(\gamma(t))|>\frac{7}{2}\). Therefore both branches of \(f_{c_\star}^{\Anti}(\gamma(t))\) lie outside \(K_{c_\star}^{\Anti}\), so \(\gamma(t)\notin K_{c_\star}^{\Anti}\) for all \(t>0\).
+\end{proof}
+
+\begin{theorem}[Local eventual ontoness at \(c_\star\)]\label{thm:anti-leo}
+For every relatively open nonempty \(U\subseteq K_{c_\star}^{\Anti}\), there is \(n\ge1\) such that
+\[
+  (f_{c_\star}^{\Anti})^n(U)\cap K_{c_\star}^{\Anti}=K_{c_\star}^{\Anti}.
+\]
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:accessibility}, the slit plane \(\C\setminus\gamma\) is simply connected and contains \(K_{c_\star}^{\Anti}\setminus\{c_\star\}\), so the three inverse branches \(h_k(w)=\overline{\omega^k(w-c_\star)^{2/3}}\) (\(k=0,1,2\)) are single-valued on \(K_{c_\star}^{\Anti}\) (with \(h_k(c_\star)=0\)). The uniform orbifold contraction of Lemma~\ref{lem:anti-contraction}, extended to the three cone points \(\{0,c_\star,c_M\}\) by the local Schwarz--Pick argument (lifting each local branch to the universal covers of two orbifold charts gives a self-map of a disk into a relatively compact disk), makes each \(h_k\) an \(\eta\)-contraction in the canonical orbifold metric \(\rho\) with \(\eta<1\). The cylinders \(h_{\omega_0}\cdots h_{\omega_{n-1}}(K_{c_\star}^{\Anti})\) are therefore nested compact sets whose \(\rho\)-diameters (and hence Euclidean diameters, since \(\rho\) induces the Euclidean topology on \(B(0,5)\)) tend to zero uniformly. Their intersections define a continuous surjective coding map \(\pi:\Sigma_3\to K_{c_\star}^{\Anti}\) satisfying \(f_{c_\star}^{\Anti}(\pi(\omega))\ni\pi(\sigma\omega)\). Since the full shift \(\sigma:\Sigma_3\to\Sigma_3\) is locally eventually onto, for any nonempty relatively open \(U\subseteq K_{c_\star}^{\Anti}\) we may choose a cylinder \([w]\subseteq\pi^{-1}(U)\) of length \(n\), whence \(\sigma^n([w])=\Sigma_3\) and \((f_{c_\star}^{\Anti})^n(U)\cap K_{c_\star}^{\Anti}=K_{c_\star}^{\Anti}\).
+\end{proof}
+
+\begin{remark}
+The canonical orbifold at \(c_\star\) has ramification
+\(\nu(0)=2\), \(\nu(c_\star)=\nu(c_M)=3\) and Euler characteristic
+\[
+  \chi=1+\Bigl(\frac12-1\Bigr)+2\Bigl(\frac13-1\Bigr)=-\frac56<0,
+\]
+so it is hyperbolic.  The proof of Theorem~\ref{thm:anti-jk} is the
+anti-holomorphic transcription of \cite[Theorem~7.3]{Si2025}; the only
+non-elementary input is the orbifold contraction lemma, whose proof uses
+only the modulus of the inverse branch.  The proof of Theorem~\ref{thm:anti-leo} uses in addition the elementary
+ray-accessibility argument (Lemma~\ref{lem:accessibility}) and the local Schwarz--Pick extension
+at the three cone points and the coding map from the full shift; it does not
+use a collision lemma or a global branch theorem.
+\end{remark}
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}\label{rem:conjugate}
+Conjugating the defining equation gives
+\((w-c)^q=\bar z^p\iff(\bar w-\bar c)^q=z^p\), which says
+\(\bar w\in f_{\bar c}(z)\): the source is still \(z\), and only the target
+is conjugated. This is not a conjugacy of the dynamics, and one cannot
+recover the anti-holomorphic theorem by applying the holomorphic theorem to
+\(\bar c\). What is true is
+\[
+  f_c^{\Anti}(z)=f_c(\bar z)=\iota\bigl(f_{\bar c}(z)\bigr),
+\]
+and \(\iota(z)=\bar z\) conjugates \(f_c^{\Anti}\) to
+\(f_{\bar c}^{\Anti}\):
+\(w\in f_c^{\Anti}(z)\iff\bar w\in f_{\bar c}^{\Anti}(\bar z)\).
+For real \(c\), the disk is \(\iota\)-invariant and this gives
+\(K_c^{\Anti}=K_c\) as a consistency check.
+\end{remark}
+
+\begin{remark}\label{rem:leo}
+Local eventual ontoness for the holomorphic correspondence at \(c_M\) does
+not transfer directly to \(c_\star\).  By
+Remark~\ref{rem:conjugate},
+\[
+  \iota\circ f_{c_\star}^{\Anti}\circ\iota=f_{c_M}^{\Anti},
+\]
+so \(\iota\) conjugates \(f_{c_\star}^{\Anti}\) to the
+\emph{anti-holomorphic} correspondence at \(c_M\), not to the holomorphic
+correspondence \(f_{c_M}\).  The relation \(f_c^{\Anti}(z)=f_c(\bar z)\)
+conjugates only the source variable and is not a conjugacy of the dynamics;
+the
+pointwise inverse-branch relation between the anti-holomorphic and
+holomorphic correspondences at \(c_\star\) and \(c_M\) likewise does not give
+one.  Hence the interval for
+\(\dim_H K_{c_M}\) does not by itself transfer into a dimension bound for
+\(K_{c_\star}^{\Anti}\), and the holomorphic LEO result at \(c_M\) does not
+transfer by conjugacy.  Local eventual ontoness of
+\(f_{c_\star}^{\Anti}\) on \(K_{c_\star}^{\Anti}\) is nevertheless proved
+directly via ray accessibility (Lemma~\ref{lem:accessibility}) in Theorem~\ref{thm:anti-leo},
+without the collision analysis and without a dimension statement.  The
+conclusions proved here at \(c_\star\)
+are therefore the set-theoretic identity
+\(J_{c_\star}^{\Anti}=K_{c_\star}^{\Anti}\), the preimage description
+\(K_{c_\star}^{\Anti}=\bigcup_{n\ge0}(f_{c_\star}^{\Anti})^{-n}(0)\)
+(Corollary~\ref{cor:cstar-jk}), the ray accessibility of \(c_\star\)
+(Lemma~\ref{lem:accessibility}), and local eventual ontoness
+(Theorem~\ref{thm:anti-leo}); no dimension or area statement is made.
+\end{remark}
+
+\begin{remark}\label{rem:sharpness}
+The threshold \(C_{\mathrm{IFS}}(p,q)\) is exact for the centered-disk
+strong-separation criterion used above, not for the sharp strong-separation
+threshold of the actual attractor. The theorem is a sufficient exterior
+statement; the same centered-disk criterion applies in the holomorphic case
+\cite{Si2022,Si2023,Si2025}.
+\end{remark}
+
+\begin{remark}\label{rem:coprime}
+The proof does not use \(\gcd(p,q)=1\); the theorem holds for all integers
+\(p>q\ge2\). In part (1), \(c\neq0\) is automatic from
+\(|c|>C_{\mathrm{IFS}}>0\).
+\end{remark}
+
+\section*{Outlook and open problems}
+With local eventual ontoness at \(c_\star\) established in
+Theorem~\ref{thm:anti-leo}, the main open problems are the sharp strong-separation
+threshold, the exact Hausdorff dimension of \(K_{c_\star}^{\Anti}\), and
+whether the holomorphic dimension methods admit an anti-holomorphic
+counterpart.
+
+\section*{Declarations}
+
+\subsection*{AI-use disclosure}
+AI research assistants were used for LaTeX drafting and editorial checking.
+The author selected the problem, is responsible for every mathematical claim,
+and approved this version. No AI system is an author, and none is accountable
+for the content.
+
+\subsection*{Data and code availability}
+This is a theoretical note. It generates no data and uses no numerical or
+computer-assisted certificate.
+
+\subsection*{Formalization status}
+The companion Lean~4 artifact contains 55 source files: the root
+\texttt{Fractonia.lean}, 42 content modules in its import closure, four
+standalone modules, and eight \texttt{Transversality/} modules. Its audited declarations use only the standard axioms
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The
+artifact formalizes holomorphic correspondence controls; the
+anti-holomorphic results of this note are not formalized.
+
+\begin{thebibliography}{9}
+\bibitem{Si2022}
+C.~Siqueira, \emph{Dynamics of hyperbolic correspondences}, Ergodic Theory
+Dynam. Systems \textbf{42} (2022), 2661--2692.
+DOI~10.1017/etds.2021.49.
+
+\bibitem{Si2023}
+C.~Siqueira, \emph{Hausdorff dimension of Julia sets of unicritical
+correspondences}, Proc. Amer. Math. Soc. \textbf{151} (2023), 633--645.
+DOI~10.1090/proc/16125.
+
+\bibitem{Si2025}
+C.~Siqueira, \emph{Misiurewicz points and subhyperbolicity in unicritical
+algebraic correspondences}, arXiv:2509.05682v2; Indiana Univ. Math. J.
+(accepted).
+\end{thebibliography}
+
+\end{document}

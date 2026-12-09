@@ -1,0 +1,53 @@
+==============================================================================
+SHARPENED CANTOR DIMENSION CERTIFICATES (50-DIGIT ARB)
+Invariant annular-sector cover + Collatz-Wielandt transfer matrix
+==============================================================================
+------------------------------------------------------------------------------
+1. ZONE 3 (3, 2), c = 4.65 (old [1.09, 1.42])
+  c = 4.65, R_d = 4.33, p = 3, q = 2
+  R_esc = 4.315771521 < R_d = 4.33 < |c| sin(pi/q) = 4.650000
+  max |psi_m| <= 4.320336336 < R_d;  sup |psi_m'| <= 0.974672579 < 1
+  depth k = 9;  annular sectors = 19683;  matrix = 19683 x 19683 (sparse, 3 n nonzeros)
+  certified:  1.252914352000 <= dim_H K_c = dim_B K_c <= 1.260878941000
+  old bracket: [1.09, 1.42];  audit target: [1.251810, 1.262052]
+  CW lower at s = 78307147/62500000: worst ratio = 1.000000086392040 > 1  (word (1, 1, 2, 0, 1, 0, 1, 0, 2))
+  CW upper at s = 1260878941/1000000000: worst ratio = 0.999999914794653 < 1  (word (0, 0, 0, 0, 1, 2, 2, 0, 0))
+  margin = 1e-07;  sector build = 0.51s;  total = 1.85s
+  inside old bracket: PASS;  inside audit target: PASS (target reached)
+------------------------------------------------------------------------------
+2. ZONE 3 (5, 2), c = 2.10 (old [1.05, 1.65])
+  c = 2.10, R_d = 1.83, p = 5, q = 2
+  R_esc = 1.706998226 < R_d = 1.83 < |c| sin(pi/q) = 2.100000
+  max |psi_m| <= 1.728848829 < R_d;  sup |psi_m'| <= 0.877489105 < 1
+  depth k = 6;  annular sectors = 15625;  matrix = 15625 x 15625 (sparse, 5 n nonzeros)
+  certified:  1.250747498000 <= dim_H K_c = dim_B K_c <= 1.255374092000
+  old bracket: [1.05, 1.65];  audit target: [1.244861, 1.261684]
+  CW lower at s = 625373749/500000000: worst ratio = 1.000000123851884 > 1  (word (1, 0, 0, 3, 4, 3))
+  CW upper at s = 313843523/250000000: worst ratio = 0.999999876554041 < 1  (word (2, 2, 3, 3, 0, 3))
+  margin = 1e-07;  sector build = 0.33s;  total = 1.99s
+  inside old bracket: PASS;  inside audit target: PASS (target reached)
+------------------------------------------------------------------------------
+3. ZONE 4 (3, 2), c = 12.0 (old [0.75, 0.96])
+  c = 12.0, R_d = 7.40, p = 3, q = 2
+  R_esc = 7.160380172 < R_d = 7.40 < |c| sin(pi/q) = 12.000000
+  max |psi_m| <= 7.219954932 < R_d;  sup |psi_m'| <= 0.400856992 < 1
+  depth k = 9;  annular sectors = 19683;  matrix = 19683 x 19683 (sparse, 3 n nonzeros)
+  certified:  0.902622068000 <= dim_H K_c = dim_B K_c <= 0.902713218000
+  old bracket: [0.75, 0.96];  audit target: [0.902524, 0.902811]
+  CW lower at s = 225655517/250000000: worst ratio = 1.000000121458857 > 1  (word (0, 1, 2, 1, 1, 0, 0, 1, 2))
+  CW upper at s = 451356609/500000000: worst ratio = 0.999999878099134 < 1  (word (1, 0, 2, 1, 2, 1, 2, 2, 1))
+  margin = 1e-07;  sector build = 0.50s;  total = 1.84s
+  inside old bracket: PASS;  inside audit target: PASS (target reached)
+==============================================================================
+SUMMARY
+==============================================================================
+  1. ZONE 3 (3, 2), c = 4.65 (old [1.09, 1.42])
+    [1.252914352, 1.260878941]  k=9  sectors=19683  PASS  target reached
+  2. ZONE 3 (5, 2), c = 2.10 (old [1.05, 1.65])
+    [1.250747498, 1.255374092]  k=6  sectors=15625  PASS  target reached
+  3. ZONE 4 (3, 2), c = 12.0 (old [0.75, 0.96])
+    [0.902622068, 0.902713218]  k=9  sectors=19683  PASS  target reached
+------------------------------------------------------------------------------
+ALL THREE SHARPENED CERTIFICATES PASS: intervals strictly inside
+the old brackets, and all three are contained in the audit targets.
+==============================================================================

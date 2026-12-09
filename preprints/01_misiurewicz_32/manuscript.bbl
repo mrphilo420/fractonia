@@ -1,0 +1,58 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{BullettPenrose1994}
+S.~Bullett and C.~Penrose, \emph{A gallery of iterated correspondences}, Experimental Mathematics \textbf{3} (1994), no.~2, 85--105.
+
+\bibitem{BullettPenrose2001}
+\bysame, \emph{Regular and limit sets for holomorphic correspondences}, Fundamenta Mathematicae \textbf{167} (2001), no.~2, 111--171.
+
+\bibitem{DouadyHubbard1993}
+A.~Douady and J.~H. Hubbard, \emph{A proof of {Thurston's} topological characterization of rational functions}, Acta Mathematica \textbf{171} (1993), 263--297.
+
+\bibitem{FractalExplorerGuide}
+\emph{Fractal {Explorer} {Guide}}, \url{http://2008.sub.blue/assets/0000/3199/Fractal_Explorer_Guide.pdf}, 2009, p.~1.
+
+\bibitem{Glynn1991}
+E.~F. Glynn, \emph{The evolution of the gingerbread man}, Computers \& Graphics \textbf{15} (1991), no.~4, 579--582.
+
+\bibitem{Glynn1995}
+Earl~F. Glynn, \emph{Spiraling tree/biomorphic cells}, The Pattern Book: Fractals, Art, and Nature (Clifford~A. Pickover, ed.), World Scientific, Singapore, 1995, pp.~238--239.
+
+\bibitem{Gujar1992}
+U.~Gujar, V.~Bhavsar, and N.~Vangala, \emph{Fractal images from $z \leftarrow z^{\alpha}+c$ in the complex $z$-plane}, Computers \& Graphics \textbf{16} (1992), no.~1, 45--49.
+
+\bibitem{Gumenuk2002}
+P.~A. Gumenuk, \emph{The {Fatou} and {Julia} sets of multivalued analytic functions}, Siberian Mathematical Journal \textbf{43} (2002), no.~6, 1047--1054.
+
+\bibitem{HutzTowsley2015}
+Benjamin Hutz and Adam Towsley, \emph{Misiurewicz points for polynomial maps and transversality}, New York Journal of Mathematics \textbf{21} (2015), 297--319.
+
+\bibitem{Pickover1991}
+Clifford~A. Pickover, \emph{Computers and the imagination: Visual adventures beyond the edge}, St. Martin's Press, New York, 1991.
+
+\bibitem{Sasmor2004}
+J.~C. Sasmor, \emph{Fractals for functions with rational exponent}, Computers \& Graphics \textbf{28} (2004), no.~4, 601--615.
+
+\bibitem{Siqueira2022}
+C.~Siqueira, \emph{Dynamics of hyperbolic correspondences}, Ergodic Theory and Dynamical Systems \textbf{42} (2022), no.~8, 2661--2692.
+
+\bibitem{Siqueira2023}
+\bysame, \emph{Hausdorff dimension of {Julia} sets of unicritical correspondences}, Proceedings of the American Mathematical Society \textbf{151} (2023), no.~2, 633--645.
+
+\bibitem{Siqueira2025b}
+\bysame, \emph{Misiurewicz points and subhyperbolicity in unicritical algebraic correspondences}, arXiv preprint arXiv:2509.05682 (2025).
+
+\bibitem{Siqueira2025a}
+\bysame, \emph{Similarity between the {Multibrot} set and the {Julia} set of correspondences at {Misiurewicz} points}, arXiv preprint arXiv:2509.07266 (2025).
+
+\bibitem{usefuljs}
+\emph{Mandelbrot and {Julia} sets using other powers of $z$}, \url{http://usefuljs.net/fractals/docs/multibrot.html}, 2026, Accessed November 2026.
+
+\end{thebibliography}

@@ -1,0 +1,16 @@
+# Axiom audit: Cusp/GlynnPostcriticalSet.lean
+
+**Date:** 19 November 2026.
+**Build:** direct Lean 4.34.0-rc2 binary with the pinned SteinGate Mathlib
+`LEAN_PATH`, after recompiling the module against the current `GlynnCusp`.
+**Result:** `RC=0`; 6 audited declarations, all depending only on
+`[propext, Classical.choice, Quot.sound]`; no `sorryAx`, no `native_decide`.
+The audit covers the bounded postcritical set, strict preperiodicity, and the
+fixed-point multiplier.
+
+'GlynnPostcriticalSet.boundedPostcritical_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlynnPostcriticalSet.boundedPostcritical_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlynnPostcriticalSet.boundedPostcritical_inter_filled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlynnPostcriticalSet.no_return_to_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlynnPostcriticalSet.critical_orbit_strictly_preperiodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlynnPostcriticalSet.cMmult_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]

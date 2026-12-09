@@ -1,0 +1,23 @@
+# Axiom audit: Companions/ExternalDeps.lean
+
+**Date:** 19 November 2026.
+**Build:** direct Lean 4.34.0-rc2 binary with `LEAN_PATH` built from the
+pinned Mathlib checkout in the companion SteinGate project.
+**Result:** `RC=0`; 9 audited declarations. The boundary form is **not** an
+axiom: `GlynnCusp.isClosed_Filled32_cM` proves closedness, and
+`siqueira_J_eq_K_boundary_cM` takes `hint : interior (Filled32 cM) = ∅`
+explicitly. `glynn_subset_julia_cM`, the boundary theorem, and the
+interior/inductive-dimension consequences therefore audit to standard axioms;
+the empty-interior input remains a hypothesis. The only named external axioms
+are `siqueira_connected` (connectedness criterion) and `hurewicz_wallman`
+(the `ind ≤ 1` consequence).
+
+'ExternalDeps.siqueira_J_eq_K_boundary_cM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExternalDeps.boundary_form_iff_interior_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExternalDeps.glynn_subset_julia_cM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExternalDeps.connectedness_criterion' depends on axioms: [propext,
+'ExternalDeps.filled32_connected_cM' depends on axioms: [propext,
+'ExternalDeps.interior_filled32_cM_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExternalDeps.glynn_interior_empty_cM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExternalDeps.glynn_ind_le_one_cM' depends on axioms: [propext,
+'ExternalDeps.dim000_cM' depends on axioms: [propext, Classical.choice, Quot.sound]

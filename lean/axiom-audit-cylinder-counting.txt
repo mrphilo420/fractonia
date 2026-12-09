@@ -1,0 +1,21 @@
+# Axiom audit — Dimension/CylinderCounting
+# Harness: Lean 4.34.0 / Mathlib bbcd1968ee6950abe88b85dba6995da346c4b2a8;
+# also checked in the 4.36 harness
+# Date: 2026-12-06
+# Command: lake build Dimension.CylinderCounting
+# Result: build succeeded; every audited declaration uses only
+# [propext, Classical.choice, Quot.sound]; no sorryAx.
+#
+# The bounded/critical-exponent forms (dimH_le_of_count_cover_bounded,
+# dimH_le_of_geometric_cover_le) are the pressure-zero counterparts of the
+# strict forms; they do not assume a strict pressure gap.
+
+CylinderCounting.rpow_nat_mul_rpow: [propext, Classical.choice, Quot.sound]
+CylinderCounting.geometric_cover_bound: [propext, Classical.choice, Quot.sound]
+CylinderCounting.dimH_le_of_count_cover: [propext, Classical.choice, Quot.sound]
+CylinderCounting.dimH_le_of_count_cover_bounded: [propext, Classical.choice, Quot.sound]
+CylinderCounting.dimH_le_of_geometric_cover: [propext, Classical.choice, Quot.sound]
+CylinderCounting.dimH_le_of_geometric_cover_le: [propext, Classical.choice, Quot.sound]
+CylinderCounting.le_dimH_of_diam_bound: [propext, Classical.choice, Quot.sound]
+CylinderCounting.le_dimH_of_ball_bound: [propext, Classical.choice, Quot.sound]
+CylinderCounting.dimH_iUnion_le_of_forall_le: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'AbstractBounds.rpow_le_inv_rpow_mul_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbstractBounds.sum_rpow_le_const_mul_sum_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbstractBounds.dimH_le_of_cover_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbstractBounds.Filled32_subset_ball_four' depends on axioms: [propext, Classical.choice, Quot.sound]

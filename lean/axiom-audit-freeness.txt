@@ -1,0 +1,10 @@
+# Axiom audit — Dimension/Freeness
+# Harness: Lean 4.34.0 / Mathlib bbcd1968ee6950abe88b85dba6995da346c4b2a8
+# Date: 2026-12-09
+# Command: lake env lean Dimension/Freeness.lean, then #print axioms
+# Result: build succeeded; fingerprint_injective uses only
+# [propext, Classical.choice, Quot.sound]; fpSum_append uses [propext];
+# no sorryAx.
+
+Glynn.fingerprint_injective: [propext, Classical.choice, Quot.sound]
+Glynn.fpSum_append: [propext]

@@ -1,0 +1,21 @@
+# Axiom audit — Dimension/VoronoiCrescentPQ
+# Harness: Lean 4.34.0 / Mathlib bbcd1968ee6950abe88b85dba6995da346c4b2a8;
+# also checked in the 4.36 harness
+# Date: 2026-12-06
+# Command: lake build Dimension.VoronoiCrescentPQ
+# Result: build succeeded; every audited declaration uses only
+# [propext, Classical.choice, Quot.sound]; no sorryAx.
+#
+# The module is imported by Fractonia.lean together with its dependency
+# Core.ZoneOnePQ. In the 4.36 harness both modules build and audit cleanly;
+# the full umbrella still hits pre-existing 4.36 drift in GlynnDimension and
+# JuliaSymmetry, so the pinned 4.34 build remains the real full-artifact gate.
+
+VoronoiCrescentPQ.zetaQ_pow_eq_one: [propext, Classical.choice, Quot.sound]
+VoronoiCrescentPQ.crescent_wedge_ineq: [propext, Classical.choice, Quot.sound]
+VoronoiCrescentPQ.abs_arg_lt_of_wedge: [propext, Classical.choice, Quot.sound]
+VoronoiCrescentPQ.crescentAll_eq_crescentTwo: [propext, Classical.choice, Quot.sound]
+VoronoiCrescentPQ.crescent_sibling_escape: [propext, Classical.choice, Quot.sound]
+VoronoiCrescentPQ.psiBranch_spec: [propext, Classical.choice, Quot.sound]
+VoronoiCrescentPQ.psiBranch_inj: [propext, Classical.choice, Quot.sound]
+VoronoiCrescentPQ.psiBranch_disjoint: [propext, Classical.choice, Quot.sound]

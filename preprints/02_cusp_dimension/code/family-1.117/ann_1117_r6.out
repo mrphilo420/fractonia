@@ -1,0 +1,9 @@
+  ring 0 box 0/128: cw=1.001302681 margin=0.009062
+  ring 0 box 32/128: cw=1.001785473 margin=0.008912
+  ring 0 box 64/128: cw=1.001577940 margin=0.009065
+  ring 0 box 96/128: cw=1.001064449 margin=0.008918
+ring 0 [0.00375,0.004375]: min CW 1.000892716 at box 108
+annulus cover summary
+  min interval CW lower bound: 1.000892716 at (0, 108)
+  min clean margin lower bound: 0.008714286 at (0, 18)
+PASS

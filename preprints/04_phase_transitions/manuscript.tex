@@ -1,0 +1,479 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\hypersetup{
+  pdftitle={Global Phase Architecture, Horizon Parity Dichotomy, and Super-Unit Cantor Julia Sets for Unicritical (p, q) Correspondences},
+  pdfauthor={Marco C. Mandap},
+  pdfkeywords={unicritical correspondences, Multibrot set, Fatou core, Misiurewicz horizon, parity dichotomy, Cantor Julia set, Bowen formula, Hausdorff dimension}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Ltwo}{\mathcal{L}^2}
+\newcommand{\Ht}{\mathcal{H}^t}
+\newcommand{\dimH}{\dim_{\mathrm{H}}}
+\newcommand{\dimP}{\dim_{\mathrm{P}}}
+\newcommand{\dimB}{\dim_{\mathrm{B}}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Int}{\operatorname{int}}
+
+\title[Global Phase Architecture and Super-Unit Cantor Julia Sets]{Global Phase Architecture, Horizon Parity Dichotomy, and Super-Unit Cantor Julia Sets for Unicritical $(p, q)$ Correspondences}
+\author{Marco C. Mandap}
+\address{Mathematics Department, College of Science, Bulacan State University, Guinhawa, City of Malolos, Bulacan 3000, Philippines}
+\email{marco.mandap@bulsu.edu.ph}
+\subjclass[2020]{Primary 37F35; Secondary 37F10, 37D35, 28A80.}
+\keywords{unicritical correspondences, Multibrot set, Fatou core, Misiurewicz horizon, parity dichotomy, Cantor Julia set, Bowen formula, Hausdorff dimension}
+\date{30 November 2026; revised 7 December 2026}
+
+\sloppy
+\raggedbottom
+\begin{document}
+
+\begin{abstract}
+For coprime integers $p > q \ge 2$, we establish the global four-zone parameter-space architecture of the unicritical algebraic correspondence $f_c(z) = \{w \in \C : (w - c)^q = z^p\}$ across $(p/q, c) \in \mathbb{Q}_{>1} \times \C$. Here $K_c$ is the \emph{existential} filled Julia set, the set of points admitting at least one bounded forward orbit; this convention is essential at the horizon parameters, where only one branch remains bounded. First (Zone~1), we prove that for every $|c| \le c_{\mathrm{sn}}(p, q) := \frac{p-q}{p}(q/p)^{q/(p-q)}$, a closed disk $\overline{B}(0, r_*)$ is forward invariant under every branch of $f_c$, so $\Ltwo(K_c) \ge \pi r_*^2 > 0$ and $\dimH K_c = 2$ (even when $q^2 < p$, where $\dimH J_c < 2$ near $c = 0$), and this bound is sharp on the positive real ray. Second (Zone~2), we prove that the critical-capture locus $M_{p,q} := \{c \in \C : 0 \in K_c\}$ is compact, $D_{p-q}$-symmetric, and contained in $\overline{B}(0, C_{\max}(p, q))$ with $C_{\max}(p, q) = 2^{q/(p-q)}$, obeying an exact \emph{horizon parity dichotomy}: when $p = 2m$ is even, $M_{2m, q} \cap \partial B(0, C_{\max}) = \{c : c^{2m-q} = (-2)^q\}$ is a nonempty family of minimal Misiurewicz parameters, whereas when $p$ is odd, $\max_{c \in M_{p,q}} |c| < C_{\max}(p, q)$ strictly. Third (Zones~3 and~4), we determine the exterior strong-separation threshold for the centered-disk criterion, $C_{\mathrm{IFS}}(p, q) := (1 + \sin(\pi/q))^{q/(p-q)}(\sin(\pi/q))^{-p/(p-q)}$ (satisfying $C_{\mathrm{IFS}}(p, 2) = C_{\max}(p, 2)$ and $C_{\mathrm{IFS}}(p, q) > C_{\max}(p, q)$ for $q \ge 3$), proving that for all $|c| > C_{\mathrm{IFS}}(p, q)$, $J_c = K_c$ is a Cantor set conjugate to the one-sided $p$-shift with $\Ltwo(K_c) = 0$ and exact Bowen equality $\dimH J_c = \dimP J_c = \dimB J_c = t_c < 2$ (Siqueira's Bowen parameter $t_c$ equals the zero of the IFS pressure), together with the large-parameter asymptotic law $\dimH J_c = \frac{p\log p}{(p-q)\log|c| + p\log(p/q)} + O(|c|^{-(p-q)/p}(\log|c|)^{-2})$ as $|c| \to \infty$. Finally, $50$-digit outward-rounded \texttt{Arb} interval arithmetic certifies super-unit Cantor correspondence Julia sets in Zone~3 ($1.09 \le \dimH K_{4.65} \le 1.42$ for $(3, 2)$ and $1.05 \le \dimH K_{2.10} \le 1.65$ for $(5, 2)$) and sub-unit crossing in Zone~4 ($0.75 \le \dimH K_{12.0} \le 0.96 < 1$ for $(3, 2)$).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection*{Background and related work}
+The unicritical algebraic correspondence
+\begin{equation}\label{eq:corr}
+  f_c(z) := \{w \in \C : (w - c)^q = z^p\}, \qquad p > q \ge 2,\quad \gcd(p, q) = 1,
+\end{equation}
+generalizes the polynomial family $z^d + c$ to rational exponents $\beta = p/q > 1$. In Siqueira's foundational work \cite{SiETDS,SiPAMS,SiMis,SiSim}, $K_c$ denotes the filled Julia set of points admitting at least one bounded forward orbit, $J_c$ is the closure of all repelling cycles, and $M_{p,q} := \{c \in \C : 0 \in K_c\}$ is the generalized Multibrot (critical-capture) set. For parameters $c \in \C \setminus M_{p,q}$, Siqueira \cite[Corollary~4.1.4]{SiPAMS} proved the upper bound $\dimH J_c \le t_c$, where $t_c > 0$ is the unique zero of the associated Bowen pressure function, while \cite[Corollary~4.1.3]{SiPAMS} established $\dimH J_c < 2$ and $\Ltwo(J_c) = 0$ locally near $c = 0$ whenever $q^2 < p$.
+
+Those local and upper-bound results leave the global $(p/q, c)$ parameter-space geometry largely open: where does $K_c$ retain a solid Fatou core of full dimension $2$? Where does $M_{p,q}$ terminate, and which parameters saturate its outer boundary? Where does target-plane $q$-sheeted overlap disappear so that Siqueira's Bowen upper bound becomes an exact dimension equality on a totally disconnected Cantor Julia set, and can such Cantor Julia sets still have Hausdorff dimension strictly exceeding $1$?
+
+\subsection*{Main results}
+The following theorem resolves all four questions across the entire coprime $(p, q)$ family.
+
+\begin{theorem}[Global four-zone architecture]\label{thm:global}
+Fix coprime integers $p > q \ge 2$, let $R_{\mathrm{esc}}(|c|) \ge 1$ be the unique positive root of $r^{p/q} - r - |c| = 0$, and define the three explicit radial thresholds
+\begin{gather*}
+  c_{\mathrm{sn}}(p, q) := \frac{p - q}{p}\Bigl(\frac{q}{p}\Bigr)^{\frac{q}{p - q}}, \qquad
+  C_{\max}(p, q) := 2^{\frac{q}{p - q}}, \\
+  C_{\mathrm{IFS}}(p, q) := \frac{(1 + \sin(\pi/q))^{\frac{q}{p - q}}}{(\sin(\pi/q))^{\frac{p}{p - q}}}.
+\end{gather*}
+\begin{enumerate}
+  \item \emph{(Zone 1: Universal Fatou core)} Whenever $|c| \le c_{\mathrm{sn}}(p, q)$, the closed disk $\overline{B}(0, r_*)$ with $r_* := (q/p)^{q/(p-q)}$ is forward invariant under every branch of $f_c$, so $\overline{B}(0, r_*) \subset K_c^{\mathrm{prin}} \cap K_c^{\log} \cap K_c$, $\Int(K_c) \neq \emptyset$, $\Ltwo(K_c) \ge \pi r_*^2 > 0$, and $\dimH K_c = 2$. Along the positive real ray, $c = c_{\mathrm{sn}}(p, q)$ is sharp for forward invariance of $F_{\mathrm{prin}, c}$.
+  \item \emph{(Zone 2: Capture horizon and parity dichotomy)} The set $M_{p,q}$ is compact, $D_{p-q}$-invariant, and contained in $\overline{B}(0, C_{\max}(p, q))$. Moreover:
+  \begin{itemize}
+    \item if $p = 2m$ is even, then $M_{2m, q} \cap \partial B(0, C_{\max}(2m, q)) = \{c \in \C : c^{2m - q} = (-2)^q\}$, every point of which is a minimal Misiurewicz parameter with unique bounded critical orbit $0 \to c \to -c \circlearrowleft$ and multiplier $|\lambda| = \frac{2p}{q} > 2$;
+    \item if $p$ is odd, then $M_{p,q} \cap \partial B(0, C_{\max}(p, q)) = \emptyset$, so $\max_{c \in M_{p,q}} |c| < C_{\max}(p, q)$ strictly.
+  \end{itemize}
+  \item \emph{(Zone 3--4 threshold: Exact Bowen equality)} Whenever $|c| > C_{\mathrm{IFS}}(p, q)$ (which coincides with $C_{\max}(p, 2) = 2^{2/(p-2)}$ when $q = 2$, and exceeds $C_{\max}(p, q)$ when $q \ge 3$), $J_c = K_c$ is a totally disconnected Cantor set conjugate to the one-sided $p$-shift $\Sigma_p^+$ with $\Ltwo(K_c) = 0$ and
+  \[
+    \dimH J_c = \dimP J_c = \dimB J_c = t_c < 2, \qquad 0 < \mathcal{H}^{t_c}(J_c) < \infty.
+  \]
+  Here $t_c$ is Siqueira's Bowen parameter, identified with the zero of the IFS pressure in Lemma~\ref{lem:bowen}; the strict inequality $t_c < 2$ is Lemma~\ref{lem:area-pressure}.
+  \item \emph{(Zone 4: Sub-unit threshold and asymptotics)} Whenever $|c| - R_{\mathrm{esc}}(|c|) > q^{p/(p-q)}$, we have $\dimH J_c = \dimB J_c < 1$. As $|c| \to \infty$,
+  \[
+    \dimH J_c = \dimB J_c = \frac{p \log p}{(p - q)\log|c| + p \log(p/q)} + O\Bigl(\frac{|c|^{-(p-q)/p}}{(\log|c|)^2}\Bigr).
+  \]
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:global}(3) implies that as $|c|$ crosses $C_{\mathrm{IFS}}(p, q)$ from below, the Cantor Julia set can initially have dimension strictly greater than $1$ (Zone~3) before crossing $1$ into Zone~4. We certify concrete instances in $50$-digit outward-rounded \texttt{Arb} arithmetic:
+
+\begin{theorem}[Certified Cantor Julia sets]\label{thm:cantor-cert}
+\begin{enumerate}
+  \item For $(p, q) = (3, 2)$ and $c = 4.65 > 4 = C_{\mathrm{IFS}}(3, 2)$ (Zone~3), $K_{4.65} = J_{4.65}$ is a Cantor set satisfying
+  \[
+    1.09 \le \dimH K_{4.65} = \dimB K_{4.65} \le 1.42 < 2.
+  \]
+  \item At $(p, q) = (3, 2)$ and $c = 12.0$ (Zone~4), $K_{12.0} = J_{12.0}$ is a Cantor set satisfying
+  \[
+    0.75 \le \dimH K_{12.0} = \dimB K_{12.0} \le 0.96 < 1.
+  \]
+  \item At $(p, q) = (5, 2)$ and $c = 2.10 > 2^{2/3} = C_{\mathrm{IFS}}(5, 2)$ (Zone~3), $K_{2.10} = J_{2.10}$ is a totally disconnected Cantor set satisfying
+  \[
+    1.05 \le \dimH K_{2.10} = \dimB K_{2.10} \le 1.65 < 2.
+  \]
+  \item \emph{(Equiradial Zone~3 / Zone~4 angular anisotropy)} At $(p, q) = (3, 2)$ and $|c| = 8.0 > 4 = C_{\mathrm{IFS}}(3, 2)$,
+  \begin{gather*}
+    \dimH K_{-8.0} = \dimB K_{-8.0} \le 0.998 < 1,\\
+    1.008 \le \dimH K_{+8.0} = \dimB K_{+8.0}.
+  \end{gather*}
+  In particular, the Zone~3 / Zone~4 transition locus $\{\dimH J_c = 1\}$ is not rotationally invariant when $p - q = 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Independent sector-cover sharpening]\label{rem:sharp}
+A deeper invariant annular-sector cover---the sector refinement of the
+disk-cover method---gives the following rigorous sharpening of items~(1)--(3)
+of Theorem~\ref{thm:cantor-cert}:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+parameter & certified interval & depth\\
+\midrule
+$(3,2)$, $c=4.65$ & $[1.252914352,\;1.260878941]$ & $9$\\
+$(5,2)$, $c=2.10$ & $[1.250747498,\;1.255374092]$ & $6$\\
+$(3,2)$, $c=12.0$ & $[0.902622068,\;0.902713218]$ & $9$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All three intervals lie strictly inside the conservative \texttt{Arb} brackets
+displayed in Theorem~\ref{thm:cantor-cert}. The certificate uses a
+Collatz--Wielandt test on the derivative transfer matrix of the sector cover;
+the relevant derivative factor is \(|w-c|^{-(p-q)/p}\), evaluated on the
+parent cylinder. The verifier and transcript are
+\path{verify_phase_sharpening.py} and \path{verify_phase_sharpening.out}.
+\end{remark}
+
+\subsection*{Proof strategy and roadmap}
+The logical path is: Lemma~\ref{lem:ifs-sep} gives the exterior strong
+separation, Lemma~\ref{lem:bowen} identifies Siqueira's Bowen parameter with
+the zero of the IFS pressure, Lemma~\ref{lem:area-pressure} proves
+$P(2)<0$, and Theorem~\ref{thm:global}(3) assembles the Cantor structure and
+the exact Bowen equality. Section~\ref{sec:zone1} proves the Zone~1 Fatou
+core and real-ray sharpness; Section~\ref{sec:zone2} proves compactness and
+the horizon parity dichotomy; Section~\ref{sec:zone34} proves exterior strong
+separation and the Bowen equality; Section~\ref{sec:asymp} treats the
+super-unit dust, Zone~4, and the large-$|c|$ asymptotics; Appendix~\ref{app:num}
+records the $50$-digit interval certificates.
+
+\section{Zone 1: Universal Fatou Core Disk and Real-Ray Sharpness}\label{sec:zone1}
+
+Recall that for $z_0 \in \C$, $F_{\mathrm{prin}, c}(z) = c + (z^p)_{\mathrm{prin}}^{1/q}$ and $\ell_c(z) = c + \exp(\frac{p}{q}\operatorname{Log} z)$ ($\ell_c(0) = c$), with bounded-orbit sets $K_c^{\mathrm{prin}}, K_c^{\log} \subset K_c$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:global}(1)]
+Let $r_* := (q/p)^{q/(p-q)} \in (0, 1)$, so $r_*^{p/q} = (q/p)^{p/(p-q)} = \frac{q}{p} r_*$. For any $z \in \overline{B}(0, r_*)$ and any $w \in f_c(z)$, we have $(w - c)^q = z^p$ and therefore
+\[
+  |w| \le |z|^{p/q} + |c| \le r_*^{p/q} + c_{\mathrm{sn}}(p, q)
+  = \Bigl(\frac{q}{p} + \frac{p - q}{p}\Bigr) r_* = r_*.
+\]
+Thus $\overline{B}(0, r_*)$ is forward invariant under every branch of $f_c$ (including $F_{\mathrm{prin}, c}$ and $\ell_c$), forcing $\overline{B}(0, r_*) \subset K_c^{\mathrm{prin}} \cap K_c^{\log} \cap K_c$. Since $K_c \subset \overline{B}(0, R_{\mathrm{esc}}(|c|))$ is bounded and contains $\overline{B}(0, r_*)$, we obtain $\Int(K_c) \neq \emptyset$, $\Ltwo(K_c) \ge \pi r_*^2 > 0$, and $\dimH K_c = 2$.
+
+To see sharpness on $(0, \infty)$, let $c > c_{\mathrm{sn}}(p, q)$ be real positive and consider $F_{\mathrm{prin}, c}(x) = x^{p/q} + c$ for $x \ge 0$. Because $g(x) := x^{p/q} - x + c$ attains its global minimum on $[0, \infty)$ at $x = r_*$ with value $g(r_*) = c - c_{\mathrm{sn}}(p, q) > 0$, every $x \ge 0$ satisfies $F_{\mathrm{prin}, c}(x) - x = g(x) \ge c - c_{\mathrm{sn}}(p, q) > 0$, so $F_{\mathrm{prin}, c}^n(x) \to +\infty$ for all $x \ge 0$.
+\end{proof}
+
+\begin{remark}[Coexistence of full-dimension $K_c$ and small-dimension $J_c$]
+When $q^2 < p$ and $|c| \le c_{\mathrm{sn}}(p, q)$ is sufficiently small, Siqueira's near-zero theorem \cite[Corollary~4.1.3]{SiPAMS} gives $\dimH J_c < 2$, whereas Theorem~\ref{thm:global}(1) shows $\dimH K_c = 2$ because $\overline{B}(0, r_*)$ lies in an attracting Fatou component bounded by $J_c$.
+\end{remark}
+
+\section{Zone 2: Compactness and the Horizon Parity Dichotomy}\label{sec:zone2}
+
+For $|c| \ge 0$, $\phi_{|c|}(r) := r^{p/q} - r - |c|$ strictly decreases on $[0, r_*]$ to $\phi_{|c|}(r_*) = -c_{\mathrm{sn}}(p, q) - |c| < 0$ and strictly increases on $[r_*, \infty)$ to $+\infty$, giving a unique positive root $R_{\mathrm{esc}}(|c|) > r_*$ (in fact $R_{\mathrm{esc}}(|c|) \ge 1$ with equality iff $c = 0$). Whenever $|z| > R_{\mathrm{esc}}(|c|)$ and $w \in f_c(z)$, $|w| \ge |z|^{p/q} - |c| = |z| + \phi_{|c|}(|z|) > |z|$, so every forward orbit starting outside $\overline{B}(0, R_{\mathrm{esc}}(|c|))$ escapes monotonically to $\infty$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:global}(2)]
+\emph{Compactness and $D_{p-q}$ symmetry.} For any $\eta \in \mu_{p-q}$, $(w - \eta c)^q = (\eta z)^p \iff (\eta^{-1}w - c)^q = z^p$, and complex conjugation preserves $(w - c)^q = z^p$; thus $0 \in K_{\eta c} \iff 0 \in K_c$ and $0 \in K_{\bar c} \iff 0 \in K_c$. Next, evaluating $\phi_{|c|}$ at $r = |c|$ gives
+\[
+  \phi_{|c|}(|c|) = |c|^{p/q} - 2|c| = |c|\bigl(|c|^{(p-q)/q} - 2\bigr).
+\]
+If $|c| > C_{\max}(p, q) = 2^{q/(p-q)}$, then $\phi_{|c|}(|c|) > 0$, so $|c| > R_{\mathrm{esc}}(|c|)$; since $f_c(0) = \{c\}$, every forward orbit of $0$ escapes and $c \notin M_{p,q}$. Hence $M_{p,q} \subset \overline{B}(0, C_{\max}(p, q))$. To see $M_{p,q}$ is closed (hence compact), let $c_n \in M_{p,q}$ converge to $c$, with $|c_n| \le C_{\max}$, so $R_0 := R_{\mathrm{esc}}(C_{\max})$ bounds every bounded forward orbit $(z_{k}^{(n)})_{k \ge 0}$ of $0$ under $f_{c_n}$. By diagonal extraction on $\overline{B}(0, R_0)^{\mathbb{N}}$ and continuity of $(w - c)^q - z^p$, a limit sequence $(z_k)_{k \ge 0}$ in $\overline{B}(0, R_0)$ satisfies $z_0 = 0$ and $z_{k+1} \in f_c(z_k)$, giving $c \in M_{p,q}$.
+
+\emph{Horizon parity dichotomy.} Suppose $c \in M_{p,q} \cap \partial B(0, C_{\max}(p, q))$, so $|c| = 2^{q/(p-q)}$ and $\phi_{|c|}(|c|) = 0$, which means $R_{\mathrm{esc}}(|c|) = |c|$. Let $0 \to c \to w_1 \to w_2 \to \cdots$ be a bounded forward orbit of $0$; necessarily $|w_k| \le R_{\mathrm{esc}}(|c|) = |c|$ for all $k \ge 1$. At the first step, $(w_1 - c)^q = c^p$ gives $|w_1 - c| = |c|^{p/q} = 2|c|$. By the reverse triangle inequality, $|w_1| \ge |w_1 - c| - |c| = |c|$, with equality $|w_1| = |c|$ if and only if $w_1 - c$ is a negative real multiple of $c$, i.e.\ $w_1 = -c$. Thus $w_1 = -c$ is forced, and $(-2c)^q = c^p$, i.e.\ $c^{p-q} = (-2)^q$.
+
+At the next step from $w_1 = -c$, we have $(w_2 - c)^q = (-c)^p$, so $|w_2 - c| = |c|^{p/q} = 2|c|$ again, and $|w_2| \le |c|$ forces $w_2 = -c$ by the exact same triangle-inequality rigidity. Consequently $(-2c)^q = (-c)^p = (-1)^p c^p$.
+\begin{itemize}
+  \item \emph{Case 1: $p$ is odd.} Then $(-1)^p = -1$, so $(-2c)^q = c^p$ and $(-2c)^q = -c^p$ yield $c^p = 0$, contradicting $|c| = 2^{q/(p-q)} > 0$. Thus $M_{p,q} \cap \partial B(0, C_{\max}(p, q)) = \emptyset$; by compactness of $M_{p,q}$, $\max_{c \in M_{p,q}} |c| < C_{\max}(p, q)$ strictly.
+  \item \emph{Case 2: $p = 2m$ is even.} Then $(-1)^p = 1$, and every root of $c^{2m - q} = (-2)^q$ satisfies $|c| = R_{\mathrm{esc}}(|c|) = 2^{q/(2m-q)}$, fixes $w_0 = -c$ with multiplier $|\lambda| = \frac{p}{q}|-c|^{(p-q)/q} = \frac{2p}{q} > 2$, and has $q - 1$ forward siblings $w_j = c(1 - 2\zeta_q^j)$ ($1 \le j \le q - 1$, $\zeta_q = e^{2\pi i/q}$) satisfying
+  \[
+    |w_j| = |c|\sqrt{5 - 4\cos\frac{2\pi j}{q}} > |c| = R_{\mathrm{esc}}(|c|).
+  \]
+  Hence every such $c$ is a minimal Misiurewicz parameter with unique bounded critical orbit $0 \to c \to -c \circlearrowleft$: the orbit is bounded and preperiodic, the multiplier is $|\lambda| = 2p/q > 2$, and the $q-1$ siblings just computed escape.
+\end{itemize}
+\end{proof}
+
+\begin{theorem}[Real-axis spine, critical $2$-cycle rosette, and three-class parity law]\label{thm:parity-spine}
+For every coprime pair $p > q \ge 2$:
+\begin{enumerate}
+  \item \emph{(Universal positive-real single-branch cutoff)} Both single-branch parameter sets satisfy
+  \[
+    M_{p,q}^{\mathrm{prin}} \cap [0, \infty) = M_{p,q}^{\log} \cap [0, \infty) = [0, c_{\mathrm{sn}}(p, q)].
+  \]
+  \item \emph{(Critical $2$-cycle rosette)} Every $(p - q)$-th root $c$ of $(-1)^q$ lies on $|c| = 1$ and induces the periodic critical $2$-cycle $0 \leftrightarrow c$ of $f_c$; in particular, $\{c \in \C : c^{p-q} = (-1)^q\} \subset M_{p,q}$.
+  \item \emph{(Even-$q$ continuum trichotomy)} Whenever $q$ is even ($p$ odd), for every real $c \in [0, 1]$ the real inward branch $g_-(x) := c - x^{p/q}$ maps $[0, c]$ into $[0, c]$. Consequently $[0, c] \subset K_c$, $[0, 1] \subset M_{p,q} \cap \R$, and every $c \in (c_{\mathrm{sn}}(p, q), 1]$ exhibits the strict correspondence-only trichotomy $0 \in K_c \setminus (K_c^{\mathrm{prin}} \cup K_c^{\log})$ with $\dimH K_c \ge 1$.
+  \item \emph{(Three-class parity law)} Since $\gcd(p, q) = 1$, $(p, q)$ falls into three global symmetry classes:
+  \begin{itemize}
+    \item \emph{Class \texttt{EO} ($p$ even, $q$ odd):} $M_{p,q} \cap \partial B(0, C_{\max})$ is nonempty ($c^{p-q} = (-2)^q$), containing $c = -C_{\max}(p, q)$ with positive rational multiplier $\lambda = +\frac{2p}{q}$, while $p - q$ is odd.
+    \item \emph{Class \texttt{OE} ($p$ odd, $q$ even):} $M_{p,q} \cap \partial B(0, C_{\max}) = \emptyset$, $p - q$ is odd, and $[0, 1] \subset M_{p,q} \cap \R$ via~(3).
+    \item \emph{Class \texttt{OO} ($p, q$ both odd):} $M_{p,q} \cap \partial B(0, C_{\max}) = \emptyset$ and $p - q$ is even, so $-1 \in \mu_{p-q}$ forces $M_{p,q} = -M_{p,q}$ and $K_{-c} = -K_c$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), if $0 \le c \le c_{\mathrm{sn}}(p, q)$, Theorem~\ref{thm:global}(1) places $0 \in \overline{B}(0, r_*) \subset K_c^{\mathrm{prin}} \cap K_c^{\log}$. If $c > c_{\mathrm{sn}}(p, q)$ is real, then for every $x \ge 0$ we have $x^p \ge 0$ and $\operatorname{Log} x \in \R$ ($x > 0$), so $F_{\mathrm{prin}, c}(x) = \ell_c(x) = x^{p/q} + c$ and $F_{\mathrm{prin}, c}(x) - x \ge c - c_{\mathrm{sn}}(p, q) > 0$, forcing $0 \mapsto c \mapsto \cdots \to +\infty$ under both maps. For~(2), $(0 - c)^q = (-1)^q c^q = c^{p-q} c^q = c^p$, so $0 \in f_c(c)$ while $f_c(0) = \{c\}$. For~(3), when $q$ is even and $c \in [0, 1]$, any $x \in [0, c] \subset [0, 1]$ satisfies $0 \le x^{p/q} \le x \le c$ and $(-x^{p/q})^q = x^p$, so $g_-(x) = c - x^{p/q} \in f_c(x) \cap [0, c]$. Thus every point of the interval $[0, c]$ has a bounded forward orbit in $[0, c] \subset K_c$, giving $\dimH K_c \ge \dimH([0, c]) = 1$ and $0 \in K_c$; combined with~(1), $0 \notin K_c^{\mathrm{prin}} \cup K_c^{\log}$ for $c \in (c_{\mathrm{sn}}(p, q), 1]$. Part~(4) combines Theorem~\ref{thm:global}(2), the elementary fact that $-1 \in \mu_{p-q}$ exactly when $p - q$ is even, and~(3).
+\end{proof}
+
+\begin{theorem}[Exact-rational \texorpdfstring{$(4,3)$}{(4,3)} real resonance]\label{thm:43-rational}
+At \((p,q)=(4,3)\) and \(c=-8\),
+\[
+  J_{-8}=K_{-8},\qquad \Ltwo(K_{-8})=0,\qquad \Int(K_{-8})=\emptyset,
+\]
+and
+\[
+  1.20\le \dimH K_{-8}\le 1.96<2.
+\]
+Both bounds are exact-rational. The lower bound is the \(3\times3\) crescent GDMS certificate of \texttt{certify\_43\_rational.py}; the upper bound and area zero are the cone-metric quadtree certificate of \texttt{certify\_43\_cone\_rational.py}. Both verifiers are included in the \path{code/} directory of this paper.
+\end{theorem}
+
+\section{Exterior Strong Separation and Exact Bowen Equality}\label{sec:zone34}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig1_global_phase_atlas.pdf}
+  \caption{Global four-zone phase diagram in the $(p/q, |c|)$ plane showing the Zone~1 Fatou threshold $c_{\mathrm{sn}}(p/q)$, the Zone~2 capture horizon $C_{\max}(p/q)$, the $q=3$ separation threshold $C_{\mathrm{IFS}}(p, 3)$ (illustrating the $q \ge 3$ overlap annulus), and the certified points of Theorem~\ref{thm:cantor-cert}.}
+  \label{fig:atlas}
+\end{figure}
+
+\begin{lemma}[Strong separation above $C_{\mathrm{IFS}}(p, q)$]\label{lem:ifs-sep}
+Suppose $|c| > C_{\mathrm{IFS}}(p, q)$. Then $R_{\mathrm{esc}}(|c|) < |c|\sin(\pi/q)$. For any $R_d \in (R_{\mathrm{esc}}(|c|), |c|\sin(\pi/q))$:
+\begin{enumerate}
+  \item $c \notin \overline{B}(0, R_d)$, and $\overline{B}(0, R_d)$ is disjoint from all $q - 1$ sibling-reflection disks $\overline{B}(b_j, R_d)$ ($b_j = c(1 - \zeta_q^j)$, $1 \le j \le q - 1$).
+  \item There exist $p$ holomorphic univalent inverse branches $\psi_0, \dots, \psi_{p-1}$ on a slightly larger open disk $D' := B(0, R_d')$ ($R_d < R_d' < |c|\sin(\pi/q)$) mapping $D := \overline{B}(0, R_d)$ into $p$ pairwise disjoint compact subsets of $\Int(D)$ lying in disjoint sectors of angular width $< 2\pi/p$.
+  \item For every $w \in D$ and $z \in f_c^{-1}(w)$, $w$ is the unique forward image of $z$ in $D$ (all $q - 1$ siblings lie outside $D$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Set $s_q := \sin(\pi/q) \in (0, 1]$ and evaluate $\phi_{|c|}(r) = r^{p/q} - r - |c|$ at $r = |c|s_q$:
+\[
+  \phi_{|c|}(|c|s_q) = |c|\Bigl(|c|^{\frac{p-q}{q}} s_q^{\frac{p}{q}} - s_q - 1\Bigr) > 0
+  \iff |c| > \frac{(1 + s_q)^{\frac{q}{p-q}}}{s_q^{\frac{p}{p-q}}} = C_{\mathrm{IFS}}(p, q).
+\]
+Since $\phi_{|c|}$ is strictly increasing on $[R_{\mathrm{esc}}(|c|), \infty)$, this yields $R_{\mathrm{esc}}(|c|) < |c|s_q$. Choose $R_d < R_d'$ in $(R_{\mathrm{esc}}(|c|), |c|s_q)$. Because $|c| \ge |c|s_q > R_d'$, $D' = B(0, R_d')$ omits $c$ and is simply connected, so $(w - c)^{q/p}$ admits $p$ holomorphic univalent branches $\psi_0, \dots, \psi_{p-1}$ on $D'$. On $D'$, $|\arg(\frac{w - c}{-c})| \le \arcsin(R_d'/|c|) < \arcsin(s_q) = \pi/q$, so each $\psi_m(D')$ has angular span $< \frac{q}{p}\cdot\frac{2\pi}{q} = \frac{2\pi}{p}$; hence $\{\psi_m(D)\}_{m=0}^{p-1}$ are pairwise disjoint. Moreover, $R_d > R_{\mathrm{esc}}(|c|)$ implies $f_c^{-1}(D) \subset \Int(D)$, so $\psi_m(D) \subset \Int(D)$. Finally, $|b_j| = 2|c|\sin(\pi j/q) \ge 2|c|s_q > 2R_d$ for $1 \le j \le q - 1$, so $\overline{B}(0, R_d) \cap \overline{B}(b_j, R_d) = \emptyset$; equivalently, for $w \in D$ and $z \in f_c^{-1}(w)$, $|c + \zeta_q^j(w - c)| = |w - b_{q-j}| \ge |b_{q-j}| - R_d > R_d$ for all $1 \le j \le q - 1$.
+\end{proof}
+
+\begin{lemma}[Bowen parameter and IFS pressure]\label{lem:bowen}
+Assume $|c| > C_{\mathrm{IFS}}(p, q)$, and let
+\[
+  P(t) := \lim_{n \to \infty} \frac{1}{n}\log \sum_{|\mathbf{m}|=n} \|\psi_{\mathbf{m}}'\|_{D}^t
+\]
+be the pressure of the inverse IFS $\{\psi_0, \dots, \psi_{p-1}\}$ on $D$. Then $J_c$ is a LEO hyperbolic repeller for $f_c$, the $\C^2$-extension $\mathcal{J}(f_c)$ of \cite{SiPAMS} projects homeomorphically onto $J_c$, and Siqueira's Bowen parameter $t_c$ coincides with the unique zero $t_*$ of $P$. More precisely, $P_{\mathcal{J}}(t\phi_c) = P(t)$ for every $t > 0$.
+\end{lemma}
+
+\begin{proof}
+The Schwarz--Pick estimate in the proof of Theorem~\ref{thm:global}(3), which uses only Lemma~\ref{lem:ifs-sep}, gives $C > 0$ and $\lambda > 1$ such that $|(f_c^n)'(z)| \ge C\lambda^n$ for every $z \in J_c$ and $n \ge 1$. Since $C_{\mathrm{IFS}}(p, q) \ge C_{\max}(p, q)$, Theorem~\ref{thm:global}(2) gives $0 \notin K_c = J_c$, so $J_c \subset \C^*$. Together with $f_c^{-1}(J_c) = J_c$ and the conjugacy of $f_c|_{J_c}$ to the full shift, this makes $J_c$ a LEO hyperbolic repeller in the sense of \cite[Definitions~2.2 and~2.4]{SiPAMS}.
+
+By Lemma~\ref{lem:ifs-sep}(3), each $z \in J_c$ has exactly one image $f_c(z)$ in $D$. By \cite[Remark~3.2]{SiPAMS}, the map $x \mapsto (\pi\mathbf{f}_c^n(x))_{n \ge 0}$ is a homeomorphism from $\mathcal{J}(f_c)$ onto the space of forward orbits in $J_c$. If $x, y \in \mathcal{J}(f_c)$ have the same projection $z_0 \in J_c$, then their projected orbits $(z_j)$ and $(z_j')$ satisfy $z_0 = z_0'$ and, inductively, $z_{j+1} = z_{j+1}'$; hence $x = y$. Thus the projection $\pi : \mathcal{J}(f_c) \to J_c$ is a continuous bijection from a compact space onto a Hausdorff space, hence a homeomorphism, and it conjugates $\mathbf{f}_c$ to the shift.
+
+Siqueira's potential \cite[(3.1)]{SiPAMS} is
+\[
+  \phi_c(x) = -\log\Bigl|\frac{p(z_1 - z_0)}{qz_0}\Bigr| = -\log|f_c'(z_0)|,
+\]
+so $\phi_c \circ \pi^{-1} = -\log|f_c'|$ on $J_c$ and $P_{\mathcal{J}}(t\phi_c) = P_{J_c}(-t\log|f_c'|)$. On the full shift, the latter pressure is
+\[
+  \lim_{n \to \infty} \frac{1}{n}\log \sum_{|\mathbf{m}|=n} \sup_{z \in \psi_{\mathbf{m}}(D)} \bigl|\psi_{\mathbf{m}}'(f_c^n z)\bigr|^t
+  = \lim_{n \to \infty} \frac{1}{n}\log \sum_{|\mathbf{m}|=n} \|\psi_{\mathbf{m}}'\|_{D}^t = P(t),
+\]
+because $(f_c^n)'(z)^{-1} = \psi_{\mathbf{m}}'(f_c^n z)$ for $z \in \psi_{\mathbf{m}}(D)$ and $f_c^n$ maps $\psi_{\mathbf{m}}(D)$ homeomorphically onto $D$. Both pressure functions are continuous and strictly decreasing with a unique zero, and $P_{\mathcal{J}}(0) = P(0) = \log p$; therefore $t_c = t_*$.
+\end{proof}
+
+\begin{lemma}[Negative area pressure]\label{lem:area-pressure}
+Assume $|c| > C_{\mathrm{IFS}}(p, q)$, and let $P$ and $t_*$ be as in Lemma~\ref{lem:bowen}. Then $P(2) < 0$. Consequently $t_c = t_* < 2$ and $\Ltwo(K_c) = 0$.
+\end{lemma}
+
+\begin{proof}
+The pressure $P$ is continuous and strictly decreasing, $P(0) = \log p > 0$, and $P(t) \to -\infty$ as $t \to \infty$; let $t_*$ be its unique zero. By the Bowen formula for strongly separated conformal IFS \cite[Ch.~4]{PU}, $t_* = \dimH J_c$, so $t_* \le 2$ because $J_c \subset \C$. Hence $P(2) \le 0$.
+
+Assume for contradiction that $P(2) = 0$. Then $t_* = 2$. Strong separation and bounded distortion for the inverse IFS, established in Lemma~\ref{lem:ifs-sep}, together with the conjugacy of $f_c|_{J_c}$ to the full shift, are the hypotheses under which the Ruelle--Perron--Frobenius theory of \cite[Ch.~4]{PU} supplies an equilibrium state. Let $\mu$ be that state for the potential $-2\log|f_c'|$ on $J_c$. Since $P(2)=0$, its Jacobian with respect to $f_c$ is $e^{P(2)}|f_c'|^2 = |f_c'|^2$; equivalently, for every inverse branch $\psi_m$, the Jacobian of $\psi_m$ with respect to $\mu$ is $|(f_c\circ\psi_m)'|^{-2} = |\psi_m'|^2$. Thus $\mu$ is a probability measure, positive on every cylinder $\psi_{\mathbf{m}}(D)$, invariant under $f_c$, and satisfies
+\begin{equation}\label{eq:jacobian-two}
+  \mu(\psi_m(A)) = \int_A |\psi_m'(w)|^2\,d\mu(w)
+\end{equation}
+for every Borel set $A \subset J_c$ and every $m \in \{0, \dots, p-1\}$. For Borel $B \subset J_c$, the sets $\psi_m(B)$ are disjoint and $f_c^{-1}(B) = \bigcup_{m=0}^{p-1}\psi_m(B)$; hence
+\[
+  \mu(B) = \mu(f_c^{-1}(B)) = \sum_{m=0}^{p-1} \mu(\psi_m(B)) = \int_B \sum_{m=0}^{p-1} |\psi_m'(w)|^2\,d\mu(w).
+\]
+Thus $\sum_{m=0}^{p-1} |\psi_m'(w)|^2 = 1$ for $\mu$-a.e. $w \in J_c$. Since $|\psi_m'(w)| = \frac{q}{p}|w-c|^{-(p-q)/p}$ for every $m$, this gives
+\[
+  p\Bigl(\frac{q}{p}\Bigr)^2 |w-c|^{-\frac{2(p-q)}{p}} = 1,
+  \qquad\text{that is,}\qquad
+  |w-c| = d_* := \Bigl(\frac{q}{\sqrt p}\Bigr)^{\frac{p}{p-q}}
+\]
+for $\mu$-a.e. $w \in J_c$. Every cylinder has positive $\mu$-measure, and the cylinders have diameters tending to zero; since the circle $\{|w-c| = d_*\}$ is closed, it follows that $J_c \subset \{|w-c| = d_*\}$. Therefore $\dimH J_c \le 1$, contradicting $\dimH J_c = t_* = 2$. Hence $P(2) < 0$, and the strict monotonicity of $P$ gives $t_* < 2$. Finally, $\Ltwo(K_c) = 0$ because $\dimH K_c = t_c = t_* < 2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:global}(3)]
+Let $D' = B(0, R_d')$ and $D = \overline{B}(0, R_d)$ as in Lemma~\ref{lem:ifs-sep}. Because each $\psi_m : D' \to D'$ maps $D'$ into a proper subsector of $\Int(D) \Subset D'$, the Schwarz--Pick lemma implies that every $\psi_m$ is a uniform strict contraction on $D$ with respect to the Poincar\'e metric $\rho_{D'}$ of $D'$. Since $\rho_{D'}$ is bi-Lipschitz equivalent to the Euclidean metric on the compact set $D$, there exist $C_1 > 0$ and $\theta \in (0, 1)$ such that $\diam(\psi_{\mathbf{m}}(D)) \le C_1 \theta^n$ for every word $\mathbf{m} \in \{0, \dots, p - 1\}^n$.
+
+Because $K_c = \bigcap_{n \ge 0} f_c^{-n}(D)$ and $f_c^{-n}(D) = \bigcup_{|\mathbf{m}| = n} \psi_{\mathbf{m}}(D)$ is a disjoint union of $p^n$ compact topological disks of diameters $O(\theta^n)$, $K_c$ is a totally disconnected Cantor set homeomorphic to $\Sigma_p^+ = \{0, \dots, p - 1\}^{\mathbb{N}}$. Moreover, every cylinder $\psi_{\mathbf{m}}(D)$ contains a fixed point of $\psi_{\mathbf{m}}$, which is a repelling periodic point of $f_c$ (with multiplier $\ge \theta^{-n}$ in $\rho_{D'}$), so $J_c = K_c$.
+
+By Koebe's distortion theorem on $D \Subset D'$, the conformal iterated function system $\{\psi_0, \dots, \psi_{p-1}\}$ satisfies the bounded-distortion and strong-separation conditions (cf.\ \cite{Fa,PU}). The pressure $P(t)$ of Lemma~\ref{lem:bowen} is strictly decreasing and continuous from $P(0) = \log p > 0$ to $-\infty$, with a unique zero $t_* \in (0, \infty)$, and Lemma~\ref{lem:bowen} identifies it with Siqueira's Bowen parameter: $t_* = t_c$. By standard thermodynamic formalism for strongly separated conformal IFS (see \cite{Fa,PU}), $\dimH J_c = \dimP J_c = \dimB J_c = t_c$ with $0 < \mathcal{H}^{t_c}(J_c) < \infty$. Lemma~\ref{lem:area-pressure} gives $P(2) < 0$, hence $t_c < 2$; consequently $\Ltwo(K_c) = 0$.
+\end{proof}
+
+\begin{remark}[Scope of the threshold $C_{\mathrm{IFS}}$]\label{rem:cifs-scope}
+The constant $C_{\mathrm{IFS}}(p,q)$ is exact for the \emph{centered-disk}
+criterion: it is the infimum of $|c|$ for which a single forward-invariant disk
+$\overline{B}(0,R)$ has $p$ pairwise disjoint inverse images. It is not asserted
+to be the sharp threshold for strong separation of the actual attractor
+$K_c$; strong separation may occur below $C_{\mathrm{IFS}}(p,q)$ for $q\ge3$.
+The theorem uses $C_{\mathrm{IFS}}$ only as a sufficient exterior threshold.
+\end{remark}
+
+\begin{remark}[Hyperbolic, not Euclidean, contraction]\label{rem:hyperbolic}
+The contraction in the proof is in the Poincar\'e metric of $D'$, not in the
+Euclidean metric. For $q=2$ and $|c|$ close to $C_{\mathrm{IFS}}(p,2)$, the
+Euclidean supremum $\sup_{w\in D}|\psi_m'(w)|$ can exceed $1$ near
+$w=R_d$; no global Euclidean derivative bound is claimed. The Schwarz--Pick
+step is essential and supplies the uniform diameter contraction used in the
+pressure argument.
+\end{remark}
+
+\section{Zone 3 Super-Unit Dust, Zone 4, and Large-\texorpdfstring{$|c|$}{|c|} Asymptotics}\label{sec:asymp}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig2_cantor_sectors_32.pdf}
+  \caption{(a)~Overlap-free Cantor disk $D = \overline{B}(0, 4.33)$, reflected escaping disk $2c - D$, and three strongly separated $\frac{2\pi}{3}$-sector cylinders at $(3, 2)$, $c = 4.65$. (b)~Certified dimension brackets at $c = 4.65$ (Zone~3) and $c = 12.0$ (Zone~4) compared with the leading asymptote of Theorem~\ref{thm:global}(4).}
+  \label{fig:cantor}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:global}(4)]
+Assume $|c| > C_{\mathrm{IFS}}(p, q)$ and choose $R_d \in (R_{\mathrm{esc}}(|c|), |c|\sin(\pi/q))$ close to $R_{\mathrm{esc}}(|c|)$. On $D = \overline{B}(0, R_d)$, every branch $\psi_m$ has derivative $|\psi_m'(w)| = \frac{q}{p}|w - c|^{-(p-q)/p}$, so
+\begin{equation}\label{eq:deriv-sandwich}
+  \frac{q}{p}\bigl(|c| + R_d\bigr)^{-\frac{p-q}{p}} \le |\psi_m'(w)| \le \frac{q}{p}\bigl(|c| - R_d\bigr)^{-\frac{p-q}{p}} \qquad (\forall\, w \in D).
+\end{equation}
+If $|c| - R_{\mathrm{esc}}(|c|) > q^{p/(p-q)}$, choosing $R_d$ slightly above $R_{\mathrm{esc}}(|c|)$ keeps $|c| - R_d > q^{p/(p-q)}$, so $|\psi_m'(w)| < \frac{q}{p} \cdot \frac{1}{q} = \frac{1}{p}$ on $D$. Thus $\sum_{m=0}^{p-1} \|\psi_m'\|_D^1 < p \cdot \frac{1}{p} = 1$, forcing $P(1) < 0$ and hence $\dimH J_c = \dimB J_c = t_c < 1$.
+
+For $|c| \to \infty$, solving $R^{p/q} - R = |c|$ gives $R_{\mathrm{esc}}(|c|) = |c|^{q/p} + O(|c|^{(2q-p)/p}) = o(|c|)$ since $q < p$. Setting $R_d = R_{\mathrm{esc}}(|c|) + |c|^{-1}$, (\ref{eq:deriv-sandwich}) gives
+\[
+  \log|\psi_m'(w)| = -\frac{p - q}{p}\log|c| - \log\frac{p}{q} + O\bigl(|c|^{-(p-q)/p}\bigr)
+\]
+uniformly on $D$. Summing over $p^n$ words of length $n$ in $P(t_c) = 0$ yields
+\[
+  \log p - t_c\Bigl(\frac{p - q}{p}\log|c| + \log\frac{p}{q} + O\bigl(|c|^{-(p-q)/p}\bigr)\Bigr) = 0,
+\]
+and solving for $t_c = \dimH J_c = \dimB J_c$ gives the stated asymptotic formula.
+\end{proof}
+
+\begin{proposition}[Closed-form exterior dimension sandwich]\label{prop:dim-sandwich}
+For every coprime $p > q \ge 2$ and every $|c| > C_{\mathrm{IFS}}(p, q)$ satisfying $|c| - R_{\mathrm{esc}}(|c|) > (q/p)^{\frac{p}{p - q}}$ (so $|\psi_m'| < 1$ on $D = \overline{B}(0, R_{\mathrm{esc}}(|c|) + \varepsilon)$ for small $\varepsilon > 0$),
+\begin{multline*}
+  \frac{p\log p}{(p - q)\log(|c| + R_{\mathrm{esc}}(|c|)) + p\log(p/q)}
+  \le \dimH J_c = \dimP J_c = \dimB J_c \\
+  \le \frac{p\log p}{(p - q)\log(|c| - R_{\mathrm{esc}}(|c|)) + p\log(p/q)}.
+\end{multline*}
+\end{proposition}
+
+\begin{proof}
+Letting $R_d \downarrow R_{\mathrm{esc}}(|c|)$ in~(\ref{eq:deriv-sandwich}), every cylinder of length $n$ has $\frac{q}{p}(|c| + R_d)^{-(p-q)/p} \le |\psi_m'(w)| \le \frac{q}{p}(|c| - R_d)^{-(p-q)/p}$ on $D$. Setting the $p^n$-term pressure sums $p^n (\frac{q}{p})^{t}(|c| \pm R_d)^{-\frac{p-q}{p}t}$ equal to $1$ and letting $R_d \downarrow R_{\mathrm{esc}}(|c|)$ bounds $t_c = \dimH J_c = \dimP J_c = \dimB J_c$ between the two stated closed-form expressions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cantor-cert}]
+For each of the parameter triples $((3,2), 4.65)$, $((3,2), 12.0)$, $((5,2), 2.10)$, and $((3,2), \pm 8.0)$, we verify $|c| > C_{\mathrm{IFS}}(p, q)$ and choose $R_d \in (R_{\mathrm{esc}}(|c|), |c|)$ as in Table~\ref{tab:cantor}. On $D = \overline{B}(0, R_d)$ with real $c > 0$, writing $w - c = -(c - w)$ with $\operatorname{Re}(c - w) > 0$ gives the $p$ univalent branches $\psi_m(w) = \omega_p^m e^{i\pi q/p}(c - w)^{q/p}_{\mathrm{prin}}$, whereas for $c < 0$ we use $\psi_m(w) = \omega_p^m (w - c)^{q/p}_{\mathrm{prin}}$ with $\operatorname{Re}(w - c) > 0$ (absorbed into the $\mu_p$-cyclic factor $\omega_p^m$). By Lemma~\ref{lem:ifs-sep} and Theorem~\ref{thm:global}(3), $K_c = J_c$ is a strongly separated Cantor set with $\dimH K_c = \dimB K_c = t_c$. For~(1)--(3), set $V_a := \psi_a(D)$ and define the $p \times p$ matrices
+\begin{gather*}
+  B_{\mathrm{lo}}(s)_{a,b} := \Bigl(\frac{q}{p}\Bigl(\max_{w \in \partial V_a} |w - c|\Bigr)^{-\frac{p-q}{p}}\Bigr)^s, \\
+  B_{\mathrm{hi}}(s)_{a,b} := \Bigl(\frac{q}{p}\Bigl(\min_{w \in \partial V_a} |w - c|\Bigr)^{-\frac{p-q}{p}}\Bigr)^s,
+\end{gather*}
+whose extrema over $V_a$ are attained on $\partial V_a = \psi_a(\partial D)$ by the maximum and minimum modulus principles since $V_a \subset D$ and $c \notin D$. By bounded Koebe distortion on $D \Subset D'$ and the chain-rule factorization $|(\psi_{m_0}\circ\dots\circ\psi_{m_n})'(u)| = |\psi_{m_{n-1}}'(z_n)|\,|\psi_{m_n}'(u)|\prod_{r=0}^{n-2}|\psi_{m_r}'(z_{r+1})|$ ($z_{r+1} \in \psi_{m_{r+1}}(V_{m_{r+2}})$), Collatz--Wielandt gives $\min_a (B_{\mathrm{lo}}(s_{\mathrm{lo}})v)_a / v_a > 1 \implies \rho(B_{\mathrm{lo}}(s_{\mathrm{lo}})) > 1 \implies P(s_{\mathrm{lo}}) > 0 \implies t_c > s_{\mathrm{lo}}$ and $\max_a (B_{\mathrm{hi}}(s_{\mathrm{hi}})w)_a / w_a < 1 \implies \rho(B_{\mathrm{hi}}(s_{\mathrm{hi}})) < 1 \implies P(s_{\mathrm{hi}}) < 0 \implies t_c < s_{\mathrm{hi}}$. For~(4) at $((3, 2), \pm 8.0)$ with $R_d = 5.90$, we refine to the $81$-state depth-$4$ cylinder graph $\mathbf{a} = (a_0, a_1, a_2, a_3) \in \{0, 1, 2\}^4 \to (b, a_0, a_1, a_2)$ with $V_{\mathbf{a}} = \psi_{a_0}\circ\psi_{a_1}\circ\psi_{a_2}\circ\psi_{a_3}(D)$ and transition weights $\frac{2}{3}(\max/\min_{w \in \partial V_{\mathbf{a}}} |w - c|)^{-1/3}$. Appendix~\ref{app:num} certifies all four enclosures in $50$-digit \texttt{Arb} arithmetic.
+\end{proof}
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}cccccccc@{}}
+    \toprule
+    $(p, q)$ & $c$ & $C_{\mathrm{IFS}}$ & $R_{\mathrm{esc}}(|c|)$ & $R_d$ & $\sup |\psi_m'|$ & Certified $\dimH K_c = \dimB K_c$ & Zone \\
+    \midrule
+    $(3, 2)$ & $4.65$ & $4.000000$ & $4.315772$ & $4.33$ & $\le 0.974673$ & $[1.09,\, 1.42]$ & Zone 3 \\
+    $(3, 2)$ & $12.0$ & $4.000000$ & $7.160380$ & $7.40$ & $\le 0.400857$ & $[0.75,\, 0.96]$ & Zone 4 \\
+    $(5, 2)$ & $2.10$ & $1.587401$ & $1.706998$ & $1.83$ & $\le 0.877489$ & $[1.05,\, 1.65]$ & Zone 3 \\
+    $(3, 2)$ & $+8.00$ & $4.000000$ & $5.735348$ & $5.90$ & $\le 0.520693$ & $\ge 1.008$ & Zone 3 \\
+    $(3, 2)$ & $-8.00$ & $4.000000$ & $5.735348$ & $5.90$ & $\le 0.520693$ & $\le 0.998$ & Zone 4 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Certified Cantor Julia sets across Zones 3 and 4 from Appendix~\ref{app:num}.}
+  \label{tab:cantor}
+\end{table}
+
+\section*{Outlook and open problems}
+The four-zone picture is complete at the level of the explicit thresholds, but
+several quantitative questions remain: the exact dimension inside Zones~3
+and~4 beyond the Bowen equality, the sharpness of the certified brackets, the
+behavior at the horizon parameters when the critical orbit is not
+preperiodic, and the analogous architecture for non-autonomous sequences.
+The $(4,3)$ resonance is included as an exact-rational benchmark; extending
+the same certificate to other \((p,q)\) is open.
+
+\appendix
+\section{50-Digit Outward-Rounded Interval Certification}\label{app:num}
+
+All enclosures are verified in \texttt{verify\_phase\_transitions.py} using \texttt{python-flint} (\texttt{Arb}/\texttt{Acb}, \texttt{ctx.dps = 50}), subdividing $\partial B(0, R_d)$ into $1{,}200$ interval arcs with $\operatorname{Re}(c - w) > 0$. An independent annular-sector cover in \texttt{verify\_phase\_sharpening.py} sharpens items~(1)--(3); see Remark~\ref{rem:sharp}.
+\begin{enumerate}
+  \item $(3, 2)$, $c = 4.65$: $R(4.65) \approx 4.315772 < 4.33 < 4.65$, $\max|\psi_m| \le 4.323498 < 4.33$, $\sup|\psi_m'| \le 0.974673 < 1$; Collatz--Wielandt min ratio $\ge 1.072231 > 1$ at $s = 1.09$, max ratio $\le 0.997665 < 1$ at $s = 1.42$.
+  \item $(3, 2)$, $c = 12.0$: $R(12.0) \approx 7.160380 < 7.40 < 12.0$, $\max|\psi_m| \le 7.224131 < 7.40$, $\sup|\psi_m'| \le 0.400857 < 1$; min ratio $\ge 1.184935 > 1$ at $s = 0.75$, max ratio $\le 0.952951 < 1$ at $s = 0.96$.
+  \item $(5, 2)$, $c = 2.10$: $R(2.10) \approx 1.706998 < 1.83 < 2.10$, $\max|\psi_m| \le 1.729653 < 1.83$, $\sup|\psi_m'| \le 0.877489 < 1$; min ratio $\ge 1.207522 > 1$ at $s = 1.05$, max ratio $\le 0.699850 < 1$ at $s = 1.65$.
+  \item Equiradial $(3, 2)$ at $|c| = 8.0$: $R(8.0) \approx 5.735348 < R_d = 5.90 < 8.0$, $81$-state depth-$4$ cylinder matrices ($240$ boundary arcs on $\partial B(0, 5.90)$): at $c = +8.0$, min ratio $\ge 1.011864 > 1$ at $s = 1.008$; at $c = -8.0$, max ratio $\le 0.998938 < 1$ at $s = 0.998$.
+  \item Benchmark thresholds $(c_{\mathrm{sn}}, C_{\max}, C_{\mathrm{IFS}})$: $(3,2) \mapsto (0.148148, 4, 4)$; $(5,2) \mapsto (0.325730, 1.587401, 1.587401)$; $(4,3) \mapsto (0.105469, 8, 11.551280)$; $(5,3) \mapsto (0.185903, 2.828427, 3.652160)$; $(7,4) \mapsto (0.203223, 2.519842, 4.580180)$; $(8,3) \mapsto (0.346975, 1.515717, 1.830213)$.
+  \item Exact-rational \((4,3)\) certificate. The verifier \path{certify_43_cone_rational.py} uses only \texttt{Fraction}/integer arithmetic. With
+  \[
+    h(w)=|w+8|^{-3/4}+\frac45|w-8|^{-3/4},
+    \qquad D=B(0,161/20),
+  \]
+  and the cone-metric transfer operator
+  \[
+    (\mathcal L_t h)(w)=\sum_{j=0}^{3}|\psi_j'(w)|^t h(\psi_j(w)),
+  \]
+  it certifies
+  \[
+    \mathcal L_2 h\le \frac{39}{40}h,
+    \qquad
+    \mathcal L_{49/25}h\le \frac{499}{500}h
+  \]
+  on \(D\) (\(4212\) accepted/\(310\) pruned and \(7408\) accepted/\(630\) pruned boxes, depth \(11\)). Consequently
+  \[
+    \Ltwo(K_{-8})=0,
+    \qquad
+    \dimH K_{-8}\le 1.96.
+  \]
+  The lower bound \(1.20\) is the \(3\times3\) certificate in \path{certify_43_rational.py}.
+\end{enumerate}
+
+\section*{Declarations}
+
+\subsection*{AI-use disclosure}
+AI research assistants were used for LaTeX drafting, editorial
+restructuring, and verification scripting. The author selected the research
+problem, is responsible for every mathematical claim in the final text,
+reviewed the interval and exact-rational certificates reported here, and
+approved this version. No AI system is an author, and none is accountable for
+the content.
+
+\subsection*{Data and code availability}
+The ancillary directory \path{code/} contains the 50-digit \texttt{Arb}
+verifier \path{verify_phase_transitions.py} together with its transcript
+\path{verify_phase_transitions.out}, the annular-sector sharpening
+\path{verify_phase_sharpening.py} with its transcript
+\path{verify_phase_sharpening.out}, and the figure generator
+\path{generate_phase_figures.py}. The figures are included in \path{figures/}
+as \path{fig1_global_phase_atlas.pdf} and \path{fig2_cantor_sectors_32.pdf}.
+The two verifiers require Python~3 and \texttt{python-flint}; the sharpening
+verifier also uses NumPy, and the figure generator uses NumPy and Matplotlib. The exact-rational $(4,3)$
+verifiers of Theorem~\ref{thm:43-rational}, \path{certify_43_rational.py} and
+\path{certify_43_cone_rational.py}, are included in the \path{code/}
+directory.
+
+\subsection*{Funding}
+None.
+
+\subsection*{Conflict of interest}
+The author declares no competing interests.
+
+\begin{thebibliography}{99}
+\bibitem{Fa} K.~Falconer, \emph{Fractal Geometry: Mathematical Foundations and Applications}, 3rd ed., Wiley, 2014.
+\bibitem{PU} F.~Przytycki and M.~Urba\'nski, \emph{Conformal Fractals: Ergodic Theory Methods}, Cambridge Univ.\ Press, 2010.
+\bibitem{SiETDS} C.~Siqueira, \emph{Dynamics of hyperbolic correspondences}, Ergodic Theory Dynam.\ Systems \textbf{42} (2022), no.~8, 2661--2692.
+\bibitem{SiPAMS} C.~Siqueira, \emph{Hausdorff dimension of Julia sets of unicritical correspondences}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{151} (2023), no.~2, 633--645.
+\bibitem{SiSim} C.~Siqueira, \emph{Similarity between the Multibrot set and the Julia set of correspondences at Misiurewicz points}, arXiv:2509.07266 (2025).
+\bibitem{SiMis} C.~Siqueira, \emph{Misiurewicz points and subhyperbolicity in unicritical algebraic correspondences}, arXiv:2509.05682v2 (March 2026).
+\end{thebibliography}
+
+\end{document}

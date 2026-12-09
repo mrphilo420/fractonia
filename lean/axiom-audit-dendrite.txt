@@ -1,0 +1,4 @@
+'Fractonia.Topology.IsDendrite.subset_of_isArcBetween_of_isPreconnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fractonia.Topology.IsDendrite.isPreconnected_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fractonia.Topology.IsDendrite.isConnected_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fractonia.Topology.IsDendrite.isContinuum_inter' depends on axioms: [propext, Classical.choice, Quot.sound]

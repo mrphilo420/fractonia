@@ -1,0 +1,29 @@
+family size 3566 prefix-free (outer-first): True
+  nodes 400, 3s, certified 375
+  nodes 500, 4s, certified 473
+  nodes 800, 7s, certified 762
+  nodes 1000, 9s, certified 953
+  nodes 1100, 10s, certified 1049
+  nodes 1300, 11s, certified 1240
+  nodes 1500, 13s, certified 1435
+  nodes 1600, 14s, certified 1532
+  nodes 2100, 18s, certified 1982
+  nodes 2200, 19s, certified 2078
+  nodes 2300, 20s, certified 2176
+  nodes 2400, 21s, certified 2275
+  nodes 2500, 22s, certified 2371
+  nodes 2600, 23s, certified 2470
+  nodes 2700, 24s, certified 2569
+  nodes 2900, 25s, certified 2749
+  nodes 3200, 28s, certified 3025
+  nodes 3500, 30s, certified 3275
+certified 3566 failed 0 []
+prefix-free after dropping failures: True
+ t=1.0: certified sum b_lo^t = 4.10847  > 1 : True
+ t=1.05: certified sum b_lo^t = 2.98100  > 1 : True
+ t=1.1: certified sum b_lo^t = 2.16649  > 1 : True
+ t=1.15: certified sum b_lo^t = 1.57710  > 1 : True
+ t=1.2: certified sum b_lo^t = 1.14990  > 1 : True
+ t=1.22: certified sum b_lo^t = 1.01385  > 1 : True
+max a_up: 0.022910590055907138  min margin: 0.005478956699984048
+wrote certified_family_cert.pkl

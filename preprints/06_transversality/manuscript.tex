@@ -1,0 +1,840 @@
+%% AMS amsart manuscript
+%% "Transversality for unicritical correspondences at Misiurewicz points:
+%%  a p-adic proof for coprime exponents".
+%% Compiles with amsart + amsplain.bst + sn-bibliography.bib.
+
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,citecolor=blue!55!black,
+  pdftitle={Transversality for unicritical correspondences at Misiurewicz points: a p-adic proof for coprime exponents},
+  pdfauthor={Marco C. Mandap}}
+
+\raggedbottom\sloppy\emergencystretch=3em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\fc}{\mathbf{f}_{c}}
+\newcommand{\pp}{\mathfrak{p}}
+\newcommand{\cs}{c_{\star}}
+
+\title[Transversality for unicritical correspondences]{Transversality for unicritical correspondences at Misiurewicz points: a \(p\)-adic proof for coprime exponents}
+
+\author{Marco C. Mandap}
+\address{Mathematics Department, College of Science, Bulacan State University, Guinhawa, City of Malolos, Bulacan 3000, Philippines}
+\email{marco.mandap@bulsu.edu.ph}
+\subjclass[2020]{Primary 37F10; Secondary 37F05, 11S15}
+\date{9 December 2026}
+
+\keywords{unicritical correspondences, Misiurewicz points, transversality, \(p\)-adic valuations, cyclotomic fields}
+
+\begin{document}
+
+\begin{abstract}
+For coprime integers \(p>q\ge2\), the correspondence
+\(\fc(z)=\{w\in\C:(w-c)^{q}=z^{p}\}\) is the multivalued form of
+\(z^{p/q}+c\). Siqueira introduced a transversality condition
+\(w'(a)\ne0\) at a Misiurewicz parameter \(a\), proved it for the reducible
+\((4,2)\) correspondence, and left the general \((p,q)\) case open. We prove
+it for every coprime \(p>q\ge2\), every minimal preperiod, and every exact
+cycle length. The proof is elementary: the critical orbit is integral at
+every prime over \(p\); the branch derivatives are divisible by \(p\); the
+cycle seam contributes a nontrivial \(p\)-th root of unity \(\eta\); and a
+cyclotomic prime makes \(v(\eta-1)<v(p)\). The transversality derivative is
+then first order in \(\eta-1\),
+\[
+  v(w'(a))=v(D_\ell)+v(\eta-1)>0.
+\]
+The natural \((\eta-1)^{2}\) unit factorization is false; we give an exact
+degenerate counterexample and identify the correct first-order mechanism.
+The general non-coprime cases remain open; the first \((2q,q)\) family, with
+preperiod two and cycle length one, is proved in
+Section~\ref{sec:scope}. Arb-certified examples and exact elimination data
+are included.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Siqueira's theory of unicritical algebraic correspondences supplies a Julia
+set, a filled Julia set, a canonical orbifold at Misiurewicz parameters, and a
+uniform expansion on a neighborhood of the Julia set
+\cite{Siqueira2022,Siqueira2023,Siqueira2025b}. The remaining hypothesis in
+the similarity theorem of \cite{Siqueira2025a} is a transversality condition
+at the Misiurewicz parameter. Siqueira proved that condition for the
+reducible \((4,2)\) correspondence
+\(\langle z^{2}+c,-z^{2}+c\rangle\) and left the general \((p,q)\) case open,
+with experimental evidence and small copies of the Multibrot set accumulating
+at every Misiurewicz parameter \cite[Section~1.5]{Siqueira2025a}.
+
+This paper proves the condition for every coprime pair.
+
+\begin{theorem}\label{thm:main}
+Let \(p>q\ge2\) be coprime, and let \(a\) be a Misiurewicz parameter of
+\[
+  \fc(z)=\{w\in\C:(w-c)^{q}=z^{p}\},
+\]
+with minimal preperiod \(\ell\ge1\) and exact cycle length \(n\ge1\). Then
+Siqueira's transversality condition holds at \(a\):
+\[
+  w'(a)\ne0.
+\]
+Equivalently, \(\xi'(a)\ne1\): the Misiurewicz curve is not tangent to the
+critical-value curve.
+\end{theorem}
+
+The proof occupies Section~\ref{sec:valuation}. It has four inputs. First,
+the critical orbit is integral at every prime over \(p\); the integrality is
+forced by the dynamics of the valuation, not by monicity of an elimination
+polynomial. Second, the branch derivatives
+\(D_j=r(z_j-a)/z_{j-1}\) are divisible by \(p\). Third, the cycle seam
+contributes a nontrivial \(p\)-th root of unity
+\(\eta=z_{\ell+n-1}/z_{\ell-1}\). Fourth, a cyclotomic prime makes
+\(\eta-1\) smaller than \(p\). The transversality derivative then factors as
+\[
+  w'(a)=\frac{D_\ell}{\eta}\bigl(V_{\ell+n-1}-\eta V_{\ell-1}\bigr),
+\]
+and the leading term \(1-\eta\) cannot cancel the \(p\)-adic unit part. The
+result is first order in \(\eta-1\), not second order.
+
+The naive route, which factors \((\eta-1)^{2}\) and proves the cofactor is a
+unit, is false. In the minimal two-step case the cofactor is
+\(r(r-1)/\eta\), which has positive valuation at \(p\). For longer preperiods
+there is no algebraic factorization at all; Section~\ref{sec:naive} gives an
+exact degenerate \((3,2)\) counterexample. The correct statement is the
+first-order valuation above.
+
+The polynomial analogue of transversality is obtained from generalized
+dynatomic polynomials and their discriminants \cite{HutzTowsley2015}. For
+correspondences, no such polynomial is needed here: the valuation argument
+works directly on the orbit equations. The result extends the classical
+transversality of Douady--Hubbard \cite{DouadyHubbard1985} and Tan Lei
+\cite{Tan1990} to the unicritical correspondence family in the coprime case.
+
+Section~\ref{sec:setting} fixes notation and records the orbit-difference
+identity. Section~\ref{sec:seam} proves the seam factorization.
+Section~\ref{sec:valuation} proves Theorem~\ref{thm:main}.
+Section~\ref{sec:naive} refutes the \((\eta-1)^{2}\) factorization.
+Section~\ref{sec:scope} states the scope and the non-coprime cases.
+Section~\ref{sec:certified} records Arb-certified examples and exact
+elimination data. Section~\ref{sec:discussion} discusses consequences and open
+problems.
+
+\begin{remark}\label{rem:status}
+The theorem is proved by hand. The Arb/Acb certificates in
+Section~\ref{sec:certified} certify the explicit examples and the algebraic
+identities, not the general theorem. The algebraic valuation core (the seam
+factorization, orbit integrality, $v(D_j)\ge v(p)$, $V_j\equiv1\pmod{\mathfrak p}$,
+and the final nonvanishing) is formalized in Lean~4 in the
+\texttt{Transversality/} modules. The cyclotomic-prime lemma is proved by hand
+here and formalized in Lean, including its passage to the dynamical field. The
+theorem has not been peer-reviewed.
+\end{remark}
+
+\section{Setting}\label{sec:setting}
+
+\begin{definition}[Correspondence and orbit]\label{def:correspondence}
+For integers \(p>q\ge2\) and \(c\in\C\), let
+\[
+  \fc(z)=\bigl\{w\in\C:(w-c)^{q}=z^{p}\bigr\}.
+\]
+For \(z\ne0\) this set has \(q\) elements, the branches
+\(w=c+\zeta z^{p/q}\), \(\zeta^{q}=1\). A forward orbit is a sequence
+\((z_j)\) with \(z_{j+1}\in\fc(z_j)\).
+\end{definition}
+
+\begin{definition}[Misiurewicz point]\label{def:misiurewicz}
+A parameter \(a\in\C\) is a \emph{Misiurewicz point} if the critical point
+\(0\) has exactly one bounded forward orbit, and that orbit is strictly
+preperiodic.
+\end{definition}
+
+At a Misiurewicz parameter \(a\), the critical orbit has the form
+\[
+  0\longrightarrow a=z_0\longrightarrow z_1\longrightarrow\cdots
+  \longrightarrow z_\ell\longrightarrow\cdots\longrightarrow z_{\ell+n}=z_\ell,
+\]
+where \(\ell\ge1\) is the minimal preperiod and \(z_\ell,\dots,z_{\ell+n-1}\)
+is the repelling cycle of exact period \(n\). We fix branch labels
+\(\zeta_j^{q}=1\) with
+\[
+  z_j=a+\zeta_jz_{j-1}^{r},\qquad r=p/q,
+  \qquad j=1,\dots,\ell+n.
+\]
+Strict preperiodicity gives \(z_j\ne0\) for all \(j\ge0\): if \(z_j=0\)
+for some \(j\ge1\), the critical orbit returns to the critical point and
+\(0\) is periodic; \(a=0\) is the same degeneration. Also \(z_j\ne a\) for
+\(j\ge1\): if \(z_j=a\), then \(a\) is periodic, and since
+\(f_a^{-1}(a)=\{0\}\), the critical point \(0\) lies on the cycle, again
+contradicting strict preperiodicity \cite[Remark~3.1]{Siqueira2025a}. Hence
+every \(D_j\) below is nonzero and every fractional power \(z_{j-1}^{r}\) is
+holomorphic near \(a\).
+
+Siqueira's transversality function is
+\[
+  w(c)=h_c(g_c(c))-g_c(c),
+\]
+where
+\[
+  g_c=f_{\ell,c}\circ\cdots\circ f_{1,c},
+  \qquad
+  h_c=f_{\ell+n,c}\circ\cdots\circ f_{\ell+1,c},
+  \qquad
+  f_{j,c}(z)=c+\zeta_jz^{r}.
+\]
+The family satisfies the transversality condition at \(a\) if
+\(w'(a)\ne0\) \cite[Definition~3.1]{Siqueira2025a}.
+
+Writing \(\xi(c)\) for Siqueira's Misiurewicz point and \(\lambda\) for the
+multiplier of the repelling cycle, differentiating
+\(g_c(\xi(c))=z_\ell(c)\) and \(h_c(z_\ell(c))=z_\ell(c)\) gives
+\[
+  w'(a)=(1-\lambda)G_z\bigl(\xi'(a)-1\bigr),
+  \qquad
+  G_z=g_a'(\xi(a))=g_a'(a)=\prod_{j=1}^{\ell}D_j.
+\]
+Since \(1-\lambda\ne0\) (the cycle is repelling) and \(G_z\ne0\), the
+condition \(w'(a)\ne0\) is equivalent to \(\xi'(a)\ne1\). This is the
+non-tangency formulation used in the introduction.
+
+\begin{proposition}[Orbit difference]\label{prop:orbit-difference}
+Define
+\[
+  u_0(c)=c,\qquad u_j(c)=c+\zeta_ju_{j-1}(c)^{r}.
+\]
+Then \(u_j(a)=z_j\), and
+\[
+  w(c)=u_{\ell+n}(c)-u_\ell(c),
+  \qquad
+  w'(a)=V_{\ell+n}-V_\ell,
+\]
+where \(V_j=u_j'(a)\), \(V_0=1\), and
+\[
+  V_j=1+D_jV_{j-1},
+  \qquad
+  D_j=\zeta_jrz_{j-1}^{r-1}=\frac{r(z_j-a)}{z_{j-1}}.
+\]
+\end{proposition}
+
+\begin{proof}
+Since \(g_c(c)=u_\ell(c)\) and \(h_c(u_\ell(c))=u_{\ell+n}(c)\), the identity
+\(w(c)=u_{\ell+n}(c)-u_\ell(c)\) follows. Differentiating
+\(u_j(c)=c+\zeta_ju_{j-1}(c)^{r}\) at \(c=a\) gives the recursion, with
+\(D_j=\zeta_jrz_{j-1}^{r-1}\); the alternative form follows from
+\(z_j-a=\zeta_jz_{j-1}^{r}\).
+\end{proof}
+
+\section{The seam factor and the factorization}\label{sec:seam}
+
+Set
+\[
+  V_0=1,\qquad V_j=1+D_jV_{j-1}.
+\]
+The identity \(D_j=r(z_j-a)/z_{j-1}\) removes the fractional powers and the
+branch labels from every formula.
+
+\begin{lemma}[Seam]\label{lem:seam}
+There is a unique
+\[
+  \eta=\frac{z_{\ell+n-1}}{z_{\ell-1}}\in\mu_p
+\]
+with \(\eta\ne1\). Moreover,
+\[
+  D_{\ell+n}=\frac{D_\ell}{\eta}.
+\]
+\end{lemma}
+
+\begin{proof}
+From \(z_{\ell+n}=z_\ell\),
+\[
+  \zeta_{\ell+n}z_{\ell+n-1}^{r}=\zeta_\ell z_{\ell-1}^{r}
+  \ \Longrightarrow\
+  \Bigl(\frac{z_{\ell+n-1}}{z_{\ell-1}}\Bigr)^{p}=1.
+\]
+Hence \(\eta\in\mu_p\). If \(\eta=1\), then \(z_{\ell-1}=z_{\ell+n-1}\) lies
+on the cycle, so the preperiod is at most \(\ell-1\), contradicting
+minimality. Finally,
+\[
+  D_{\ell+n}=\frac{r(z_\ell-a)}{z_{\ell+n-1}}
+  =\frac{r(z_\ell-a)}{z_{\ell-1}}\cdot\frac{z_{\ell-1}}{z_{\ell+n-1}}
+  =\frac{D_\ell}{\eta}. \qedhere
+\]
+\end{proof}
+
+\begin{proposition}[Factorization]\label{prop:factorization}
+With \(\eta\) as in Lemma~\ref{lem:seam},
+\[
+  w'(a)=\frac{D_\ell}{\eta}\bigl(V_{\ell+n-1}-\eta V_{\ell-1}\bigr).
+  \tag{3.1}
+\]
+\end{proposition}
+
+\begin{proof}
+Using \(V_{\ell+n}=1+D_{\ell+n}V_{\ell+n-1}\) and
+\(V_\ell=1+D_\ell V_{\ell-1}\),
+\[
+  V_{\ell+n}-V_\ell
+  =D_{\ell+n}V_{\ell+n-1}-D_\ell V_{\ell-1}
+  =\frac{D_\ell}{\eta}\bigl(V_{\ell+n-1}-\eta V_{\ell-1}\bigr). \qedhere
+\]
+\end{proof}
+
+\section{The valuation proof}\label{sec:valuation}
+
+Let
+\[
+  K=\Q(a,z_1,\dots,z_{\ell+n-1},\zeta_1,\dots,\zeta_{\ell+n}).
+\]
+The Misiurewicz equations make \(a\) algebraic: eliminating the \(z_j\) from
+\((z_j-a)^{q}=z_{j-1}^{p}\), \(z_0=a\), \(z_{\ell+n}=z_\ell\), with fixed
+branch labels, gives a nonzero polynomial in \(a\) over \(\Z[\zeta_q]\).
+The elimination is not identically zero because
+\(w(c)=u_{\ell+n}(c)-u_\ell(c)\not\equiv0\): as \(c\to\infty\),
+\(u_j(c)\sim C_jc^{r^{j}}\) with \(C_j\ne0\), and \(r^{\ell+n}>r^{\ell}\), so
+the top term cannot cancel. Hence the elimination polynomial is nonzero and
+\(a\) is algebraic; in particular the closure equation has isolated roots.
+Thus \(K\) is a number field.
+
+Fix a prime \(\pp\mid p\) of \(K\) and normalize \(v(\pp)=1\); write
+\(v=v_{\pp}\).
+
+\subsection{Integrality of the orbit}
+
+\begin{lemma}[Integrality]\label{lem:integrality}
+\(v(a)\ge0\) and \(v(z_j)\ge0\) for \(j=0,\dots,\ell+n-1\).
+\end{lemma}
+
+\begin{proof}
+Suppose \(v(a)<0\). From \((z_j-a)^{q}=z_{j-1}^{p}\),
+\[
+  q\,v(z_j-a)=p\,v(z_{j-1}),
+  \qquad
+  v(z_j-a)=\frac pq\,v(z_{j-1}).
+\]
+For \(j=1\), \(v(z_1-a)=\frac pq v(a)<v(a)<0\), hence
+\(v(z_1)=\min(v(a),v(z_1-a))=\frac pq v(a)\). Inductively
+\[
+  v(z_j)=\Bigl(\frac pq\Bigr)^{j}v(a)<0,\qquad j=0,\dots,\ell+n.
+\]
+But \(z_{\ell+n}=z_\ell\), so
+\[
+  \Bigl(\frac pq\Bigr)^{\ell+n}v(a)=\Bigl(\frac pq\Bigr)^{\ell}v(a),
+\]
+impossible because \(v(a)\ne0\) and \(p\ne q\). Hence \(v(a)\ge0\). Then
+\(v(z_j-a)=\frac pq v(z_{j-1})\ge0\) by induction, and
+\(v(z_j)\ge\min(v(a),v(z_j-a))\ge0\).
+\end{proof}
+
+The only hypotheses used are \(p>q\) and the closure \(z_{\ell+n}=z_\ell\);
+coprimality enters only in Lemma~\ref{lem:small-derivatives}.
+
+\subsection{The branch derivatives are small}
+
+\begin{lemma}\label{lem:small-derivatives}
+At the chosen prime \(\pp\mid p\), for \(j=1,\dots,\ell+n\),
+\[
+  v(D_j)=v(p)+\frac{p-q}{q}\,v(z_{j-1})\ge v(p).
+\]
+\end{lemma}
+
+\begin{proof}
+Since \(D_j=r(z_j-a)/z_{j-1}\), \(v(r)=v(p)-v(q)=v(p)\) because \(\pp\mid p\)
+and \(\gcd(p,q)=1\), and \(v(z_j-a)=\frac pq v(z_{j-1})\). Hence
+\[
+  v(D_j)=v(p)+\frac pq v(z_{j-1})-v(z_{j-1})
+  =v(p)+\frac{p-q}{q}v(z_{j-1}).\]
+Lemma~\ref{lem:integrality} gives \(v(z_{j-1})\ge0\), and \(p>q\).
+\end{proof}
+
+\begin{lemma}\label{lem:unit}
+\(v(V_j-1)\ge v(p)\) for all \(j\ge0\). In particular
+\(V_j\equiv1\pmod{\pp}\) and \(V_j\ne0\).
+\end{lemma}
+
+\begin{proof}
+\(V_0=1\). If \(v(V_{j-1}-1)\ge v(p)\), then \(V_j-1=D_jV_{j-1}\) and
+\[
+  v(V_j-1)=v(D_j)+v(V_{j-1})\ge v(p)+0,
+\]
+because \(V_{j-1}=1+(V_{j-1}-1)\) is a unit.
+\end{proof}
+
+\subsection{A cyclotomic prime}
+
+\begin{lemma}\label{lem:prime}
+For every \(\eta\in\mu_p\setminus\{1\}\) there is a prime
+\(\pp\mid p\) of \(K\) with
+\[
+  v_{\pp}(\eta-1)<v_{\pp}(p).
+\]
+\end{lemma}
+
+\begin{proof}
+Let \(d=\operatorname{ord}(\eta)>1\); then \(d\mid p\). Write
+\(p=\prod_i\rho_i^{k_i}\). Fix \(i\) and a prime \(\pp\mid\rho_i\); let
+\(w\) be the restriction of \(v_{\pp}\) to \(L=\Q(\zeta_d)\subseteq K\),
+normalized by \(w(\rho_i)=1\). Then
+\[
+  \frac{v_{\pp}(\eta-1)}{v_{\pp}(p)}=\frac{w(\eta-1)}{k_i},
+\]
+because the ramification index of \(K/L\) cancels.
+
+\emph{Case 1: \(d\) is not a prime power.} Then \(\Phi_d(1)=1\), so
+\(N_{L/\Q}(\eta-1)=\pm1\); hence \(\eta-1\) is a unit at every prime of
+\(L\), and the ratio is \(0\).
+
+\emph{Case 2: \(d=\rho^{j}\) is a prime power.} Then
+\(N_{L/\Q}(\eta-1)=\Phi_d(1)=\rho\), and \(\rho\) is totally ramified in
+\(L\) with index \(\varphi(d)\). At the unique prime over \(\rho\),
+\(w(\eta-1)=1/\varphi(d)\); at every other prime, \(w(\eta-1)=0\).
+
+If \(\rho_i\ne\rho\), the ratio is \(0\). If \(\rho_i=\rho\), the ratio is
+\[
+  \frac{1}{k_i\,\varphi(d)}\le1.
+\]
+Equality forces \(k_i=1\) and \(\varphi(d)=1\), i.e.\ \(d=2\) and
+\(v_2(p)=1\). In that exceptional case \(p=2m\) with \(m>1\) odd, so \(p\)
+has an odd prime factor \(\rho'\); at \(\rho'\), \(w(\eta-1)=w(-2)=0\), and
+the ratio is \(0\). In all cases some prime has ratio \(<1\).
+\end{proof}
+
+\subsection{Proof of the main theorem}
+
+\begin{theorem}\label{thm:valuation}
+Let \(p>q\ge2\) be coprime, and let \(a\) be a Misiurewicz parameter with
+minimal preperiod \(\ell\ge1\) and exact cycle length \(n\ge1\). Then
+\(w'(a)\ne0\).
+\end{theorem}
+
+\begin{proof}
+Choose \(\pp\mid p\) with \(v(\eta-1)<v(p)\)
+(Lemma~\ref{lem:prime}). Write
+\[
+  V_{\ell+n-1}-\eta V_{\ell-1}
+  =(1-\eta)+\bigl[(V_{\ell+n-1}-1)-\eta(V_{\ell-1}-1)\bigr].
+\]
+The bracket has valuation at least \(v(p)\), because each \(V_j-1\) does
+(Lemma~\ref{lem:unit}) and \(v(\eta)=0\). Since
+\(v(1-\eta)=v(\eta-1)<v(p)\), the ultrametric inequality gives
+\[
+  v\bigl(V_{\ell+n-1}-\eta V_{\ell-1}\bigr)=v(\eta-1)<\infty.
+\]
+By Proposition~\ref{prop:factorization} and Lemma~\ref{lem:small-derivatives},
+\[
+  v(w'(a))=v(D_\ell)+v(\eta-1)<\infty.
+\]
+Hence \(w'(a)\ne0\).
+\end{proof}
+
+\begin{corollary}\label{cor:similarity}
+For every coprime \(p>q\ge2\), Siqueira's similarity theorem
+\cite[Theorem~B]{Siqueira2025a} holds at every Misiurewicz parameter of
+\(\fc\).
+\end{corollary}
+
+\begin{proof}
+The similarity theorem is conditional on \(w'(a)\ne0\)
+\cite[Theorem~B]{Siqueira2025a}; Theorem~\ref{thm:valuation} supplies the
+condition.
+\end{proof}
+
+\begin{remark}\label{rem:twisted}
+The auxiliary statement in which the closure \(z_{\ell+n}=z_\ell\) is
+replaced by the twisted closure \(z_{\ell+n-1}=\eta z_{\ell-1}\) is also
+proved by the same argument. The induction of Lemma~\ref{lem:integrality}
+runs to \(j=\ell+n-1\), and the twisted closure gives
+\[
+  \Bigl(\frac pq\Bigr)^{\ell+n-1}v(a)=v(z_{\ell+n-1})
+  =v(\eta z_{\ell-1})=v(z_{\ell-1})
+  =\Bigl(\frac pq\Bigr)^{\ell-1}v(a),
+\]
+so \((p/q)^n=1\), the same contradiction. Hence no cycle-block induction is
+needed.
+\end{remark}
+
+\section{The naive \((\eta-1)^{2}\) factorization is false}\label{sec:naive}
+
+The expected route was to factor \((\eta-1)^{2}\) and prove the cofactor is a
+unit at a prime over \(p\). That route fails.
+
+\begin{proposition}\label{prop:minimal-cofactor}
+In the minimal two-step case \(\ell=n=1\),
+\[
+  w'(a)=r(r-1)\frac{(\eta-1)^{2}}{\eta},
+\]
+and the cofactor \(r(r-1)/\eta\) has \(v(r)=v(p)>0\). It is not a unit.
+\end{proposition}
+
+\begin{proof}
+For \(\ell=n=1\), \(V_1=1+D_1\), \(V_2=1+D_2V_1\), and
+\(w'=V_2-V_1=1+(D_2-1)(1+D_1)\). The orbit equations give
+\(D_1=r(\eta-1)\) and \(D_2=r(\eta-1)/\eta\); substituting gives the
+displayed formula. The valuation statement follows from
+Lemma~\ref{lem:small-derivatives}.
+\end{proof}
+
+\begin{proposition}\label{prop:no-factorization}
+For \(\ell\ge2\) there is no algebraic factorization
+\(w'=(\eta-1)^{2}U\) with \(U\) regular on the solution variety.
+\end{proposition}
+
+\begin{proof}
+Take \(p=3\), \(q=2\), \(r=3/2\), \(\omega=e^{2\pi i/3}\), and the degenerate
+\((\ell,n)=(2,1)\) configuration
+\[
+  a=-3\omega,\qquad z_1=a\omega=-3\omega^{2},\qquad z_2=z_1,
+\]
+with branches \(\zeta_1=-1\), \(\zeta_2=1\), \(\zeta_3=1\). The orbit
+equations hold:
+\[
+  z_1=a-a^{3/2}=a\omega,\qquad z_2=a+z_1^{3/2}=z_1.
+\]
+Here \(\eta=z_2/z_1=1\). A direct computation gives
+\[
+  w'=-\frac{81}{16}-\frac{27\sqrt3}{16}i\ne0.
+\]
+If \(w'=(\eta-1)^{2}U\) held with \(U\) regular on the solution variety, then
+\(w'\) would vanish at \(\eta=1\), which it does not.
+\end{proof}
+
+\begin{remark}\label{rem:first-order}
+The correct statement is first order:
+\[
+  v(w'(a))=v(D_\ell)+v(\eta-1)>0.
+\]
+The minimal case has an extra factor \((\eta-1)\) inside \(D_1\), which is an
+accident of \(\ell=1\). For \(\ell\ge2\), \(D_\ell\) is not tied to
+\(\eta-1\), and the twist enters only through the constant term \(1-\eta\).
+\end{remark}
+
+\section{Scope and the non-coprime cases}\label{sec:scope}
+
+The proof uses only \(\gcd(p,q)=1\), the orbit equations, and
+\(\eta\ne1\); it does not use the cycle being repelling or the uniqueness of
+the bounded orbit. It therefore proves a stronger formal statement for
+nondegenerate solutions of the orbit equations with \(\eta\ne1\).
+
+For non-coprime pairs, write \(p=\prod\rho_i^{k_i}\) and
+\(q=\prod\rho_i^{l_i}\). At a prime over \(\rho_i\), the needed inequality is
+\[
+  w_i(\eta-1)<k_i-l_i,
+\]
+where \(w_i\) is normalized by \(w_i(\rho_i)=1\). If
+\(d=\operatorname{ord}(\eta)\ne2\), then \(w_i(\eta-1)\le1/2\), and the
+inequality holds at every prime with \(k_i>l_i\). If \(d=2\), then
+\(w_i(\eta-1)=1\) at \(\rho_i=2\) and \(0\) at odd primes, so the argument
+works whenever \(p\) has an odd prime with \(k_i>l_i\), or
+\(k_2-l_2\ge2\).
+
+\begin{proposition}\label{prop:scope}
+The only non-coprime cases not covered by the valuation argument are
+\(p=2q\) with \(\eta=-1\). These are the integer-exponent \(r=2\)
+correspondences with \(q\) branches.
+\end{proposition}
+
+\begin{proof}
+If \(p=2q\), then \(k_2-l_2=1\) and \(k_i=l_i\) for every odd \(i\). For
+\(\eta=-1\), the comparison is \(1=k_2-l_2\), so the leading term can
+cancel. Conversely, if \(p\ne2q\), either some odd prime has \(k_i>l_i\), or
+\(k_2-l_2\ge2\); in both cases the strict inequality holds.
+\end{proof}
+
+\begin{remark}\label{rem:42}
+The case \((4,2)\) is Siqueira's Theorem~3.1 \cite{Siqueira2025a}. The
+remaining \(p=2q\) cases with \(\eta=-1\) are not covered by the first-order
+valuation argument. The \((6,3)\), \((\ell,n)=(2,1)\) solutions were checked
+numerically; Proposition~\ref{prop:2q21} now proves that case, for every
+\(q\ge2\).
+\end{remark}
+
+\begin{proposition}[The \((2q,q)\), \((\ell,n)=(2,1)\) family]\label{prop:2q21}
+Let \(q\ge2\), \(p=2q\). Suppose the orbit has preperiod \(\ell=2\), cycle
+length \(n=1\), and seam \(\eta=z_2/z_1=-1\). Then \(w'(a)\ne0\).
+\end{proposition}
+
+\begin{proof}
+The closure \(z_3=z_2\) and the step-\(2\) equation give
+\(\zeta_3=\zeta_2=:\xi\). Put \(u=z_1\) and \(\theta=\zeta_1\). The closure
+gives \(a=-u-\xi u^2\), and the first step becomes
+\[
+  C(u):=2+\xi u-\theta u(1+\xi u)^2=0.
+\]
+The derivative recursion \(V_j=1+2\zeta_jz_{j-1}V_{j-1}\) gives
+\[
+  w'=V_3-V_2
+    =4u\xi(u\xi+1)\bigl(2\theta u^2\xi+\theta u-1\bigr).
+\]
+The degenerate alternatives are impossible: \(C(0)=2\), and
+\(\xi u=-1\) gives \(C=1\). The resultant of \(C\) and the quadratic factor
+is
+\[
+  \theta^2\xi^2\bigl(\theta^2+11\theta\xi-\xi^2\bigr).
+\]
+If \(w'=0\), then \(\rho=\theta/\xi\in\mu_q\) satisfies
+\(\rho^2+11\rho-1=0\). The roots are \((-11\pm5\sqrt5)/2\), of moduli
+\(0.090\ldots\) and \(11.09\ldots\), neither \(1\), contradicting
+\(|\rho|=1\). Hence \(w'\ne0\). The algebra is formalized in
+\texttt{Transversality/P2QEtaMinusOne.lean}.
+\end{proof}
+
+\begin{remark}\label{rem:2q21}
+Proposition~\ref{prop:2q21} covers \((6,3)\) at \((\ell,n)=(2,1)\) for every
+\(q\ge2\), not only \(q=3\). It does not cover the general \((\ell,n)\) case;
+the first-order argument still stops at the second-order cancellation
+described above.
+\end{remark}
+
+\section{Certified examples}\label{sec:certified}
+
+The following values are certified with outward-rounded Arb/Acb ball
+arithmetic by the script \texttt{code/verify\_transversality.py}
+(\texttt{python-flint}, \(80\) decimal digits). Every comparison is made on
+ball objects; the script asserts nonvanishing of each ball.
+
+\subsection{Exact values}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\((p,q)\) & data & \(\eta\) & \(w'\) \\
+\midrule
+\((3,2)\) & \(0\to\cs\to\bar\cs\to\bar\cs\) & \(\omega\) & \(-9/4\) \\
+$(4,3)$ & \(0\to-8\to8\to8\) & \(-1\) & \(-16/9\) \\
+$(3,2)$ & minimal two-step, \(\omega=e^{2\pi i/3}\) & \(\omega\) & \(-9/4\) \\
+$(5,2)$ & minimal two-step, \(\omega=e^{2\pi i/5}\) & \(\omega\) & \(-5.1823725422\ldots\) \\
+$(5,3)$ & minimal two-step, \(\omega=e^{2\pi i/5}\) & \(\omega\) & \(-1.5355177903\ldots\) \\
+$(7,3)$ & minimal two-step, \(\omega=e^{2\pi i/7}\) & \(\omega\) & \(-2.3427301218\ldots\) \\
+$(4,3)$ & minimal two-step, \(\omega=e^{2\pi i/4}\) & \(\omega\) & \(-8/9\) \\
+$(7,4)$ & minimal two-step, \(\omega=e^{2\pi i/7}\) & \(\omega\) & \(-0.9883392701\ldots\) \\
+$(8,3)$ & minimal two-step, \(\omega=e^{2\pi i/8}\) & \(\omega\) & \(-2.6034952783\ldots\) \\
+\bottomrule
+\end{tabular}
+\caption{Certified exact and outward-rounded values. The minimal two-step
+rows use \(w'=r(r-1)(\omega-1)^{2}/\omega\) with
+\(a^{p-q}=(\omega-1)^{q}\); the first two rows are the orbit computations of
+Section~\ref{sec:certified}. The values are nonzero in every case.}
+\label{tab:exact}
+\end{table}
+
+The \((4,3)\), \(c=-8\) row also certifies the valuation identity: with
+\(v_2(2)=1\),
+\[
+  v_2(w')=4=3+1=v_2(D_1)+v_2(\eta-1).
+\]
+
+\subsection{The \((3,2)\), \(\ell=2\), \(n=1\) examples}
+
+The elimination polynomial for the three non-minimal \((3,2)\) solutions is
+\[
+  P(a)=a^{10}-6a^{9}+9a^{8}+15a^{7}-48a^{6}+36a^{5}+18a^{4}
+  -45a^{3}+144a^{2}-108a+81,
+\]
+which is monic. Interval Newton on the three orbit equations certifies a
+unique solution in a box around each parameter. The certified enclosures are:
+
+\begin{table}[htbp]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+parameter & certified \(w'\) enclosure & \(|w'|\) lower bound \\
+\midrule
+\(1.5388708297793243-1.0648286194963242i\) &
+\(2.63773662736881+0.72783064670906i\) & \(2.7363099177\) \\
+\(-1.6682887563861304+0.2531619502867701i\) &
+\(-4.93391494319995+1.40188203330580i\) & \(5.1292094812\) \\
+\(2.8132066891231046-1.1786106052224548i\) &
+\(-4.94210465154714+1.99853274178526i\) & \(5.3309034419\) \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Certified \((3,2)\), \(\ell=2\), \(n=1\) parameters. The parameter
+values are rounded to \(16\) digits; the full enclosures are in the
+transcript. The ball radii of the \(w'\) enclosures are below
+\(4\times10^{-15}\).}
+\label{tab:ell2}
+\end{table}
+
+The exact values are
+\[
+  2.6377366273688074587\ldots+0.7278306467090607876\ldots i,
+\]
+\[
+  -4.9339149431999475268\ldots+1.4018820333057950599\ldots i,
+\]
+\[
+  -4.9421046515471413099\ldots+1.9985327417852607268\ldots i.
+\]
+All three parameters are roots of \(P\). The certified enclosures are
+consistent with the exact values above; the script does not use \(P\) to
+certify the roots, but interval Newton on the orbit equations.
+
+The script also certifies the degenerate counterexample of
+Proposition~\ref{prop:no-factorization}:
+\[
+  w'=-\frac{81}{16}-\frac{27\sqrt3}{16}i\ne0.
+\]
+
+\subsection{Reproducibility}
+
+The script \texttt{code/verify\_transversality.py} is self-contained and uses
+only \texttt{python-flint}. It prints the ball enclosures recorded in
+Tables~\ref{tab:exact} and~\ref{tab:ell2}; the transcript is
+\texttt{code/verify\_transversality.out}. The general theorem is not
+certified by the script; it is proved by hand in
+Section~\ref{sec:valuation}.
+
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Consequences}
+
+Theorem~\ref{thm:main} removes the transversality hypothesis from Siqueira's
+similarity theorem for every coprime \((p,q)\). In particular, the Multibrot
+set and the filled Julia set are asymptotically self-similar at every
+Misiurewicz parameter of every coprime unicritical correspondence. The
+\((4,2)\) case remains Siqueira's. The first non-coprime \(p=2q\) family,
+preperiod two and cycle length one, is proved in
+Section~\ref{sec:scope}; the general \(p=2q\) cases with \(\eta=-1\) remain
+open.
+
+\subsection{Relation to the dynatomic approach}
+
+For polynomial maps, Hutz--Towsley turn transversality into simplicity of the
+roots of a generalized dynatomic polynomial and check the discriminant
+\cite{HutzTowsley2015}. For correspondences, the elimination is multivalued
+and no single dynatomic polynomial is available. The valuation argument
+avoids the elimination entirely: it reads the nonvanishing from the orbit
+equations at a single prime. This is why the proof is short.
+
+\subsection{Why the naive factorization fails}
+
+The factor \((\eta-1)^{2}\) is the natural guess from the minimal case, where
+\(D_1=r(\eta-1)\) supplies one copy and the twisted factor supplies the
+other. For \(\ell\ge2\), \(D_\ell\) is not tied to \(\eta-1\), and the
+twist enters only through \(1-\eta\). The exact counterexample of
+Proposition~\ref{prop:no-factorization} shows that no algebraic factorization
+can hold on the whole solution variety. The first-order valuation is the
+correct invariant statement.
+
+\subsection{Open problems}
+
+\begin{enumerate}
+  \item Prove the general non-coprime \(p=2q\), \(\eta=-1\) cases beyond the
+  \((\ell,n)=(2,1)\) family of Proposition~\ref{prop:2q21}. The \((4,2)\) case
+  is Siqueira's. For \((6,3)\), the cases with \(\ell\ge3\) or \(n\ge2\)
+  remain open. The obstruction is the equality
+  \(v(\eta-1)=v(p)-v(q)\), which allows the leading term to cancel.
+  \item Determine whether the stronger formal statement for non-Misiurewicz
+  solutions with \(\eta\ne1\) has a dynamical interpretation.
+  \item Extend the Lean formalization to the non-coprime \(p=2q\),
+  \(\eta=-1\) cases; the coprime theorem and the cyclotomic-prime lemma,
+  including the passage to the dynamical field, are formalized.
+\end{enumerate}
+
+\section*{Declarations}
+
+\subsection*{Author contributions}
+The author conceived the research problem, carried out the mathematical
+analysis, and wrote the manuscript.
+
+\subsection*{AI-use disclosure}
+AI research assistants were used for LaTeX drafting, editorial restructuring,
+and independent proof auditing. The author selected the research problem, is
+responsible for every mathematical claim in the final text, and approved the
+submitted version. No AI system is an author, and none is accountable for the
+content.
+
+\subsection*{Data and code availability}
+The certification script is \texttt{code/verify\_transversality.py}; its
+transcript is \texttt{code/verify\_transversality.out}. The script uses
+\texttt{python-flint} at \(80\) decimal digits and requires no data files.
+
+\subsection*{Funding}
+None.
+
+\subsection*{Conflict of interest}
+The author declares no competing interests.
+
+\appendix
+
+\section{Certificate transcript}\label{app:certificate}
+
+The script reports, for the minimal two-step class,
+\[
+\begin{array}{c|c}
+(p,q) & w' \\
+\hline
+(3,2) & -2.25 \\
+(5,2) & -5.1823725421878943192 \\
+(5,3) & -1.5355177902778946131 \\
+(7,3) & -2.3427301217678802545 \\
+(4,3) & -0.8888888888888888889 \\
+(7,4) & -0.9883392701208244824 \\
+(8,3) & -2.6034952783417997831 \\
+\end{array}
+\]
+with ball radii below \(10^{-78}\). The \((3,2)\), \(c_\star\) value is
+\(-2.25\) with radius below \(10^{-77}\); the \((4,3)\), \(c=-8\) value is
+\(-1.777\ldots\) with radius below \(10^{-79}\). The \((3,2)\), \(\ell=2\),
+\(n=1\) enclosures have radii below \(4\times10^{-15}\). The degenerate
+counterexample has \(w'=-5.0625-2.9228357377\ldots i\) with radius below
+\(10^{-77}\).
+
+\begin{thebibliography}{9}
+
+\bibitem{Siqueira2022}
+C.~Siqueira, \emph{Dynamics of hyperbolic correspondences}, Ergodic Theory
+Dynam. Systems \textbf{42} (2022), no.~8, 2661--2692.
+\href{https://doi.org/10.1017/etds.2021.49}{doi:10.1017/etds.2021.49}.
+
+\bibitem{Siqueira2023}
+C.~Siqueira, \emph{Hausdorff dimension of Julia sets of unicritical
+correspondences}, Proc. Amer. Math. Soc. \textbf{151} (2023), no.~2, 633--645.
+\href{https://doi.org/10.1090/proc/16125}{doi:10.1090/proc/16125}.
+
+\bibitem{Siqueira2025a}
+C.~Siqueira, \emph{Similarity between the Multibrot set and the Julia set of
+correspondences at Misiurewicz points}, arXiv:2509.07266 (2025).
+
+\bibitem{Siqueira2025b}
+C.~Siqueira, \emph{Misiurewicz points and subhyperbolicity in unicritical
+algebraic correspondences}, arXiv:2509.05682v2 (2025).
+
+\bibitem{DouadyHubbard1985}
+A.~Douady and J.~H. Hubbard, \emph{On the dynamics of polynomial-like
+mappings}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{18} (1985), 287--343.
+\href{https://doi.org/10.24033/asens.1491}{doi:10.24033/asens.1491}.
+
+\bibitem{Tan1990}
+L.~Tan, \emph{Similarity between the Mandelbrot set and Julia sets}, Comm.
+Math. Phys. \textbf{134} (1990), 587--617.
+\href{https://doi.org/10.1007/BF02098448}{doi:10.1007/BF02098448}.
+
+\bibitem{HutzTowsley2015}
+B.~Hutz and A.~Towsley, \emph{Misiurewicz points for polynomial maps and
+transversality}, New York J. Math. \textbf{21} (2015), 297--319.
+
+\end{thebibliography}
+
+\end{document}

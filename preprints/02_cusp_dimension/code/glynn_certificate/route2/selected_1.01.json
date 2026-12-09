@@ -1,0 +1,90 @@
+{
+ "t": 1.01,
+ "sum_float": 1.0036046671937857,
+ "family_size": 8,
+ "words": [
+  {
+   "word_application_order": [
+    0
+   ],
+   "b_float": 0.35758867442126624,
+   "a_float": 0.8399458185048265,
+   "margin_float": 0.004238477008599695
+  },
+  {
+   "word_application_order": [
+    1
+   ],
+   "b_float": 0.35758867442126624,
+   "a_float": 0.8399458185048265,
+   "margin_float": 0.004238477008600139
+  },
+  {
+   "word_application_order": [
+    1,
+    2
+   ],
+   "b_float": 0.13838765321612168,
+   "a_float": 0.38230563203191037,
+   "margin_float": 0.21904730899462166
+  },
+  {
+   "word_application_order": [
+    1,
+    2,
+    2
+   ],
+   "b_float": 0.06899207959852673,
+   "a_float": 0.2233202546614046,
+   "margin_float": 0.6937942555020538
+  },
+  {
+   "word_application_order": [
+    1,
+    2,
+    2,
+    2
+   ],
+   "b_float": 0.03975186499089844,
+   "a_float": 0.12421710973457498,
+   "margin_float": 1.1753548067490422
+  },
+  {
+   "word_application_order": [
+    1,
+    2,
+    0,
+    2,
+    2
+   ],
+   "b_float": 0.023268801728629933,
+   "a_float": 0.07232754493098323,
+   "margin_float": 1.6346229657528113
+  },
+  {
+   "word_application_order": [
+    1,
+    2,
+    2,
+    2,
+    2
+   ],
+   "b_float": 0.02064041035638128,
+   "a_float": 0.06823342828207289,
+   "margin_float": 0.8460989391512213
+  },
+  {
+   "word_application_order": [
+    1,
+    2,
+    0,
+    0,
+    2,
+    2
+   ],
+   "b_float": 0.012681713101258643,
+   "a_float": 0.03904329228311077,
+   "margin_float": 2.043698381067098
+  }
+ ]
+}

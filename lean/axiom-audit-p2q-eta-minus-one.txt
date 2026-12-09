@@ -1,0 +1,9 @@
+# Axiom audit — Transversality/P2QEtaMinusOne
+# Harness: Lean 4.34.0 / Mathlib bbcd1968ee6950abe88b85dba6995da346c4b2a8
+# Date: 2026-12-09
+# Command: lake env lean Transversality/P2QEtaMinusOne.lean, then #print axioms
+# Result: build succeeded; both audited declarations use only
+# [propext, Classical.choice, Quot.sound]; no sorryAx.
+
+Transversality.no_root_of_unity_quadratic: [propext, Classical.choice, Quot.sound]
+Transversality.p2q_eta_minus_one_derivative_ne_zero: [propext, Classical.choice, Quot.sound]

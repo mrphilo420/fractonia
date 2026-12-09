@@ -1,0 +1,215 @@
+# Selected headline declarations, not the complete 72-declaration audit.
+project: fractonia
+lean_toolchain: leanprover/lean4:v4.34.0
+mathlib_revision: bbcd1968ee6950abe88b85dba6995da346c4b2a8
+preprints:
+  - preprints/01_misiurewicz_32/manuscript.pdf
+  - preprints/02_cusp_dimension/manuscript.pdf
+  - preprints/03_crescent_criterion/manuscript.pdf
+  - preprints/04_phase_transitions/manuscript.pdf
+  - preprints/05_antiholomorphic_exterior/manuscript.pdf
+  - preprints/06_transversality/manuscript.pdf
+
+modules:
+  - file: Core/GlynnZeroFilled.lean
+    declarations:
+      - Filled32_zero
+      - frontier_Filled32_zero
+      - interior_Filled32_zero
+  - file: Cusp/GlynnCusp.lean
+    declarations:
+      - zero_mem_Filled32
+      - cM_mem_Filled32
+      - cMfixed_mem_Filled32
+      - not_mem_Filled32_of_four_le
+      - escaping_postcritical_not_mem
+      - Filled32_eq_K_one
+      - isCompact_Filled32_cM
+      - isClosed_Filled32_cM
+  - file: Core/GlynnDisks.lean
+    declarations:
+      - critParam_isMax
+      - critParam_max
+      - disk_subset_branch_GPq
+      - dimH_GPq_eq_two
+      - dimH_GPq_three_halves_eq_two
+      - disk_invariant_of_halfplane
+      - dimH_GPq_three_halves_eq_two_real_neg
+  - file: Core/GlynnEscape.lean
+    declarations:
+      - K_compact
+      - K_escape
+      - exists_escape_radius
+  - file: Cusp/GlynnMisiurewicz.lean
+    declarations:
+      - misiurewicz_point
+      - bounded_orbit
+      - two_step_ansatz
+      - two_step_ansatz_pq
+      - no_real_two_step
+      - escape_bound
+      - minimality_one_postcritical
+      - minimality_pq
+      - minimality_card
+      - branchMap_hasDerivAt
+      - branchMap_repelling
+      - multiplier_norm
+      - orbifold_chi
+      - two_step_ansatz_converse_pq
+      - branchPQ_coincide_of_two_step
+      - two_step_multiplier_formula
+      - branchPQ_self_iff_zero
+      - forced_two_step_of_two_postcritical
+      - exists_second_postcritical
+      - unique_minimal_misiurewicz_32
+      - multiplier_polar
+      - odd_family_two_step
+      - family_orbifold_chi_le
+      - two_step_q2_omega_unique
+  - file: Cusp/GlynnPostcritical.lean
+    declarations:
+      - branch_roots
+      - forward_orbit_trichotomy
+  - file: Cusp/GlynnPostcriticalSet.lean
+    declarations:
+      - boundedPostcritical_eq
+      - boundedPostcritical_finite
+      - boundedPostcritical_inter_filled
+      - no_return_to_zero
+      - critical_orbit_strictly_preperiodic
+      - cMmult_gt_one
+  - file: Dimension/GlynnDimension.lean
+    declarations:
+      - cMmult_im_ne_zero
+      - cM_no_real_tangent
+      - cMfixed_mem_slitPlane
+      - cMmult_deriv_im_ne_zero
+      - branch32_rotate
+      - tangent_cone_im_eq_zero_of_finite_union
+      - no_curve_subset_cM_of_geometric_inputs
+      - GlynnSet_subset_Filled32
+  - file: Dimension/DimLowerBound.lean
+    declarations:
+      - one_le_dimH_of_isPreconnected
+      - one_le_dimH_filled32_cM
+  - file: Companions/Dendrite.lean
+    declarations:
+      - IsArcBetween
+      - IsDendrite
+      - IsContinuum
+      - IsDendrite.subset_of_isArcBetween_of_isPreconnected
+      - IsDendrite.isPreconnected_inter
+      - IsDendrite.isConnected_inter
+      - IsDendrite.isContinuum_inter
+  - file: Companions/ExternalDeps.lean
+    declarations:
+      - siqueira_J_eq_K_boundary_cM
+      - boundary_form_iff_interior_empty
+      - glynn_subset_julia_cM
+      - filled32_connected_cM
+      - interior_filled32_cM_empty
+      - glynn_interior_empty_cM
+      - glynn_ind_le_one_cM
+      - dim000_cM
+  - file: Core/GlynnZero.lean
+    declarations:
+      - GLog_zero
+      - GLog_zero_subset_disk
+      - disk_subset_GLog_zero
+  - file: Core/GlynnLogZero.lean
+    declarations:
+      - cMfixed_fixed
+      - norm_cM
+      - norm_cMfixed
+      - cM_ne_zero
+      - cMfixed_ne_zero
+  - file: Dimension/Ratio.lean
+    declarations:
+      - real_of_tendsto_ratio
+  - file: Companions/WriteupLemmas.lean
+    declarations:
+      - sqrt_eq_of_sq
+      - glynnMapPq_eq_of_sq
+      - differentiableAt_glynnMapPq
+      - deriv_glynnMapPq
+      - norm_deriv_glynnMapPq
+      - re_mem_of_disk
+      - im_mem_of_disk
+      - im_cube_pos_of_box
+      - im_cube_pos_of_disk
+      - norm_le_of_disk
+      - disk_subset_GPq_of_bounds
+      - disk_subset_GPq_concrete
+  - file: Companions/Uniformizer.lean
+    declarations:
+      - phi_injective
+      - phi_surjective
+      - phi_bijective
+      - phi_equivariant
+      - T_mul
+      - T_one
+      - T_six
+      - T_eq_self
+  - file: Companions/UniformizerPQ.lean
+    declarations:
+      - phiPQ_bijective
+      - phiPQ_equivariant
+      - TPQ_mul
+      - TPQ_one
+      - Kpq_rotate_p
+      - branch_sibling_q
+      - Kpq_param_rotate
+      - Kpq_param_conj
+      - Kpq_odd_odd_neg
+      - curve_parameter_rotate
+      - multibrot_parameter_rotate
+      - multibrot_critical_orbit_rotate
+  - file: Dimension/ZeroArea.lean
+    declarations:
+      - measure_zero_of_lintegral_decay
+      - iterate_le_of_super_solution
+      - area_eq_zero_of_super_solution
+  - file: Dimension/AbstractBounds.lean
+    declarations:
+      - rpow_le_inv_rpow_mul_sq
+      - sum_rpow_le_const_mul_sum_sq
+      - dimH_le_of_cover_decay
+      - Filled32_subset_ball_four
+  - file: Core/ZoneOnePQ.lean
+    declarations:
+      - gLogPq_spec
+      - GPq_subset_Kpq
+      - GLogPq_subset_Kpq
+      - mem_Mpq_iff_self_mem_Kpq
+      - critRadius_eq_rStar
+      - critParam_eq_cSn
+      - zone1_disk_subset_all
+      - dimH_Kpq_eq_two
+      - MpqPrin_pos_real_iff
+      - MpqLog_pos_real_iff
+      - strictMonoOn_escape_fn
+      - not_mem_Kpq_of_super_escape
+      - exists_escape_radius_pq
+      - norm_le_of_mem_Kpq
+      - isCompact_Kpq
+  - file: Dimension/VoronoiCrescentPQ.lean
+    declarations:
+      - crescent_wedge_ineq
+      - abs_arg_lt_of_wedge
+      - crescentAll_eq_crescentTwo
+      - crescent_sibling_escape
+      - psiBranch_spec
+      - psiBranch_inj
+      - psiBranch_disjoint
+  - file: Dimension/UnitCircleDimension.lean
+    declarations:
+      - dimH_unitCircle
+  - file: Transversality/CyclotomicPrime.lean
+    declarations:
+      - cyclotomic_prime_valuation
+  - file: Transversality/CyclotomicPrimeTransfer.lean
+    declarations:
+      - cyclotomic_prime_valuation_numberField
+  - file: Transversality/Main.lean
+    declarations:
+      - transversality_core

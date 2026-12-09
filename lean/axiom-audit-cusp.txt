@@ -1,0 +1,17 @@
+# Axiom audit: Cusp/GlynnCusp.lean
+
+**Date:** 19 November 2026.
+**Build:** direct Lean 4.34.0-rc2 binary with the pinned SteinGate Mathlib
+`LEAN_PATH`, after recompiling `Core/GlynnEscape.lean`.
+**Result:** `RC=0`; 8 audited declarations, all depending only on
+`[propext, Classical.choice, Quot.sound]`. This includes the new compactness
+and closedness theorems `isCompact_Filled32_cM` and `isClosed_Filled32_cM`.
+
+'GlynnCusp.not_mem_Filled32_of_four_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlynnCusp.Filled32_eq_K_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlynnCusp.isCompact_Filled32_cM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlynnCusp.isClosed_Filled32_cM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlynnCusp.escaping_postcritical_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlynnCusp.zero_mem_Filled32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlynnCusp.cM_mem_Filled32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlynnCusp.cMfixed_mem_Filled32' depends on axioms: [propext, Classical.choice, Quot.sound]

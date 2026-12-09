@@ -1,0 +1,82 @@
+{
+ "sample": 200,
+ "cball_inconclusive": 6,
+ "of_which_double_excluded": 6,
+ "arb_excluded": 0,
+ "arb_kept": 6,
+ "resolved_by_subdivision": 6,
+ "depth_histogram": {
+  "1": 3,
+  "2": 3,
+  "3": 0
+ },
+ "still_kept": 0,
+ "cells": [
+  {
+   "i": -40,
+   "j": 5,
+   "double_excluded": true,
+   "cball_excluded": false,
+   "arb_excluded": false,
+   "arb_reason": "frontier",
+   "subdivision_depth": 1,
+   "subdivisions_all_excluded": true,
+   "n_sub": 7
+  },
+  {
+   "i": -225,
+   "j": 7,
+   "double_excluded": true,
+   "cball_excluded": false,
+   "arb_excluded": false,
+   "arb_reason": "frontier",
+   "subdivision_depth": 2,
+   "subdivisions_all_excluded": true,
+   "n_sub": 49
+  },
+  {
+   "i": -137,
+   "j": -32,
+   "double_excluded": true,
+   "cball_excluded": false,
+   "arb_excluded": false,
+   "arb_reason": "frontier",
+   "subdivision_depth": 1,
+   "subdivisions_all_excluded": true,
+   "n_sub": 7
+  },
+  {
+   "i": -197,
+   "j": -37,
+   "double_excluded": true,
+   "cball_excluded": false,
+   "arb_excluded": false,
+   "arb_reason": "frontier",
+   "subdivision_depth": 2,
+   "subdivisions_all_excluded": true,
+   "n_sub": 49
+  },
+  {
+   "i": -182,
+   "j": -38,
+   "double_excluded": true,
+   "cball_excluded": false,
+   "arb_excluded": false,
+   "arb_reason": "frontier",
+   "subdivision_depth": 2,
+   "subdivisions_all_excluded": true,
+   "n_sub": 49
+  },
+  {
+   "i": -243,
+   "j": 37,
+   "double_excluded": true,
+   "cball_excluded": false,
+   "arb_excluded": false,
+   "arb_reason": "frontier",
+   "subdivision_depth": 1,
+   "subdivisions_all_excluded": true,
+   "n_sub": 7
+  }
+ ]
+}

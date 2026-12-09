@@ -1,0 +1,22 @@
+{
+ "m2": {
+  "coarse_kept": 60209,
+  "refined_excluded": 17741,
+  "refined_kept": 42468,
+  "depth_histogram": {
+   "2": 5734,
+   "3": 1673,
+   "1": 10334
+  }
+ },
+ "m4": {
+  "coarse_kept": 11690,
+  "refined_excluded": 3331,
+  "refined_kept": 8359,
+  "depth_histogram": {
+   "1": 1921,
+   "2": 1072,
+   "3": 338
+  }
+ }
+}
